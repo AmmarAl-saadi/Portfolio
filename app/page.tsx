@@ -161,7 +161,7 @@ export default function HomePage() {
                 </div>
                 <div>
                   <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                    Live Production Deployments
+                    Live Store &amp; Zero-Login Demos
                   </dt>
                   <dd className="mt-1.5 space-y-1.5 font-mono text-xs">
                     <a
@@ -170,27 +170,30 @@ export default function HomePage() {
                       rel="noreferrer"
                       className="flex items-center justify-between rounded-lg border border-slate-800/80 bg-slate-950/70 px-3 py-1.5 text-emerald-300 hover:border-emerald-500/40"
                     >
-                      <span>dctechshop.com</span>
+                      <span>dctechshop.com (Live Store)</span>
                       <ExternalLink className="h-3 w-3" />
                     </a>
-                    <a
-                      href="https://safi.dctechjo.com"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center justify-between rounded-lg border border-slate-800/80 bg-slate-950/70 px-3 py-1.5 text-emerald-300 hover:border-emerald-500/40"
+                    <Link
+                      href="/demos/safi"
+                      className="flex items-center justify-between rounded-lg border border-slate-800/80 bg-slate-950/70 px-3 py-1.5 text-sky-300 hover:border-sky-500/40"
                     >
-                      <span>safi.dctechjo.com</span>
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                    <a
-                      href="https://sanadat.dctechjo.com"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center justify-between rounded-lg border border-slate-800/80 bg-slate-950/70 px-3 py-1.5 text-emerald-300 hover:border-emerald-500/40"
+                      <span>Safi · Interactive Demo</span>
+                      <ArrowRight className="h-3 w-3" />
+                    </Link>
+                    <Link
+                      href="/demos/sanadat"
+                      className="flex items-center justify-between rounded-lg border border-slate-800/80 bg-slate-950/70 px-3 py-1.5 text-sky-300 hover:border-sky-500/40"
                     >
-                      <span>sanadat.dctechjo.com</span>
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
+                      <span>Sanadat · Interactive Demo</span>
+                      <ArrowRight className="h-3 w-3" />
+                    </Link>
+                    <Link
+                      href="/demos"
+                      className="flex items-center justify-between rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-emerald-300 hover:bg-emerald-500/20"
+                    >
+                      <span>All 7 Zero-Login Sandboxes</span>
+                      <ArrowRight className="h-3 w-3" />
+                    </Link>
                   </dd>
                 </div>
               </dl>

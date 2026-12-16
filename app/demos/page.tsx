@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ExternalLink, Play, Terminal } from "lucide-react";
+import { ArrowRight, ExternalLink, Play, ShieldCheck, Terminal } from "lucide-react";
 import { projects } from "@/lib/projects";
 
 export const metadata: Metadata = {
-  title: "Live Websites & Interactive Demos — Ammar Al-Saadi",
+  title: "Live Websites & Zero-Login Interactive Demos — Ammar Al-Saadi",
   description:
-    "Explore live production websites and interactive browser sandboxes built by Ammar Al-Saadi.",
+    "Explore dctechshop.com live and launch 7 zero-login interactive browser demos engineered by Ammar Al-Saadi.",
 };
 
 export default function DemosHubPage() {
@@ -19,50 +19,50 @@ export default function DemosHubPage() {
         <div className="max-w-3xl">
           <p className="section-kicker">
             <Terminal className="h-3.5 w-3.5" />
-            Live Production &amp; Interactive Sandboxes
+            Public Store + Zero-Login Interactive Sandboxes
           </p>
           <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-50 sm:text-5xl">
-            See Every Project Running Online
+            Try Every System Instantly — No Sign-In Needed
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-            Inspect live production DCTech platforms directly in your browser, or launch
-            interactive front-end sandboxes simulating my on-premise biometric, banking, and CCTV
-            streaming systems.
+            Browse the public e-commerce platform (<strong className="text-slate-100">dctechshop.com</strong>)
+            directly, or open any of the <strong className="text-slate-100">7 zero-login interactive sandboxes</strong>{" "}
+            running purely on safe sample data with full functionality and zero private company data.
           </p>
         </div>
 
-        {/* Live Production Sites */}
+        {/* Live Public E-Commerce */}
         <section className="mt-12">
           <h2 className="font-display text-xl font-bold text-slate-50">
-            Live Production Websites (DCTech)
+            Live Public E-Commerce Website
           </h2>
-          <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="mt-5 grid grid-cols-1 gap-5">
             {liveSites.map((p) => (
-              <div key={p.slug} className="surface-card-hover flex flex-col justify-between p-6">
-                <div>
+              <div
+                key={p.slug}
+                className="surface-card-hover flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-center"
+              >
+                <div className="max-w-2xl">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                    Live Online
+                    Public Production Storefront
                   </span>
-                  <h3 className="mt-3 font-display text-lg font-bold text-slate-50">{p.title}</h3>
+                  <h3 className="mt-3 font-display text-xl font-bold text-slate-50">{p.title}</h3>
                   <p className="mt-1 text-xs text-slate-400">{p.subtitle}</p>
                   <p className="mt-3 text-sm leading-relaxed text-slate-300">{p.summary}</p>
                 </div>
-                <div className="mt-6 flex items-center justify-between border-t border-slate-800 pt-4">
+                <div className="flex shrink-0 flex-wrap items-center gap-3">
                   <a
                     href={p.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="btn-primary py-2 text-xs"
+                    className="btn-primary py-2.5 text-xs"
                   >
-                    Open Live Site
+                    Open dctechshop.com
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
-                  <Link
-                    href={`/projects/${p.slug}`}
-                    className="font-mono text-xs text-slate-400 hover:text-emerald-300"
-                  >
-                    Case Study →
+                  <Link href={`/projects/${p.slug}`} className="btn-secondary py-2.5 text-xs">
+                    Architecture →
                   </Link>
                 </div>
               </div>
@@ -70,18 +70,24 @@ export default function DemosHubPage() {
           </div>
         </section>
 
-        {/* Interactive Sandboxes */}
+        {/* Zero-Login Interactive Sandboxes */}
         <section className="mt-14">
-          <h2 className="font-display text-xl font-bold text-slate-50">
-            Interactive Browser Sandboxes (On-Premise &amp; Desktop Systems)
-          </h2>
-          <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-display text-xl font-bold text-slate-50">
+              Zero-Login Interactive Demos ({interactiveDemos.length} Systems)
+            </h2>
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-400">
+              <ShieldCheck className="h-4 w-4" />
+              Sample Data Only · © Ammar Al-Saadi
+            </span>
+          </div>
+          <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {interactiveDemos.map((p) => (
               <div key={p.slug} className="surface-card-hover flex flex-col justify-between p-6">
                 <div>
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-500/35 bg-sky-500/10 px-2.5 py-0.5 font-mono text-[11px] text-sky-300">
                     <Play className="h-3 w-3" />
-                    Interactive Sandbox
+                    No Login Required
                   </span>
                   <h3 className="mt-3 font-display text-lg font-bold text-slate-50">{p.title}</h3>
                   <p className="mt-1 text-xs text-slate-400">{p.subtitle}</p>
@@ -89,7 +95,7 @@ export default function DemosHubPage() {
                 </div>
                 <div className="mt-6 flex items-center justify-between border-t border-slate-800 pt-4">
                   <Link href={p.demoPath!} className="btn-primary py-2 text-xs">
-                    Launch Interactive Demo
+                    Open Interactive Demo
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                   <Link

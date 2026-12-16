@@ -155,7 +155,7 @@ function formatArabicTafqeet(raw: string, currency: CurrencyKey): string {
 export default function ChequesDemoPage() {
   const [bank, setBank] = useState<BankKey>("arab");
   const [currency, setCurrency] = useState<CurrencyKey>("JOD");
-  const [payee, setPayee] = useState("شركة الإبداع الرقمي للتكنولوجيا (DCTech)");
+  const [payee, setPayee] = useState("شركة الأفق للتجارة والمقاولات");
   const [amount, setAmount] = useState("1450.750");
   const [date, setDate] = useState("2026-12-17");
   const [place, setPlace] = useState("عمّان - الأردن");
@@ -201,7 +201,7 @@ export default function ChequesDemoPage() {
               onClick={() => {
                 setBank("arab");
                 setCurrency("JOD");
-                setPayee("شركة الإبداع الرقمي للتكنولوجيا (DCTech)");
+                setPayee("شركة الأفق للتجارة والمقاولات");
                 setAmount("1450.750");
                 setCrossing("ac_payee");
               }}
@@ -420,7 +420,10 @@ export default function ChequesDemoPage() {
               <strong className="text-slate-200">Production Architecture Note:</strong> The full
               Laravel + Electron application persists issued cheques in MySQL, enforces admin
               approval middleware with SMTP email alerts, and exports mm-calibrated landscape PDFs
-              via mPDF.
+              via mPDF.{" "}
+              <span className="mt-2 block font-mono text-[11px] text-slate-500">
+                © {new Date().getFullYear()} Ammar Al-Saadi · Zero-Login Interactive Sandbox
+              </span>
             </div>
           </div>
         </div>

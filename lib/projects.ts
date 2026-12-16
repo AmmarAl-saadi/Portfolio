@@ -99,9 +99,9 @@ export const siteConfig = {
 
 export const impactMetrics = [
   {
-    value: "3 Live",
-    label: "Production DCTech Platforms",
-    detail: "dctechshop.com · safi.dctechjo.com · sanadat.dctechjo.com",
+    value: "8 Online",
+    label: "Live Store + 7 Interactive Demos",
+    detail: "dctechshop.com live + 7 zero-login browser sandboxes",
   },
   {
     value: "<50ms",
@@ -111,7 +111,7 @@ export const impactMetrics = [
   {
     value: "8 Systems",
     label: "Verified Real Builds",
-    detail: "Every project backed by live sites, online demos & clean GitHub repos",
+    detail: "Every project backed by live preview & clean GitHub code",
   },
   {
     value: "Full-Cycle",
@@ -246,11 +246,11 @@ export const projects: Project[] = [
     title: "WATHEEQ ERP (وثيق)",
     subtitle: "Enterprise Resource Planning & Financial Core for Jordan & GCC",
     category: "Enterprise & ERP",
-    status: "Open Source",
+    status: "Live Interactive Demo",
     featured: true,
     year: "2026",
-    role: "Lead Backend & Systems Architect",
-    headlineMetric: "72+ Commits · Jordan/GCC ERP",
+    role: "Creator & Lead Backend Architect",
+    headlineMetric: "72+ Commits · Interactive Demo",
     summary:
       "Modular monolithic Laravel ERP engineered around Jordanian and Gulf accounting, tax compliance, and double-entry financial workflows with strict auditability and clean service boundaries.",
     problem:
@@ -290,6 +290,7 @@ export const projects: Project[] = [
       protocolNote: "ACID Transactions · Strict Domain Service Boundaries",
       deploymentModel: "Enterprise On-Premise / Cloud Linux Stack",
     },
+    demoPath: "/demos/watheeq",
     githubUrl: "https://github.com/AmmarAl-saadi/WATHEEQ",
   },
   {
@@ -297,13 +298,13 @@ export const projects: Project[] = [
     title: "Safi (صافي)",
     subtitle: "Executive Merchant Per-Piece Profit, Treasury & Financial Suite",
     category: "Enterprise & ERP",
-    status: "Live Production",
+    status: "Live Interactive Demo",
     featured: true,
     year: "2026",
-    role: "Full-Stack Software Engineer · DCTech",
-    headlineMetric: "Live · JOD 3-Decimal Precision",
+    role: "Creator & Full-Stack Software Engineer",
+    headlineMetric: "JOD 3-Decimal · Zero-Login Demo",
     summary:
-      "Arabic-first financial operations platform live at safi.dctechjo.com tracking piece-by-piece purchase/sale lifecycles, supplier & customer ledgers, treasury cashflow, employee accounts, and automated daily/monthly/yearly P&L reports.",
+      "Arabic-first merchant financial platform tracking piece-by-piece purchase/sale lifecycles, supplier & customer ledgers, treasury cashflow, employee accounts, and automated daily/monthly/yearly P&L reports.",
     problem:
       "Merchants trading serialized or individual high-value units lose visibility into true net profit per piece, unsettled pending deals, operating expenses, and exact JOD fils balances when relying on spreadsheets.",
     solution:
@@ -341,23 +342,23 @@ export const projects: Project[] = [
         { label: "MySQL / SQLite", sublabel: "Strict FK & Unique Invariants", tier: "data" },
       ],
       protocolNote: "Server-Rendered RTL + Automated PHPUnit Accounting Tests",
-      deploymentModel: "Live Production at safi.dctechjo.com",
+      deploymentModel: "Self-Hosted Laravel 13 Web Application · © Ammar Al-Saadi",
     },
-    liveUrl: "https://safi.dctechjo.com",
+    demoPath: "/demos/safi",
     githubUrl: "https://github.com/AmmarAl-saadi/Safi",
   },
   {
     slug: "sanadat-arabic-voucher-task-platform",
-    title: "Sanadat (سنداتي DCTech)",
+    title: "Sanadat (سندات)",
     subtitle: "Arabic Operational Vouchers & Field-Team Task Management",
     category: "Enterprise & ERP",
-    status: "Live Production",
+    status: "Live Interactive Demo",
     featured: true,
     year: "2026",
-    role: "Full-Stack Software Engineer · DCTech",
-    headlineMetric: "Live · sanadat.dctechjo.com",
+    role: "Creator & Full-Stack Software Engineer",
+    headlineMetric: "RTL PDFs & Tasks · Zero-Login Demo",
     summary:
-      "Production operational paperwork and technician task platform on Laravel 13 powering maintenance, delivery, receipt, and site-inspection vouchers (سند صيانة / تسليم / استلام / كشف موقع) with photo attachments and RTL PDF generation.",
+      "Operational paperwork and technician task platform built on Laravel 13 powering maintenance, delivery, receipt, and site-inspection vouchers (سند صيانة / تسليم / استلام / كشف موقع) with photo attachments and RTL PDF generation.",
     problem:
       "Field IT and service teams relied on paper vouchers that were difficult to search, audit, reprint, or connect to assigned daily technician tasks.",
     solution:
@@ -392,9 +393,9 @@ export const projects: Project[] = [
         { label: "MySQL + Media Store", sublabel: "Voucher Items · Site Photos", tier: "data" },
       ],
       protocolNote: "Sequential Numbering -> Admin Approval -> PDF Archive",
-      deploymentModel: "Live Production at sanadat.dctechjo.com",
+      deploymentModel: "Self-Hosted Laravel 13 Web Application · © Ammar Al-Saadi",
     },
-    liveUrl: "https://sanadat.dctechjo.com",
+    demoPath: "/demos/sanadat",
     githubUrl: "https://github.com/AmmarAl-saadi/Sanadat",
   },
   {
@@ -508,11 +509,11 @@ export const projects: Project[] = [
     title: "BRADA Commerce",
     subtitle: "Bilingual RTL/LTR Apparel Storefront & Operations Portal",
     category: "E-Commerce",
-    status: "Open Source",
+    status: "Live Interactive Demo",
     featured: false,
     year: "2026",
-    role: "Full-Stack Developer",
-    headlineMetric: "Laravel 12 · Open Source",
+    role: "Creator & Full-Stack Developer",
+    headlineMetric: "Laravel 12 · Interactive Demo",
     summary:
       "Modern bilingual (English/Arabic RTL) apparel storefront and administrative commerce portal built on Laravel 12 and PHP 8.3 with clean catalog workflows and order management.",
     problem:
@@ -541,8 +542,9 @@ export const projects: Project[] = [
         { label: "MySQL Store", sublabel: "Products · Orders · Users", tier: "data" },
       ],
       protocolNote: "Server-Rendered MVC · Native Bilingual Localization",
-      deploymentModel: "Standard PHP 8.3 / Nginx Deployment",
+      deploymentModel: "Standard PHP 8.3 / Nginx Deployment · © Ammar Al-Saadi",
     },
+    demoPath: "/demos/brada",
     githubUrl: "https://github.com/AmmarAl-saadi/BRADA",
   },
 ];
@@ -564,7 +566,7 @@ export const experience: ExperienceItem[] = [
       "Full-stack software engineering for DCTech's commercial and internal web platforms combined with client onboarding, enterprise IT systems deployment, networking, and Tier 1–2 remote technical support.",
     bullets: [
       "Architected, launched, and maintain DCTech's flagship commercial e-commerce platform (dctechshop.com — Laravel 11 + Nuxt 3 + MySQL) featuring bilingual EN/AR RTL storefronts, B2B WQ- quotations, hybrid POS, Google Gemini chatbot, real-time WebSocket chat, and Arabic PDF datasheets.",
-      "Engineered and deployed production Laravel 13 Arabic platforms: Safi (safi.dctechjo.com — merchant per-piece profit, treasury & employee ledgers, JOD 3-decimal precision, automated PHPUnit suite) and Sanadat (sanadat.dctechjo.com — sequential operational vouchers with photo attachments, RTL PDF export, and employee task management).",
+      "Engineered production Laravel 13 Arabic business platforms: Safi (per-piece merchant profit, treasury & employee ledgers, JOD 3-decimal precision, automated PHPUnit suite) and Sanadat (sequential operational vouchers with photo attachments, RTL PDF export, and technician task management).",
       "Manage client web-platform onboarding, role-based account provisioning, and service activation so commercial clients can immediately operate on DCTech's web platforms.",
       "Deliver Tier 1–2 remote technical support and troubleshooting via AnyDesk, resolving software, Windows OS, printer, and network issues for business clients.",
       "Configure and commission enterprise IT & physical security infrastructure: routers, switches, and gateways; ZKTeco biometric fingerprint attendance terminals; Hikvision/Dahua NVR/DVR surveillance with remote cross-city mobile monitoring; network printers; and multi-unit building intercom systems.",
