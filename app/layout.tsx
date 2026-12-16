@@ -1,46 +1,36 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
+import { Newsreader, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-const display = Plus_Jakarta_Sans({
+const serif = Newsreader({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-display",
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
 });
 
 const sans = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-sans",
 });
 
 const mono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
   variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
-  title: "Ammar Al-Saadi — Full-Stack Software Engineer | Laravel, Nuxt/Next.js, Python AI & IT Systems",
+  title: "Ammar Al-Saadi — Full-Stack Software Engineer",
   description:
-    "Full-Stack Software Engineer at DCTech in Amman, Jordan building production e-commerce platforms, Arabic ERP & financial systems, on-premise biometric AI appliances, and hardware-accelerated CCTV streaming utilities.",
-  keywords: [
-    "Ammar Al-Saadi",
-    "Full-Stack Software Engineer Jordan",
-    "Laravel Developer Amman",
-    "Nuxt.js",
-    "Next.js",
-    "Python Computer Vision",
-    "InsightFace",
-    "Enterprise Systems",
-    "IT Infrastructure",
-  ],
+    "Full-Stack Software Engineer at DCTech in Amman, Jordan building production web platforms, Arabic ERP and financial software, on-premise computer-vision appliances, and Windows CCTV/RTSP systems.",
   openGraph: {
     title: "Ammar Al-Saadi — Full-Stack Software Engineer",
     description:
-      "Production enterprise web platforms, applied AI systems, live online demos, and end-to-end IT infrastructure. Amman, Jordan.",
+      "Production web platforms, Arabic financial systems, on-premise AI software, and live interactive demos. Amman, Jordan.",
     type: "website",
   },
 };
@@ -49,19 +39,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${display.variable} ${sans.variable} ${mono.variable} scroll-smooth`}
+      className={`${serif.variable} ${sans.variable} ${mono.variable} scroll-smooth`}
     >
-      <body className="min-h-screen bg-obsidian-950 font-sans text-slate-200 antialiased">
+      <body className="min-h-screen bg-paper font-sans text-ink antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-emerald-500 focus:px-4 py-2 text-sm font-semibold text-slate-950"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 text-sm font-medium text-paper"
         >
-          Skip to main content
+          Skip to content
         </a>
         <Navbar />
-        <main id="main" className="relative">
-          {children}
-        </main>
+        <main id="main">{children}</main>
         <Footer />
       </body>
     </html>

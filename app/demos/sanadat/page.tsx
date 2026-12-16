@@ -2,15 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ClipboardList,
-  FileText,
-  Plus,
-  Printer,
-  RotateCcw,
-} from "lucide-react";
+import { ArrowLeft, Check, Plus, Printer, RotateCcw } from "lucide-react";
 
 type VoucherType = "maintenance" | "delivery" | "receipt" | "site_report";
 
@@ -33,27 +25,11 @@ interface TaskItem {
   done: boolean;
 }
 
-const voucherLabels: Record<VoucherType, { ar: string; en: string; badge: string }> = {
-  maintenance: {
-    ar: "سند صيانة",
-    en: "Maintenance",
-    badge: "border-amber-500/35 bg-amber-500/10 text-amber-300",
-  },
-  delivery: {
-    ar: "سند تسليم",
-    en: "Delivery",
-    badge: "border-emerald-500/35 bg-emerald-500/10 text-emerald-300",
-  },
-  receipt: {
-    ar: "سند استلام",
-    en: "Receipt",
-    badge: "border-sky-500/35 bg-sky-500/10 text-sky-300",
-  },
-  site_report: {
-    ar: "كشف موقع",
-    en: "Site Report",
-    badge: "border-indigo-500/35 bg-indigo-500/10 text-indigo-300",
-  },
+const voucherLabels: Record<VoucherType, { ar: string; en: string }> = {
+  maintenance: { ar: "سند صيانة", en: "Maintenance" },
+  delivery: { ar: "سند تسليم", en: "Delivery" },
+  receipt: { ar: "سند استلام", en: "Receipt" },
+  site_report: { ar: "كشف موقع", en: "Site Report" },
 };
 
 const initialVouchers: Voucher[] = [
@@ -104,18 +80,14 @@ export default function SanadatDemoPage() {
   const [tasks, setTasks] = useState<TaskItem[]>(initialTasks);
   const [filter, setFilter] = useState<VoucherType | "all">("all");
 
-  // Create voucher form
   const [vType, setVType] = useState<VoucherType>("maintenance");
   const [client, setClient] = useState("مؤسسة النخبة للأنظمة");
   const [itemText, setItemText] = useState("صيانة جهاز بصمة + تحديث إعدادات الشبكة");
   const [notes, setNotes] = useState("تم الفحص والتأكد من استقرار الاتصال.");
-
-  // New task input
   const [newTask, setNewTask] = useState("");
 
   const selected = vouchers.find((v) => v.id === selectedId) || vouchers[0];
-  const visibleVouchers =
-    filter === "all" ? vouchers : vouchers.filter((v) => v.type === filter);
+  const visibleVouchers = filter === "all" ? vouchers : vouchers.filter((v) => v.type === filter);
 
   function createVoucher(e: React.FormEvent) {
     e.preventDefault();
@@ -129,10 +101,7 @@ export default function SanadatDemoPage() {
       technician: "Ammar Al-Saadi",
       date: "2026-12-17",
       status: "Pending",
-      items: itemText
-        .split("+")
-        .map((s) => s.trim())
-        .filter(Boolean),
+      items: itemText.split("+").map((s) => s.trim()).filter(Boolean),
       notes: notes.trim(),
     };
     setVouchers((prev) => [created, ...prev]);
@@ -141,9 +110,7 @@ export default function SanadatDemoPage() {
 
   function approveVoucher(id: string) {
     setVouchers((prev) =>
-      prev.map((v) =>
-        v.id === id ? { ...v, status: v.status === "Approved" ? "Pending" : "Approved" } : v
-      )
+      prev.map((v) => (v.id === id ? { ...v, status: v.status === "Approved" ? "Pending" : "Approved" } : v))
     );
   }
 
@@ -154,32 +121,28 @@ export default function SanadatDemoPage() {
   function addTask(e: React.FormEvent) {
     e.preventDefault();
     if (!newTask.trim()) return;
-    setTasks((prev) => [
-      { id: `t-${Date.now()}`, title: newTask.trim(), assignee: "Field Engineer", done: false },
-      ...prev,
-    ]);
+    setTasks((prev) => [{ id: `t-${Date.now()}`, title: newTask.trim(), assignee: "Field Engineer", done: false }, ...prev]);
     setNewTask("");
   }
 
   return (
-    <div className="bg-architectural py-10 sm:py-14">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="no-print flex flex-wrap items-center justify-between gap-4">
+    <div className="py-10 sm:py-14">
+      <div className="container-editorial">
+        <div className="no-print flex flex-wrap items-start justify-between gap-4 border-b border-rule pb-6">
           <div>
             <Link
               href="/projects/sanadat-arabic-voucher-task-platform"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-400 hover:text-emerald-300"
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted hover:text-ink"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Sanadat Case Study
             </Link>
-            <h1 className="mt-2 font-display text-2xl font-extrabold text-slate-50 sm:text-3xl">
+            <h1 className="mt-2 font-serif text-3xl font-normal text-ink sm:text-4xl">
               Sanadat (سندات) — Interactive Vouchers &amp; Tasks Demo
             </h1>
-            <p className="mt-1 text-sm text-slate-400">
-              No login required. Issue numbered Arabic operational vouchers (سند صيانة / تسليم /
-              استلام / كشف موقع), toggle admin approvals, preview RTL print documents, and manage
-              technician tasks.
+            <p className="mt-1.5 max-w-2xl text-sm text-ink-secondary">
+              No login required. Issue numbered Arabic vouchers, toggle admin approvals, preview
+              print-ready RTL layouts, and track field technician tasks.
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -190,16 +153,12 @@ export default function SanadatDemoPage() {
                 setTasks(initialTasks);
                 setSelectedId(initialVouchers[0].id);
               }}
-              className="btn-secondary py-2 text-xs"
+              className="btn-outline py-2 text-xs"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset
             </button>
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="btn-primary py-2 text-xs"
-            >
+            <button type="button" onClick={() => window.print()} className="btn-ink py-2 text-xs">
               <Printer className="h-3.5 w-3.5" />
               Print Voucher
             </button>
@@ -207,118 +166,79 @@ export default function SanadatDemoPage() {
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left: Issue New Voucher + Task Board */}
+          {/* Left: Form + Tasks */}
           <div className="no-print space-y-6 lg:col-span-5">
-            <form onSubmit={createVoucher} className="surface-card space-y-3.5 p-5">
-              <div className="flex items-center gap-2 text-emerald-400">
-                <FileText className="h-4 w-4" />
-                <h2 className="font-display text-base font-bold text-slate-50">
-                  Issue New Sequential Voucher
-                </h2>
-              </div>
-
+            <form onSubmit={createVoucher} className="panel-flat space-y-3.5 p-5">
+              <p className="section-label">Issue New Voucher</p>
               <div className="grid grid-cols-2 gap-2">
                 {(Object.keys(voucherLabels) as VoucherType[]).map((t) => (
                   <button
                     key={t}
                     type="button"
                     onClick={() => setVType(t)}
-                    className={`rounded-xl border px-3 py-2 text-xs font-semibold ${
+                    className={`rounded-md border px-2.5 py-2 text-xs font-medium ${
                       vType === t
-                        ? "border-emerald-500/60 bg-emerald-500/15 text-emerald-300"
-                        : "border-slate-800 bg-slate-950 text-slate-300"
+                        ? "border-ink bg-ink text-paper"
+                        : "border-rule bg-paper text-ink-secondary hover:border-ink"
                     }`}
                   >
                     {voucherLabels[t].ar} · {voucherLabels[t].en}
                   </button>
                 ))}
               </div>
-
               <div>
-                <label className="block font-mono text-[10px] uppercase text-slate-400">
-                  Client Name (اسم العميل)
-                </label>
-                <input
-                  dir="rtl"
-                  value={client}
-                  onChange={(e) => setClient(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100"
-                />
+                <label className="section-label block">Client Name (اسم العميل)</label>
+                <input dir="rtl" value={client} onChange={(e) => setClient(e.target.value)} className="input-editorial mt-1" />
               </div>
-
               <div>
-                <label className="block font-mono text-[10px] uppercase text-slate-400">
-                  Line Items (separate with +)
-                </label>
-                <input
-                  dir="rtl"
-                  value={itemText}
-                  onChange={(e) => setItemText(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100"
-                />
+                <label className="section-label block">Items (separate with +)</label>
+                <input dir="rtl" value={itemText} onChange={(e) => setItemText(e.target.value)} className="input-editorial mt-1" />
               </div>
-
               <div>
-                <label className="block font-mono text-[10px] uppercase text-slate-400">
-                  Field Notes (الملاحظات)
-                </label>
-                <input
-                  dir="rtl"
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100"
-                />
+                <label className="section-label block">Notes (الملاحظات)</label>
+                <input dir="rtl" value={notes} onChange={(e) => setNotes(e.target.value)} className="input-editorial mt-1" />
               </div>
-
-              <button type="submit" className="btn-primary w-full py-2.5 text-xs">
+              <button type="submit" className="btn-ink w-full py-2 text-xs">
                 <Plus className="h-3.5 w-3.5" />
                 Generate Numbered Voucher
               </button>
             </form>
 
-            {/* Technician Task Board */}
-            <div className="surface-card p-5">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-sky-400">
-                  <ClipboardList className="h-4 w-4" />
-                  <h2 className="font-display text-base font-bold text-slate-50">
-                    Field Team Task Checklist
-                  </h2>
-                </div>
-                <span className="font-mono text-xs text-emerald-400">
-                  {tasks.filter((t) => t.done).length}/{tasks.length} Done
+            <div className="panel-flat p-5">
+              <div className="flex items-baseline justify-between">
+                <p className="section-label">Technician Tasks</p>
+                <span className="font-mono text-xs text-ink-muted">
+                  {tasks.filter((t) => t.done).length}/{tasks.length} done
                 </span>
               </div>
-
               <form onSubmit={addTask} className="mt-3 flex gap-2">
                 <input
                   value={newTask}
                   onChange={(e) => setNewTask(e.target.value)}
-                  placeholder="Assign new technician task..."
-                  className="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-slate-100"
+                  placeholder="Assign field task..."
+                  className="input-editorial text-xs"
                 />
-                <button type="submit" className="btn-secondary px-3 py-1.5 text-xs">
+                <button type="submit" className="btn-outline shrink-0 px-3 py-1.5 text-xs">
                   Add
                 </button>
               </form>
-
-              <ul className="mt-3 space-y-2">
+              <ul className="mt-3 divide-y divide-rule border-t border-rule">
                 {tasks.map((task) => (
                   <li key={task.id}>
                     <button
                       type="button"
                       onClick={() => toggleTask(task.id)}
-                      className={`flex w-full items-start gap-2.5 rounded-xl border p-3 text-left text-xs transition-colors ${
-                        task.done
-                          ? "border-emerald-500/30 bg-emerald-500/10 text-slate-400 line-through"
-                          : "border-slate-800 bg-obsidian-950/70 text-slate-200 hover:border-slate-700"
+                      className={`flex w-full items-start gap-2.5 py-2.5 text-left text-xs ${
+                        task.done ? "text-ink-muted line-through" : "text-ink"
                       }`}
                     >
-                      <CheckCircle2
-                        className={`mt-0.5 h-4 w-4 shrink-0 ${
-                          task.done ? "text-emerald-400" : "text-slate-600"
+                      <span
+                        className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
+                          task.done ? "border-ink bg-ink text-paper" : "border-rule-strong"
                         }`}
-                      />
+                      >
+                        {task.done && <Check className="h-3 w-3" />}
+                      </span>
                       <span>{task.title}</span>
                     </button>
                   </li>
@@ -327,59 +247,41 @@ export default function SanadatDemoPage() {
             </div>
           </div>
 
-          {/* Right: Live Printable RTL Voucher Preview + Archive */}
+          {/* Right: Printable Voucher + Archive */}
           <div className="space-y-6 lg:col-span-7">
-            {/* Printable Voucher Document */}
-            <div
-              dir="rtl"
-              className="print-sheet rounded-2xl border border-slate-700 bg-slate-950/95 p-6 shadow-2xl sm:p-8"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-4">
+            <div dir="rtl" className="print-sheet panel-flat p-6 sm:p-8">
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-rule pb-4">
                 <div>
-                  <span
-                    className={`inline-block rounded-full border px-3 py-0.5 text-xs font-semibold ${voucherLabels[selected.type].badge}`}
-                  >
+                  <span className="rounded border border-rule bg-paper-subtle px-2.5 py-0.5 text-xs font-medium text-ink">
                     {voucherLabels[selected.type].ar} · {voucherLabels[selected.type].en}
                   </span>
-                  <h3 className="mt-2 font-display text-xl font-bold text-slate-50 print:text-slate-950">
+                  <h2 className="mt-2 font-serif text-2xl font-medium text-ink">
                     سند عمليات رقم {selected.number}
-                  </h3>
+                  </h2>
                 </div>
-                <div className="text-left font-mono text-xs text-slate-400" dir="ltr">
+                <div className="text-left font-mono text-xs text-ink-muted" dir="ltr">
                   <p>Date: {selected.date}</p>
-                  <p className="mt-1">
-                    Status:{" "}
-                    <span
-                      className={
-                        selected.status === "Approved" ? "text-emerald-400" : "text-amber-300"
-                      }
-                    >
-                      {selected.status}
-                    </span>
-                  </p>
+                  <p className="mt-1">Status: {selected.status}</p>
                 </div>
               </div>
 
               <div className="mt-5 grid grid-cols-2 gap-4 text-sm">
-                <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
-                  <p className="text-[11px] text-slate-400">العميل / الجهة</p>
-                  <p className="mt-1 font-semibold text-slate-100">{selected.client}</p>
+                <div className="panel-muted p-3">
+                  <p className="text-[11px] text-ink-muted">العميل / الجهة</p>
+                  <p className="mt-0.5 font-medium text-ink">{selected.client}</p>
                 </div>
-                <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
-                  <p className="text-[11px] text-slate-400">المهندس المسؤول</p>
-                  <p className="mt-1 font-semibold text-slate-100">{selected.technician}</p>
+                <div className="panel-muted p-3">
+                  <p className="text-[11px] text-ink-muted">المهندس المسؤول</p>
+                  <p className="mt-0.5 font-medium text-ink">{selected.technician}</p>
                 </div>
               </div>
 
               <div className="mt-5">
-                <p className="text-xs font-semibold text-slate-400">البنود والأعمال المنفذة</p>
-                <ul className="mt-2 space-y-2">
+                <p className="text-xs font-medium text-ink-muted">البنود والأعمال المنفذة</p>
+                <ul className="mt-2 divide-y divide-rule border-y border-rule">
                   {selected.items.map((it, idx) => (
-                    <li
-                      key={`${it}-${idx}`}
-                      className="flex items-center gap-2 rounded-lg border border-slate-800/80 bg-slate-900/40 px-3 py-2 text-sm text-slate-200"
-                    >
-                      <span className="font-mono text-xs text-emerald-400">0{idx + 1}</span>
+                    <li key={`${it}-${idx}`} className="flex items-center gap-3 py-2.5 text-sm text-ink">
+                      <span className="font-mono text-xs text-ink-muted">0{idx + 1}</span>
                       <span>{it}</span>
                     </li>
                   ))}
@@ -387,68 +289,58 @@ export default function SanadatDemoPage() {
               </div>
 
               {selected.notes && (
-                <div className="mt-4 rounded-xl border border-slate-800 bg-slate-900/50 p-3 text-xs text-slate-300">
-                  <strong className="text-slate-100">ملاحظات: </strong>
+                <p className="mt-4 text-xs text-ink-secondary">
+                  <strong className="text-ink">ملاحظات: </strong>
                   {selected.notes}
-                </div>
+                </p>
               )}
 
-              <div className="no-print mt-5 flex items-center justify-between border-t border-slate-800 pt-4">
+              <div className="no-print mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-rule pt-4">
                 <button
                   type="button"
                   onClick={() => approveVoucher(selected.id)}
-                  className="btn-secondary py-2 text-xs"
+                  className="btn-outline py-1.5 text-xs"
                 >
-                  {selected.status === "Approved" ? "Mark Pending" : "Approve Voucher (Admin)"}
+                  {selected.status === "Approved" ? "Mark Pending" : "Approve Voucher"}
                 </button>
-                <span className="font-mono text-[11px] text-slate-500" dir="ltr">
-                  © {new Date().getFullYear()} Ammar Al-Saadi · DomPDF / Ar-PHP Ready
+                <span className="font-mono text-[11px] text-ink-muted" dir="ltr">
+                  © {new Date().getFullYear()} Ammar Al-Saadi
                 </span>
               </div>
             </div>
 
-            {/* Archive Filter */}
-            <div className="no-print surface-card p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-display text-sm font-bold text-slate-50">
-                  Voucher Archive ({visibleVouchers.length})
-                </h2>
-                <div className="flex flex-wrap gap-1.5">
-                  {(["all", "maintenance", "delivery", "receipt", "site_report"] as const).map(
-                    (f) => (
-                      <button
-                        key={f}
-                        type="button"
-                        onClick={() => setFilter(f)}
-                        className={`rounded-lg px-2.5 py-1 font-mono text-[11px] ${
-                          filter === f
-                            ? "bg-emerald-500 text-slate-950 font-semibold"
-                            : "bg-slate-900 text-slate-400 hover:text-white"
-                        }`}
-                      >
-                        {f === "all" ? "All" : voucherLabels[f].en}
-                      </button>
-                    )
-                  )}
+            <div className="no-print panel-flat p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-3">
+                <p className="section-label">Archive ({visibleVouchers.length})</p>
+                <div className="flex flex-wrap gap-3 text-xs">
+                  {(["all", "maintenance", "delivery", "receipt", "site_report"] as const).map((f) => (
+                    <button
+                      key={f}
+                      type="button"
+                      onClick={() => setFilter(f)}
+                      className={
+                        filter === f ? "font-semibold text-ink underline underline-offset-4" : "text-ink-muted hover:text-ink"
+                      }
+                    >
+                      {f === "all" ? "All" : voucherLabels[f].en}
+                    </button>
+                  ))}
                 </div>
               </div>
-              <div className="mt-3 space-y-2">
+              <div className="divide-y divide-rule">
                 {visibleVouchers.map((v) => (
                   <button
                     key={v.id}
                     type="button"
                     onClick={() => setSelectedId(v.id)}
-                    className={`flex w-full items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition-colors ${
-                      selected.id === v.id
-                        ? "border-emerald-500/50 bg-emerald-500/10"
-                        : "border-slate-800 bg-obsidian-950/60 hover:border-slate-700"
+                    className={`flex w-full items-center justify-between py-3 text-left text-xs ${
+                      selected.id === v.id ? "font-semibold text-ink" : "text-ink-secondary hover:text-ink"
                     }`}
                   >
-                    <div>
-                      <span className="font-mono text-xs font-bold text-emerald-300">{v.number}</span>
-                      <span className="ml-2 text-xs text-slate-200">{v.client}</span>
-                    </div>
-                    <span className="font-mono text-[11px] text-slate-400">
+                    <span>
+                      <span className="font-mono">{v.number}</span> · {v.client}
+                    </span>
+                    <span className="font-mono text-[11px] text-ink-muted">
                       {voucherLabels[v.type].en} · {v.status}
                     </span>
                   </button>

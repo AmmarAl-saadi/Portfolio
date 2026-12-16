@@ -2,17 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import {
-  AlertTriangle,
-  ArrowLeft,
-  CheckCircle2,
-  Package,
-  Plus,
-  RotateCcw,
-  Trash2,
-  TrendingUp,
-  Wallet,
-} from "lucide-react";
+import { AlertTriangle, ArrowLeft, Plus, RotateCcw, Trash2 } from "lucide-react";
 
 interface Piece {
   id: string;
@@ -45,12 +35,7 @@ const initialPieces: Piece[] = [
     supplier: "Al-Noor Wholesale",
     purchaseDate: "2026-11-04",
     purchasePrice: 680.0,
-    sale: {
-      customer: "Tariq Trading",
-      saleDate: "2026-11-09",
-      salePrice: 825.5,
-      status: "done",
-    },
+    sale: { customer: "Tariq Trading", saleDate: "2026-11-09", salePrice: 825.5, status: "done" },
   },
   {
     id: "p2",
@@ -59,12 +44,7 @@ const initialPieces: Piece[] = [
     supplier: "Levant Supply Co.",
     purchaseDate: "2026-11-12",
     purchasePrice: 245.25,
-    sale: {
-      customer: "Horizon Offices",
-      saleDate: "2026-11-15",
-      salePrice: 315.0,
-      status: "done",
-    },
+    sale: { customer: "Horizon Offices", saleDate: "2026-11-15", salePrice: 315.0, status: "done" },
   },
   {
     id: "p3",
@@ -73,12 +53,7 @@ const initialPieces: Piece[] = [
     supplier: "Al-Noor Wholesale",
     purchaseDate: "2026-11-20",
     purchasePrice: 340.0,
-    sale: {
-      customer: "Studio Nine",
-      saleDate: "2026-12-01",
-      salePrice: 410.0,
-      status: "pending",
-    },
+    sale: { customer: "Studio Nine", saleDate: "2026-12-01", salePrice: 410.0, status: "pending" },
   },
   {
     id: "p4",
@@ -107,7 +82,6 @@ export default function SafiDemoPage() {
   const [newSupplier, setNewSupplier] = useState("Amman Wholesale");
   const [newCost, setNewCost] = useState("150.000");
 
-  // Quick sale modal state
   const [sellingId, setSellingId] = useState<string | null>(null);
   const [saleCustomer, setSaleCustomer] = useState("Walk-in Client");
   const [salePrice, setSalePrice] = useState("210.000");
@@ -132,12 +106,8 @@ export default function SafiDemoPage() {
       }
     }
 
-    const totalExpenses = ledger
-      .filter((l) => l.type === "expense")
-      .reduce((acc, r) => acc + r.amount, 0);
-    const otherIncome = ledger
-      .filter((l) => l.type === "income")
-      .reduce((acc, r) => acc + r.amount, 0);
+    const totalExpenses = ledger.filter((l) => l.type === "expense").reduce((a, r) => a + r.amount, 0);
+    const otherIncome = ledger.filter((l) => l.type === "income").reduce((a, r) => a + r.amount, 0);
     const netProfit = grossProfit + otherIncome - totalExpenses;
 
     return { grossProfit, pendingProfit, inStockCount, inStockValue, totalExpenses, otherIncome, netProfit };
@@ -173,15 +143,7 @@ export default function SafiDemoPage() {
     setPieces((prev) =>
       prev.map((p) =>
         p.id === piece.id
-          ? {
-              ...p,
-              sale: {
-                customer: saleCustomer.trim() || "Client",
-                saleDate,
-                salePrice: sp,
-                status: saleStatus,
-              },
-            }
+          ? { ...p, sale: { customer: saleCustomer.trim() || "Client", saleDate, salePrice: sp, status: saleStatus } }
           : p
       )
     );
@@ -204,7 +166,7 @@ export default function SafiDemoPage() {
 
   function deletePurchase(piece: Piece) {
     if (piece.sale) {
-      setErrorMsg("Referential Integrity Guard: Cannot delete a purchase with an active sale. Reverse the sale first.");
+      setErrorMsg("Referential Integrity Guard: Cannot delete a purchase with an active sale. Return it to stock first.");
       return;
     }
     setErrorMsg(null);
@@ -212,22 +174,22 @@ export default function SafiDemoPage() {
   }
 
   return (
-    <div className="bg-architectural py-10 sm:py-14">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="py-10 sm:py-14">
+      <div className="container-editorial">
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-rule pb-6">
           <div>
             <Link
               href="/projects/safi-merchant-profit-treasury"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-400 hover:text-emerald-300"
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted hover:text-ink"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Safi Case Study
             </Link>
-            <h1 className="mt-2 font-display text-2xl font-extrabold text-slate-50 sm:text-3xl">
+            <h1 className="mt-2 font-serif text-3xl font-normal text-ink sm:text-4xl">
               Safi (صافي) — Interactive Profit &amp; Inventory Demo
             </h1>
-            <p className="mt-1 text-sm text-slate-400">
-              No login required. Test Safi&apos;s real accounting engine: 3-decimal JOD precision,
+            <p className="mt-1.5 max-w-2xl text-sm text-ink-secondary">
+              No login required. Test Safi&apos;s accounting rules: 3-decimal JOD precision,
               settled-only P&amp;L, loss safeguards, chronological date checks, and 1:1 stock returns.
             </p>
           </div>
@@ -239,171 +201,120 @@ export default function SafiDemoPage() {
               setErrorMsg(null);
               setSellingId(null);
             }}
-            className="btn-secondary py-2 text-xs"
+            className="btn-outline py-2 text-xs"
           >
             <RotateCcw className="h-3.5 w-3.5" />
-            Reset Sample Data
+            Reset Data
           </button>
         </div>
 
         {errorMsg && (
-          <div className="mt-5 flex items-center gap-2.5 rounded-xl border border-amber-500/45 bg-amber-500/10 p-4 text-xs text-amber-200">
-            <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
+          <div className="mt-5 flex items-center gap-2.5 rounded-md border border-red-300 bg-red-50 p-3.5 text-xs text-red-900">
+            <AlertTriangle className="h-4 w-4 shrink-0 text-red-700" />
             <span>{errorMsg}</span>
           </div>
         )}
 
-        {/* Executive KPI Cards */}
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="surface-card border-emerald-500/35 p-5">
-            <p className="font-mono text-[10px] uppercase tracking-wider text-emerald-400">
-              Net Profit (Settled Only)
-            </p>
-            <p className="mt-1.5 font-mono text-xl font-bold text-slate-50">
-              {formatJOD(metrics.netProfit)}
-            </p>
-            <p className="mt-1 text-[11px] text-slate-400">
-              Gross {formatJOD(metrics.grossProfit)} + Inc − Exp
-            </p>
+        {/* KPI Strip */}
+        <dl className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="panel-flat p-5">
+            <dt className="section-label">Net Profit (Settled)</dt>
+            <dd className="mt-1.5 font-mono text-xl font-semibold text-ink">{formatJOD(metrics.netProfit)}</dd>
+            <p className="mt-1 text-xs text-ink-muted">Gross + Other Income − Expenses</p>
           </div>
-
-          <div className="surface-card p-5">
-            <p className="font-mono text-[10px] uppercase tracking-wider text-sky-400">
-              Gross Profit (Done Sales)
-            </p>
-            <p className="mt-1.5 font-mono text-xl font-bold text-slate-50">
-              {formatJOD(metrics.grossProfit)}
-            </p>
-            <p className="mt-1 text-[11px] text-slate-400">
-              Pending Excluded: {formatJOD(metrics.pendingProfit)}
-            </p>
+          <div className="panel-flat p-5">
+            <dt className="section-label">Gross Profit (Done)</dt>
+            <dd className="mt-1.5 font-mono text-xl font-semibold text-ink">{formatJOD(metrics.grossProfit)}</dd>
+            <p className="mt-1 text-xs text-ink-muted">Pending excluded: {formatJOD(metrics.pendingProfit)}</p>
           </div>
-
-          <div className="surface-card p-5">
-            <p className="font-mono text-[10px] uppercase tracking-wider text-amber-400">
-              Operating Expenses
-            </p>
-            <p className="mt-1.5 font-mono text-xl font-bold text-slate-50">
-              {formatJOD(metrics.totalExpenses)}
-            </p>
-            <p className="mt-1 text-[11px] text-slate-400">
-              Other Income: +{formatJOD(metrics.otherIncome)}
-            </p>
+          <div className="panel-flat p-5">
+            <dt className="section-label">Operating Expenses</dt>
+            <dd className="mt-1.5 font-mono text-xl font-semibold text-ink">{formatJOD(metrics.totalExpenses)}</dd>
+            <p className="mt-1 text-xs text-ink-muted">Other Income: +{formatJOD(metrics.otherIncome)}</p>
           </div>
-
-          <div className="surface-card p-5">
-            <p className="font-mono text-[10px] uppercase tracking-wider text-indigo-400">
-              In-Stock Inventory
-            </p>
-            <p className="mt-1.5 font-mono text-xl font-bold text-slate-50">
-              {metrics.inStockCount} Pieces
-            </p>
-            <p className="mt-1 text-[11px] text-slate-400">
-              Cost Basis: {formatJOD(metrics.inStockValue)}
-            </p>
+          <div className="panel-flat p-5">
+            <dt className="section-label">In-Stock Inventory</dt>
+            <dd className="mt-1.5 font-mono text-xl font-semibold text-ink">{metrics.inStockCount} Pieces</dd>
+            <p className="mt-1 text-xs text-ink-muted">Cost basis: {formatJOD(metrics.inStockValue)}</p>
           </div>
-        </div>
+        </dl>
 
-        {/* Add Purchase Bar */}
-        <form
-          onSubmit={addPurchase}
-          className="surface-card mt-6 grid grid-cols-1 gap-3 p-5 md:grid-cols-12"
-        >
+        {/* Add Purchase */}
+        <form onSubmit={addPurchase} className="panel-muted mt-6 grid grid-cols-1 gap-3 p-5 md:grid-cols-12">
           <div className="md:col-span-5">
-            <label className="block font-mono text-[10px] uppercase text-slate-400">
-              New Inventory Piece Name
-            </label>
+            <label className="section-label block">New Inventory Piece</label>
             <input
               value={newItem}
               onChange={(e) => setNewItem(e.target.value)}
               placeholder="e.g. HP EliteBook 840 G10"
-              className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-emerald-500 focus:outline-none"
+              className="input-editorial mt-1"
             />
           </div>
           <div className="md:col-span-3">
-            <label className="block font-mono text-[10px] uppercase text-slate-400">Supplier</label>
+            <label className="section-label block">Supplier</label>
             <input
               value={newSupplier}
               onChange={(e) => setNewSupplier(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-emerald-500 focus:outline-none"
+              className="input-editorial mt-1"
             />
           </div>
           <div className="md:col-span-2">
-            <label className="block font-mono text-[10px] uppercase text-slate-400">
-              Cost (JOD)
-            </label>
+            <label className="section-label block">Cost (JOD)</label>
             <input
               type="number"
               step="0.001"
               value={newCost}
               onChange={(e) => setNewCost(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-sm text-slate-100 focus:border-emerald-500 focus:outline-none"
+              className="input-editorial mt-1 font-mono"
             />
           </div>
           <div className="flex items-end md:col-span-2">
-            <button type="submit" className="btn-primary w-full py-2.5 text-xs">
+            <button type="submit" className="btn-ink w-full py-2 text-xs">
               <Plus className="h-3.5 w-3.5" />
               Add Piece
             </button>
           </div>
         </form>
 
-        {/* Per-Piece Lifecycle Table */}
-        <div className="surface-card mt-6 p-5 sm:p-6">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-            <div className="flex items-center gap-2">
-              <Package className="h-4 w-4 text-emerald-400" />
-              <h2 className="font-display text-base font-bold text-slate-50">
-                Per-Piece Purchase &amp; Resale Ledger (1:1 Integrity)
-              </h2>
-            </div>
-            <span className="font-mono text-xs text-slate-400">{pieces.length} units</span>
+        {/* Ledger */}
+        <div className="panel-flat mt-6 p-5 sm:p-6">
+          <div className="flex items-baseline justify-between border-b border-rule pb-3">
+            <h2 className="font-serif text-xl text-ink">Per-Piece Purchase &amp; Resale Ledger</h2>
+            <span className="font-mono text-xs text-ink-muted">{pieces.length} units</span>
           </div>
 
-          <div className="mt-4 space-y-3">
+          <div className="divide-y divide-rule">
             {pieces.map((p) => {
               const profit = p.sale ? p.sale.salePrice - p.purchasePrice : null;
               const isLoss = profit !== null && profit < 0;
               return (
-                <div
-                  key={p.id}
-                  className="rounded-xl border border-slate-800/90 bg-obsidian-950/75 p-4"
-                >
+                <div key={p.id} className="py-4">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-xs text-emerald-400">{p.sku}</span>
-                        <p className="font-display text-sm font-bold text-slate-100">{p.item}</p>
-                        {!p.sale ? (
-                          <span className="rounded-full border border-indigo-500/35 bg-indigo-500/10 px-2 py-0.5 font-mono text-[10px] text-indigo-300">
-                            In Stock (في المخزن)
-                          </span>
-                        ) : p.sale.status === "done" ? (
-                          <span className="rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
-                            Sold · Done
-                          </span>
-                        ) : (
-                          <span className="rounded-full border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] text-amber-300">
-                            Sold · Pending
-                          </span>
-                        )}
+                        <span className="font-mono text-xs text-ink-muted">{p.sku}</span>
+                        <p className="text-sm font-semibold text-ink">{p.item}</p>
+                        <span className="rounded border border-rule bg-paper-subtle px-2 py-0.5 font-mono text-[10px] text-ink-secondary">
+                          {!p.sale
+                            ? "In Stock"
+                            : p.sale.status === "done"
+                            ? "Sold · Done"
+                            : "Sold · Pending"}
+                        </span>
                         {isLoss && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/40 bg-rose-500/15 px-2 py-0.5 font-mono text-[10px] text-rose-300">
-                            <AlertTriangle className="h-3 w-3" />
-                            Below Cost Loss Flag
+                          <span className="rounded border border-red-300 bg-red-50 px-2 py-0.5 font-mono text-[10px] text-red-800">
+                            Loss Flag
                           </span>
                         )}
                       </div>
-                      <p className="mt-1 font-mono text-xs text-slate-400">
-                        Bought from {p.supplier} on {p.purchaseDate} · Cost:{" "}
-                        <span className="text-slate-200">{formatJOD(p.purchasePrice)}</span>
+                      <p className="mt-1 font-mono text-xs text-ink-muted">
+                        Bought from {p.supplier} ({p.purchaseDate}) · Cost {formatJOD(p.purchasePrice)}
                         {p.sale && (
                           <>
                             {" "}
                             → Sold to {p.sale.customer} ({p.sale.saleDate}) for{" "}
-                            <span className="text-emerald-300">{formatJOD(p.sale.salePrice)}</span>
-                            {" · "}Profit:{" "}
-                            <span className={isLoss ? "text-rose-400" : "text-emerald-300"}>
+                            <span className="text-ink">{formatJOD(p.sale.salePrice)}</span> · Profit{" "}
+                            <span className={isLoss ? "font-semibold text-red-700" : "font-semibold text-ink"}>
                               {profit! >= 0 ? "+" : ""}
                               {formatJOD(profit!)}
                             </span>
@@ -421,9 +332,8 @@ export default function SafiDemoPage() {
                             setSalePrice((p.purchasePrice + 55).toFixed(3));
                             setErrorMsg(null);
                           }}
-                          className="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 font-mono text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25"
+                          className="btn-ink py-1.5 text-xs"
                         >
-                          <TrendingUp className="mr-1 inline h-3.5 w-3.5" />
                           Record Sale
                         </button>
                       ) : (
@@ -431,15 +341,14 @@ export default function SafiDemoPage() {
                           <button
                             type="button"
                             onClick={() => toggleSaleStatus(p.id)}
-                            className="rounded-lg border border-sky-500/35 bg-sky-500/10 px-2.5 py-1.5 font-mono text-[11px] text-sky-300 hover:bg-sky-500/20"
+                            className="btn-outline py-1.5 text-xs"
                           >
-                            <CheckCircle2 className="mr-1 inline h-3 w-3" />
-                            Toggle {p.sale.status === "done" ? "Pending" : "Done"}
+                            Mark {p.sale.status === "done" ? "Pending" : "Done"}
                           </button>
                           <button
                             type="button"
                             onClick={() => reverseSale(p.id)}
-                            className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono text-[11px] text-slate-300 hover:text-white"
+                            className="btn-outline py-1.5 text-xs"
                           >
                             Return to Stock
                           </button>
@@ -448,7 +357,7 @@ export default function SafiDemoPage() {
                       <button
                         type="button"
                         onClick={() => deletePurchase(p)}
-                        className="rounded-lg border border-slate-800 bg-slate-900 p-1.5 text-slate-400 hover:border-rose-500/40 hover:text-rose-300"
+                        className="rounded-md border border-rule p-1.5 text-ink-muted hover:border-ink hover:text-ink"
                         title="Delete purchase (protected if sold)"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -457,40 +366,35 @@ export default function SafiDemoPage() {
                   </div>
 
                   {sellingId === p.id && (
-                    <div className="mt-4 grid grid-cols-1 gap-3 border-t border-slate-800 pt-4 sm:grid-cols-5">
+                    <div className="mt-4 grid grid-cols-1 gap-2.5 border-t border-rule pt-4 sm:grid-cols-5">
                       <input
                         value={saleCustomer}
                         onChange={(e) => setSaleCustomer(e.target.value)}
                         placeholder="Customer"
-                        className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100"
+                        className="input-editorial text-xs"
                       />
                       <input
                         type="number"
                         step="0.001"
                         value={salePrice}
                         onChange={(e) => setSalePrice(e.target.value)}
-                        placeholder="Sale Price (JOD)"
-                        className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs text-slate-100"
+                        className="input-editorial font-mono text-xs"
                       />
                       <input
                         type="date"
                         value={saleDate}
                         onChange={(e) => setSaleDate(e.target.value)}
-                        className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs text-slate-100"
+                        className="input-editorial font-mono text-xs"
                       />
                       <select
                         value={saleStatus}
                         onChange={(e) => setSaleStatus(e.target.value as "done" | "pending")}
-                        className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100"
+                        className="input-editorial text-xs"
                       >
                         <option value="done">Settled (Done)</option>
                         <option value="pending">Unsettled (Pending)</option>
                       </select>
-                      <button
-                        type="button"
-                        onClick={() => recordSale(p)}
-                        className="btn-primary py-1.5 text-xs"
-                      >
+                      <button type="button" onClick={() => recordSale(p)} className="btn-ink py-1.5 text-xs">
                         Confirm Sale
                       </button>
                     </div>
@@ -501,35 +405,23 @@ export default function SafiDemoPage() {
           </div>
         </div>
 
-        {/* Treasury / Expenses Strip */}
-        <div className="surface-card mt-6 p-5">
-          <div className="flex items-center gap-2 text-amber-300">
-            <Wallet className="h-4 w-4" />
-            <h2 className="font-display text-sm font-bold text-slate-50">
-              Treasury Expenses &amp; Other Income Sample
-            </h2>
-          </div>
+        {/* Treasury Strip */}
+        <div className="panel-muted mt-6 p-5">
+          <p className="section-label">Treasury Sample Entries</p>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
             {ledger.map((row) => (
-              <div
-                key={row.id}
-                className="rounded-xl border border-slate-800 bg-obsidian-950/80 p-3.5"
-              >
-                <p className="text-xs font-semibold text-slate-100">{row.title}</p>
-                <p className="mt-1 font-mono text-[11px] text-slate-400">{row.date}</p>
-                <p
-                  className={`mt-1.5 font-mono text-sm font-bold ${
-                    row.type === "income" ? "text-emerald-300" : "text-rose-300"
-                  }`}
-                >
-                  {row.type === "income" ? "+" : "-"}
+              <div key={row.id} className="panel-flat p-3.5">
+                <p className="text-xs font-medium text-ink">{row.title}</p>
+                <p className="mt-0.5 font-mono text-[11px] text-ink-muted">{row.date}</p>
+                <p className="mt-1.5 font-mono text-sm font-semibold text-ink">
+                  {row.type === "income" ? "+" : "−"}
                   {formatJOD(row.amount)}
                 </p>
               </div>
             ))}
           </div>
-          <p className="mt-4 font-mono text-[11px] text-slate-500">
-            © {new Date().getFullYear()} Ammar Al-Saadi · Interactive Sandbox Demo (Sample Data Only)
+          <p className="mt-4 font-mono text-[11px] text-ink-muted">
+            © {new Date().getFullYear()} Ammar Al-Saadi · Zero-Login Interactive Sandbox
           </p>
         </div>
       </div>

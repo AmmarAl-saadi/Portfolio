@@ -18,7 +18,7 @@ export default function CopyButton({ value, label, className = "" }: CopyButtonP
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback ignored if clipboard blocked
+      // Clipboard blocked
     }
   }
 
@@ -26,19 +26,21 @@ export default function CopyButton({ value, label, className = "" }: CopyButtonP
     <button
       type="button"
       onClick={handleCopy}
-      className={`inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 font-mono text-xs text-slate-300 transition-colors hover:border-emerald-500/40 hover:text-emerald-300 ${className}`}
+      className={`inline-flex items-center gap-1.5 font-mono text-xs text-ink-secondary transition-colors hover:text-ink ${className}`}
       aria-label={`Copy ${label || value}`}
       title={`Copy ${value}`}
     >
       {copied ? (
         <>
-          <Check className="h-3.5 w-3.5 text-emerald-400" />
-          <span className="text-emerald-300">Copied</span>
+          <Check className="h-3.5 w-3.5 text-ink" />
+          <span className="font-medium text-ink">Copied</span>
         </>
       ) : (
         <>
-          <Copy className="h-3.5 w-3.5 text-slate-400" />
-          <span>{label || value}</span>
+          <Copy className="h-3.5 w-3.5 text-ink-muted" />
+          <span className="underline decoration-rule-strong underline-offset-4 hover:decoration-ink">
+            {label || value}
+          </span>
         </>
       )}
     </button>

@@ -1,124 +1,87 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
-import MonogramMark from "@/components/MonogramMark";
 import { siteConfig, withBasePath } from "@/lib/projects";
 
 export default function Footer() {
   return (
-    <footer className="no-print border-t border-slate-800/80 bg-obsidian-950">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <footer className="no-print border-t border-rule bg-paper">
+      <div className="container-editorial py-12">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
-            <div className="flex items-center gap-3">
-              <MonogramMark size="sm" />
-              <div>
-                <p className="font-display text-sm font-bold text-slate-50">{siteConfig.name}</p>
-                <p className="font-mono text-xs text-slate-400">
-                  {siteConfig.roleTitle} · {siteConfig.positioning}
-                </p>
-              </div>
-            </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-              Engineering reliable full-stack platforms, Arabic enterprise &amp; ERP systems,
-              on-premise AI appliances, and resilient IT infrastructure.
+            <p className="font-serif text-lg font-medium text-ink">{siteConfig.name}</p>
+            <p className="mt-1 font-mono text-xs text-ink-muted">
+              Full-Stack Software Engineer · {siteConfig.location}
             </p>
-            <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs text-slate-400">
-              <MapPin className="h-3.5 w-3.5 text-emerald-400" />
-              {siteConfig.location}
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-secondary">
+              Production web platforms, Arabic financial &amp; ERP systems, on-premise computer
+              vision, and enterprise IT infrastructure.
             </p>
           </div>
 
           <div className="md:col-span-3">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Navigation
-            </p>
-            <ul className="mt-3 space-y-2 text-sm text-slate-300">
+            <p className="section-label">Index</p>
+            <ul className="mt-3 space-y-2 text-sm text-ink-secondary">
               <li>
-                <Link href="/projects" className="hover:text-emerald-300">
-                  Production Systems
+                <Link href="/projects" className="hover:text-ink">
+                  Selected Work
                 </Link>
               </li>
               <li>
-                <Link href="/resume" className="hover:text-emerald-300">
-                  Interactive Resume
+                <Link href="/demos" className="hover:text-ink">
+                  Interactive Demos
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-emerald-300">
-                  Engineering Profile
+                <Link href="/resume" className="hover:text-ink">
+                  Resume
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-emerald-300">
-                  Contact &amp; Availability
+                <Link href="/about" className="hover:text-ink">
+                  About
                 </Link>
               </li>
               <li>
                 <a
                   href={withBasePath(siteConfig.cvPdfPath)}
                   download
-                  className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300"
+                  className="link-editorial font-medium text-ink"
                 >
                   Download CV (PDF)
-                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </li>
             </ul>
           </div>
 
           <div className="md:col-span-4">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Direct Contact
-            </p>
-            <ul className="mt-3 space-y-2.5 text-sm text-slate-300">
+            <p className="section-label">Contact</p>
+            <ul className="mt-3 space-y-2 text-sm text-ink-secondary">
               <li>
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="inline-flex items-center gap-2 hover:text-emerald-300"
-                >
-                  <Mail className="h-4 w-4 text-slate-500" />
+                <a href={`mailto:${siteConfig.email}`} className="hover:text-ink">
                   {siteConfig.email}
                 </a>
               </li>
               <li>
-                <a
-                  href={siteConfig.phoneHref}
-                  className="inline-flex items-center gap-2 hover:text-emerald-300"
-                >
-                  <Phone className="h-4 w-4 text-slate-500" />
+                <a href={siteConfig.phoneHref} className="hover:text-ink">
                   {siteConfig.phoneDisplay}
                 </a>
               </li>
               <li>
-                <a
-                  href={siteConfig.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-emerald-300"
-                >
-                  <LinkedInIcon className="h-4 w-4 text-slate-500" />
-                  {siteConfig.linkedinHandle}
+                <a href={siteConfig.linkedin} target="_blank" rel="noreferrer" className="hover:text-ink">
+                  LinkedIn ↗
                 </a>
               </li>
               <li>
-                <a
-                  href={siteConfig.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-emerald-300"
-                >
-                  <GitHubIcon className="h-4 w-4 text-slate-500" />
-                  {siteConfig.githubHandle}
+                <a href={siteConfig.github} target="_blank" rel="noreferrer" className="hover:text-ink">
+                  GitHub ↗
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-800/80 pt-6 text-xs text-slate-500 sm:flex-row">
-          <p>© {new Date().getFullYear()} {siteConfig.name}. Engineered with Next.js &amp; TypeScript.</p>
-          <p className="font-mono">Amman, Jordan · Built for clarity &amp; speed</p>
+        <div className="mt-10 flex flex-col justify-between gap-2 border-t border-rule pt-6 font-mono text-[11px] text-ink-muted sm:flex-row">
+          <p>© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
+          <p>Amman, Jordan</p>
         </div>
       </div>
     </footer>

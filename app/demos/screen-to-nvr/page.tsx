@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Activity, ArrowLeft, Cpu, RefreshCw, Shield, Terminal, Zap } from "lucide-react";
+import { ArrowLeft, RefreshCw } from "lucide-react";
 import CopyButton from "@/components/CopyButton";
 
 const initialLogs = [
@@ -32,8 +32,8 @@ export default function ScreenToNvrDemoPage() {
     setRecovering(true);
     const ts = new Date().toTimeString().slice(0, 8);
     setLogs((prev) => [
-      `[${ts}] [WARN] Watchdog: Display resolution change detected — FFmpeg exited (code 1)`,
-      `[${ts}] [INFO] Watchdog: Re-initializing DXGI capture + ${encoder} (${resolution} @ ${fps}fps)...`,
+      `[${ts}] [WARN] Watchdog: Display resolution changed — FFmpeg exited (code 1)`,
+      `[${ts}] [INFO] Watchdog: Restarting DXGI + ${encoder} (${resolution} @ ${fps}fps)...`,
       ...prev,
     ]);
     setTimeout(() => {
@@ -48,191 +48,125 @@ export default function ScreenToNvrDemoPage() {
   }
 
   return (
-    <div className="bg-architectural py-10 sm:py-14">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="py-10 sm:py-14">
+      <div className="container-editorial">
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-rule pb-6">
           <div>
             <Link
               href="/projects/pc-screen-to-nvr-streaming-agent"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-400 hover:text-emerald-300"
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted hover:text-ink"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to PC Screen-to-NVR Case Study
             </Link>
-            <h1 className="mt-2 font-display text-2xl font-extrabold text-slate-50 sm:text-3xl">
-              PC Screen-to-NVR Agent — Live Status Dashboard (:8080)
+            <h1 className="mt-2 font-serif text-3xl font-normal text-ink sm:text-4xl">
+              PC Screen-to-NVR Agent — Status Dashboard (:8080)
             </h1>
-            <p className="mt-1 text-sm text-slate-400">
-              Interactive replica of the local Waitress/Flask operations console with live RTSP URL
-              generator and auto-recovering Python ServiceWatchdog simulation.
+            <p className="mt-1.5 max-w-2xl text-sm text-ink-secondary">
+              No login required. Generate Hikvision/Dahua RTSP stream URLs and simulate an
+              auto-recovering Python ServiceWatchdog restart.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={simulateWatchdogRecovery}
-            className="btn-primary py-2.5 text-xs"
-          >
+          <button type="button" onClick={simulateWatchdogRecovery} className="btn-ink py-2 text-xs">
             <RefreshCw className={`h-3.5 w-3.5 ${recovering ? "animate-spin" : ""}`} />
-            {recovering ? "Watchdog Restarting..." : "Simulate Display Change / Recovery"}
+            {recovering ? "Recovering..." : "Simulate Watchdog Recovery"}
           </button>
         </div>
 
-        {/* Status Cards */}
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="surface-card p-4">
-            <p className="font-mono text-[10px] uppercase text-slate-400">Pipeline State</p>
-            <p
-              className={`mt-1 inline-flex items-center gap-1.5 font-mono text-sm font-bold ${
-                recovering ? "text-amber-300" : "text-emerald-300"
-              }`}
-            >
-              <Activity className="h-4 w-4" />
+        <dl className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div className="panel-flat p-4">
+            <dt className="section-label">Pipeline</dt>
+            <dd className="mt-1 font-mono text-sm font-semibold text-ink">
               {recovering ? "RECOVERING" : "STREAMING"}
-            </p>
+            </dd>
           </div>
-          <div className="surface-card p-4">
-            <p className="font-mono text-[10px] uppercase text-slate-400">Active Encoder</p>
-            <p className="mt-1 inline-flex items-center gap-1.5 font-mono text-sm font-bold text-sky-300">
-              <Cpu className="h-4 w-4" />
-              {encoder}
-            </p>
+          <div className="panel-flat p-4">
+            <dt className="section-label">Encoder</dt>
+            <dd className="mt-1 font-mono text-sm font-semibold text-ink">{encoder}</dd>
           </div>
-          <div className="surface-card p-4">
-            <p className="font-mono text-[10px] uppercase text-slate-400">Target Profile</p>
-            <p className="mt-1 inline-flex items-center gap-1.5 font-mono text-sm font-bold text-slate-100">
-              <Zap className="h-4 w-4 text-amber-300" />
-              {resolution} · {fps} FPS
-            </p>
+          <div className="panel-flat p-4">
+            <dt className="section-label">Profile</dt>
+            <dd className="mt-1 font-mono text-sm font-semibold text-ink">{resolution} · {fps} FPS</dd>
           </div>
-          <div className="surface-card p-4">
-            <p className="font-mono text-[10px] uppercase text-slate-400">Auto-Recoveries</p>
-            <p className="mt-1 inline-flex items-center gap-1.5 font-mono text-sm font-bold text-slate-100">
-              <Shield className="h-4 w-4 text-emerald-400" />
-              {restarts} handled
-            </p>
+          <div className="panel-flat p-4">
+            <dt className="section-label">Auto-Recoveries</dt>
+            <dd className="mt-1 font-mono text-sm font-semibold text-ink">{restarts} handled</dd>
           </div>
-        </div>
+        </dl>
 
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Config Builder */}
-          <div className="surface-card space-y-4 p-5 lg:col-span-5">
-            <h2 className="font-display text-base font-bold text-slate-50">
-              config.yaml &amp; NVR RTSP Builder
-            </h2>
+          <div className="panel-flat space-y-4 p-5 lg:col-span-5">
+            <p className="section-label">config.yaml &amp; RTSP URL Builder</p>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block font-mono text-[11px] text-slate-400">Workstation IP</label>
-                <input
-                  value={pcIp}
-                  onChange={(e) => setPcIp(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-xs text-slate-100"
-                />
+                <label className="section-label block">PC IP</label>
+                <input value={pcIp} onChange={(e) => setPcIp(e.target.value)} className="input-editorial mt-1 font-mono text-xs" />
               </div>
               <div>
-                <label className="block font-mono text-[11px] text-slate-400">RTSP Port</label>
-                <input
-                  value={port}
-                  onChange={(e) => setPort(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-xs text-slate-100"
-                />
+                <label className="section-label block">RTSP Port</label>
+                <input value={port} onChange={(e) => setPort(e.target.value)} className="input-editorial mt-1 font-mono text-xs" />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block font-mono text-[11px] text-slate-400">RTSP Username</label>
-                <input
-                  value={user}
-                  onChange={(e) => setUser(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-xs text-slate-100"
-                />
+                <label className="section-label block">Username</label>
+                <input value={user} onChange={(e) => setUser(e.target.value)} className="input-editorial mt-1 font-mono text-xs" />
               </div>
               <div>
-                <label className="block font-mono text-[11px] text-slate-400">RTSP Password</label>
-                <input
-                  value={pass}
-                  onChange={(e) => setPass(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-xs text-slate-100"
-                />
+                <label className="section-label block">Password</label>
+                <input value={pass} onChange={(e) => setPass(e.target.value)} className="input-editorial mt-1 font-mono text-xs" />
               </div>
             </div>
-
             <div className="grid grid-cols-3 gap-2">
               <div>
-                <label className="block font-mono text-[11px] text-slate-400">Encoder</label>
-                <select
-                  value={encoder}
-                  onChange={(e) => setEncoder(e.target.value as typeof encoder)}
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-2 py-2 font-mono text-xs text-slate-100"
-                >
-                  <option value="h264_nvenc">NVENC (GPU)</option>
+                <label className="section-label block">Encoder</label>
+                <select value={encoder} onChange={(e) => setEncoder(e.target.value as typeof encoder)} className="input-editorial mt-1 font-mono text-xs">
+                  <option value="h264_nvenc">NVENC</option>
                   <option value="h264_qsv">Intel QSV</option>
-                  <option value="libx264">libx264 (CPU)</option>
+                  <option value="libx264">libx264</option>
                 </select>
               </div>
               <div>
-                <label className="block font-mono text-[11px] text-slate-400">Resolution</label>
-                <select
-                  value={resolution}
-                  onChange={(e) => setResolution(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-2 py-2 font-mono text-xs text-slate-100"
-                >
+                <label className="section-label block">Res</label>
+                <select value={resolution} onChange={(e) => setResolution(e.target.value)} className="input-editorial mt-1 font-mono text-xs">
                   <option value="1920x1080">1080p</option>
                   <option value="1280x720">720p</option>
                 </select>
               </div>
               <div>
-                <label className="block font-mono text-[11px] text-slate-400">FPS</label>
-                <select
-                  value={fps}
-                  onChange={(e) => setFps(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-2 py-2 font-mono text-xs text-slate-100"
-                >
-                  <option value="10">10 FPS</option>
-                  <option value="15">15 FPS</option>
-                  <option value="30">30 FPS</option>
+                <label className="section-label block">FPS</label>
+                <select value={fps} onChange={(e) => setFps(e.target.value)} className="input-editorial mt-1 font-mono text-xs">
+                  <option value="10">10</option>
+                  <option value="15">15</option>
+                  <option value="30">30</option>
                 </select>
               </div>
             </div>
 
-            <div className="rounded-xl border border-emerald-500/30 bg-obsidian-950 p-3.5">
+            <div className="panel-muted p-3.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-400">
-                  Hikvision / Dahua / VLC RTSP URL
-                </span>
+                <span className="section-label">NVR RTSP Endpoint</span>
                 <CopyButton value={rtspUrl} label="Copy URL" />
               </div>
-              <p className="mt-2 break-all font-mono text-xs text-slate-200">{rtspUrl}</p>
+              <p className="mt-2 break-all font-mono text-xs text-ink">{rtspUrl}</p>
             </div>
           </div>
 
-          {/* Live Watchdog Console */}
-          <div className="surface-card flex flex-col p-5 lg:col-span-7">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <div className="flex items-center gap-2">
-                <Terminal className="h-4 w-4 text-emerald-400" />
-                <h2 className="font-display text-base font-bold text-slate-50">
-                  agent.log — ServiceWatchdog Live Telemetry
-                </h2>
-              </div>
-              <span className="font-mono text-[11px] text-emerald-400">PID 4820 · Healthy</span>
+          <div className="panel-flat flex flex-col p-5 lg:col-span-7">
+            <div className="flex items-baseline justify-between border-b border-rule pb-3">
+              <p className="section-label">agent.log — ServiceWatchdog Output</p>
+              <span className="font-mono text-[11px] text-ink-muted">PID 4820</span>
             </div>
-
-            <div className="mt-4 flex-1 space-y-2 rounded-xl border border-slate-800 bg-obsidian-950 p-4 font-mono text-xs">
+            <div className="mt-4 flex-1 space-y-2 rounded-md border border-rule bg-paper-subtle p-4 font-mono text-xs text-ink-secondary">
               {logs.map((line, i) => (
-                <p
-                  key={`${line}-${i}`}
-                  className={
-                    line.includes("[WARN]")
-                      ? "text-amber-300"
-                      : line.includes("recovered")
-                      ? "text-emerald-300"
-                      : "text-slate-300"
-                  }
-                >
+                <p key={`${line}-${i}`} className={line.includes("[WARN]") ? "font-semibold text-ink" : ""}>
                   {line}
                 </p>
               ))}
             </div>
+            <p className="mt-4 font-mono text-[11px] text-ink-muted">
+              © {new Date().getFullYear()} Ammar Al-Saadi · Zero-Login Interactive Sandbox
+            </p>
           </div>
         </div>
       </div>

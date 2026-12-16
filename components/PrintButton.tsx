@@ -7,10 +7,10 @@ export default function PrintButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="btn-secondary py-2.5 text-xs"
+      className="btn-outline py-2 text-xs"
     >
       <Printer className="h-3.5 w-3.5" />
-      Print View
+      Print
     </button>
   );
 }

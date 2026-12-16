@@ -1,111 +1,82 @@
 import Link from "next/link";
-import { ArrowRight, ExternalLink, Lock, Play } from "lucide-react";
-import { GitHubIcon } from "@/components/BrandIcons";
-import ArchitectureDiagram from "@/components/ArchitectureDiagram";
-import type { Project, ProjectStatus } from "@/lib/projects";
-
-const statusBadge: Record<ProjectStatus, string> = {
-  "Live Production": "border-emerald-500/35 bg-emerald-500/10 text-emerald-300",
-  "Live Interactive Demo": "border-sky-500/35 bg-sky-500/10 text-sky-300",
-  "Open Source": "border-indigo-500/35 bg-indigo-500/10 text-indigo-300",
-};
+import { ArrowUpRight } from "lucide-react";
+import type { Project } from "@/lib/projects";
 
 interface ProjectCardProps {
   project: Project;
+  index: number;
 }
 
-export default function ProjectCard({ project }: ProjectCardProps) {
+export default function ProjectCard({ project, index }: ProjectCardProps) {
+  const num = String(index + 1).padStart(2, "0");
+
   return (
-    <article className="surface-card-hover group flex h-full flex-col justify-between p-5 sm:p-6">
-      <div>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${statusBadge[project.status]}`}
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-current" />
-            {project.status}
-          </span>
-          <span className="font-mono text-[11px] text-slate-400">{project.year}</span>
+    <article className="group py-7 transition-colors sm:py-8">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-baseline">
+        {/* Index & Category */}
+        <div className="flex items-center justify-between md:col-span-2 md:block">
+          <span className="font-mono text-xs text-ink-muted">{num}</span>
+          <p className="font-mono text-[11px] text-ink-muted md:mt-1">{project.category}</p>
         </div>
 
-        <div className="mt-4">
-          <Link href={`/projects/${project.slug}`} className="block">
-            <h3 className="font-display text-lg font-bold tracking-tight text-slate-50 transition-colors group-hover:text-emerald-300 sm:text-xl">
+        {/* Title, Summary & Plain Mono Stack */}
+        <div className="md:col-span-7">
+          <Link href={`/projects/${project.slug}`} className="inline-block">
+            <h3 className="font-serif text-2xl font-normal tracking-tight text-ink transition-all group-hover:underline group-hover:decoration-rule-strong group-hover:underline-offset-4 sm:text-[1.7rem]">
               {project.title}
             </h3>
           </Link>
-          <p className="mt-1 text-xs font-medium text-slate-400">{project.subtitle}</p>
+          <p className="mt-1 text-xs font-medium text-ink-muted">{project.subtitle}</p>
+          <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-ink-secondary">
+            {project.summary}
+          </p>
+          <p className="mt-3 font-mono text-[11px] leading-relaxed text-ink-muted">
+            {project.stack.slice(0, 6).join(" · ")}
+          </p>
         </div>
 
-        <div className="mt-3 inline-flex items-center rounded-lg border border-slate-800 bg-slate-950/80 px-2.5 py-1 font-mono text-[11px] font-medium text-emerald-300">
-          {project.headlineMetric}
-        </div>
+        {/* Direct Actions */}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 md:col-span-3 md:flex-col md:items-end md:justify-between md:pt-0">
+          <span className="font-mono text-[11px] text-ink-muted">{project.headlineMetric}</span>
 
-        <div className="mt-4">
-          <ArchitectureDiagram architecture={project.architecture} compact />
-        </div>
-
-        <p className="mt-4 text-sm leading-relaxed text-slate-300">{project.summary}</p>
-
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {project.stack.slice(0, 6).map((tech) => (
-            <span key={tech} className="pill-tag">
-              {tech}
-            </span>
-          ))}
-          {project.stack.length > 6 && (
-            <span className="pill-tag text-slate-400">+{project.stack.length - 6}</span>
-          )}
-        </div>
-      </div>
-
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-4">
-        <Link
-          href={`/projects/${project.slug}`}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 transition-colors hover:text-emerald-300"
-        >
-          Architecture Case Study
-          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-        </Link>
-
-        <div className="flex items-center gap-2">
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-1.5 font-mono text-xs font-medium text-emerald-300 transition-colors hover:bg-emerald-500/20"
-            >
-              Live
-              <ExternalLink className="h-3 w-3" />
-            </a>
-          )}
-          {project.demoPath && (
+          <div className="flex flex-wrap items-center gap-4 text-xs font-medium md:mt-4 md:justify-end">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="link-editorial inline-flex items-center gap-0.5 text-ink"
+              >
+                Live Site
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            )}
+            {project.demoPath && (
+              <Link
+                href={project.demoPath}
+                className="link-editorial inline-flex items-center gap-0.5 text-ink"
+              >
+                Try Demo
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            )}
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="link-editorial text-ink-secondary hover:text-ink"
+              >
+                GitHub
+              </a>
+            )}
             <Link
-              href={project.demoPath}
-              className="inline-flex items-center gap-1 rounded-lg border border-sky-500/35 bg-sky-500/10 px-2.5 py-1.5 font-mono text-xs font-medium text-sky-300 transition-colors hover:bg-sky-500/20"
+              href={`/projects/${project.slug}`}
+              className="link-editorial text-ink-secondary hover:text-ink"
             >
-              <Play className="h-3 w-3" />
-              Demo
+              Case Study →
             </Link>
-          )}
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono text-xs font-medium text-slate-200 transition-colors hover:border-slate-500 hover:text-white"
-            >
-              <GitHubIcon className="h-3.5 w-3.5" />
-              Code
-            </a>
-          )}
-          {!project.liveUrl && !project.demoPath && !project.githubUrl && (
-            <span className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-500">
-              <Lock className="h-3 w-3" />
-              Private
-            </span>
-          )}
+          </div>
         </div>
       </div>
     </article>
