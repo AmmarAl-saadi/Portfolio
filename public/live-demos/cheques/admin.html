@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="0ubjpAu5pGPZdJrGHc2dnXPPR7v1XhEgw53vrjZM">
+    <title>Cheques Generator</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@200..1000&family=Noto+Naskh+Arabic:wght@400..700&family=Tajawal:wght@200..900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --navy: #1E3A8A;
+            --blue: #2563EB;
+            --sky: #38BDF8;
+            --gold: #d4a017;
+            --cheque-bg: #f5f0e8;
+            --cheque-border: #1a3a6b;
+            --white: #ffffff;
+            --gray-100: #f0f4f8;
+            --gray-200: #e2e8f0;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --danger: #dc2626;
+            --cairo: 'Cairo', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        input, select, textarea, button, input[type="date"] {
+            font-family: 'Cairo', var(--cairo), sans-serif !important;
+        }
+
+        body {
+            font-family: var(--cairo);
+            background-color: var(--gray-100);
+            color: var(--gray-800);
+            direction: rtl;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--navy);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            direction: ltr !important;
+        }
+
+        .navbar-brand span {
+            color: var(--gold);
+        }
+
+        .navbar-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: var(--gray-700);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--blue);
+            background-color: var(--gray-100);
+        }
+
+        .user-info {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-left: 1px solid var(--gray-200);
+            padding-left: 1.5rem;
+            margin-left: 0.5rem;
+        }
+
+        .btn-logout {
+            background: none;
+            border: none;
+            color: var(--danger);
+            font-family: var(--cairo);
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-logout:hover {
+            background-color: #fee2e2;
+        }
+
+        /* Container & Grid layout */
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem;
+            flex: 1;
+        }
+
+        /* Alert notifications */
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .alert-success {
+            background-color: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .alert-danger {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        /* Print styles */
+        @media  print {
+            .navbar, .sidebar, .no-print {
+                display: none !important;
+            }
+            body {
+                background: white;
+                color: black;
+                padding: 0;
+                margin: 0;
+            }
+            .container {
+                padding: 0;
+                margin: 0;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="./index.html" class="navbar-brand">
+            <span style="font-weight:800;font-size:16px;color:#fff;">Cheques</span>
+        </a>
+
+        <div style="display: flex; gap: 1rem; align-items: center;">
+            <div class="lang-switcher" style="display: flex; gap: 0.5rem; font-weight: 700; font-size: 0.9rem;">
+                                    <a href="http://demo.local/lang/en" class="nav-link" style="color: var(--blue);">English</a>
+                            </div>
+
+                        <div class="navbar-menu">
+                                    <a href="http://demo.local/Cheques_Setup.exe" class="nav-link" download style="color: #10b981; border: 1px solid #10b981; display: inline-flex; align-items: center; gap: 0.3rem;">
+                        💻 تنزيل تطبيق سطح المكتب (.exe)
+                    </a>
+                                        <a href="./admin.html" class="nav-link" style="color: var(--gold); border: 1px solid var(--gold);">
+                        👤 إدارة المستخدمين
+                    </a>
+                                                    <a href="./history.html" class="nav-link">
+                    سجل الشيكات (4)
+                </a>
+                                    <a href="http://demo.local/profile" class="nav-link" style="display: inline-flex; align-items: center; gap: 0.3rem;">
+                        👤 إعدادات الحساب
+                    </a>
+                    <span class="user-info">
+                        مرحباً، Ammar Al-Saadi
+                    </span>
+                    <form method="POST" action="http://demo.local/logout" style="display: inline;">
+                        <input type="hidden" name="_token" value="0ubjpAu5pGPZdJrGHc2dnXPPR7v1XhEgw53vrjZM">                        <button type="submit" class="btn-logout">
+                            تسجيل الخروج
+                        </button>
+                    </form>
+                            </div>
+                    </div>
+    </nav>
+
+    <main class="container">
+        
+        
+        <style>
+    .admin-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .admin-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid var(--gray-200);
+        padding-bottom: 1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .admin-title {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: var(--navy);
+    }
+
+    .users-card {
+        background-color: var(--white);
+        border-radius: 8px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        overflow: hidden;
+        border: 1px solid var(--gray-200);
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .users-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: right;
+    }
+
+    .users-table th {
+        background-color: var(--gray-100);
+        color: var(--gray-700);
+        font-weight: 700;
+        padding: 1rem 1.5rem;
+        font-size: 0.95rem;
+        border-bottom: 2px solid var(--gray-200);
+    }
+
+    .users-table td {
+        padding: 1rem 1.5rem;
+        font-size: 0.95rem;
+        border-bottom: 1px solid var(--gray-200);
+        vertical-align: middle;
+        color: var(--gray-800);
+    }
+
+    .users-table tr:hover {
+        background-color: #f8fafc;
+    }
+
+    /* Badges */
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.35rem 0.8rem;
+        border-radius: 9999px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        gap: 0.3rem;
+    }
+
+    .badge-approved {
+        background-color: #d1fae5;
+        color: #065f46;
+    }
+
+    .badge-pending {
+        background-color: #fee2e2;
+        color: #991b1b;
+    }
+
+    /* Buttons */
+    .btn-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s;
+        gap: 0.3rem;
+        text-decoration: none;
+    }
+
+    .btn-approve {
+        background-color: #10b981;
+        color: white;
+    }
+
+    .btn-approve:hover {
+        background-color: #059669;
+    }
+
+    .btn-deactivate {
+        background-color: #ef4444;
+        color: white;
+    }
+
+    .btn-deactivate:hover {
+        background-color: #dc2626;
+    }
+
+    .btn-reset {
+        background-color: var(--navy);
+        color: white;
+    }
+
+    .btn-reset:hover {
+        background-color: var(--sky);
+    }
+
+    .admin-badge {
+        background-color: #dbeafe;
+        color: #1e40af;
+        padding: 0.2rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        margin-right: 0.5rem;
+    }
+</style>
+
+<div class="admin-container">
+    <div class="admin-header">
+        <h1 class="admin-title">👤 إدارة المستخدمين وتفعيل الحسابات</h1>
+        <div style="font-size: 0.95rem; font-weight: 600; color: var(--gray-600);">
+            إجمالي المستخدمين: 1
+        </div>
+    </div>
+
+    <div class="users-card">
+        <div class="table-responsive">
+            <table class="users-table">
+                <thead>
+                    <tr>
+                        <th>الاسم الكامل</th>
+                        <th>البريد الإلكتروني</th>
+                        <th style="white-space: nowrap;">رقم الهاتف</th>
+                        <th>تاريخ التسجيل</th>
+                        <th>الحالة</th>
+                        <th>إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                                            <tr>
+                            <td style="font-weight: 700;">
+                                Ammar Al-Saadi
+                                                                    <span class="admin-badge">مدير النظام</span>
+                                                            </td>
+                            <td>
+                                <a href="mailto:demo@cheques.local" style="color: var(--blue); text-decoration: none; font-weight: 600;">
+                                    demo@cheques.local
+                                </a>
+                            </td>
+                            <td style="white-space: nowrap;">
+                                                                    <a href="tel:+962 77 000 0000" style="color: var(--navy); text-decoration: none; font-weight: 600; direction: ltr; display: inline-block; white-space: nowrap;">
+                                        +962 77 000 0000
+                                    </a>
+                                                            </td>
+                            <td style="color: var(--gray-600);">
+                                2026-12-16 23:38
+                            </td>
+                            <td>
+                                                                    <span class="status-badge badge-approved">
+                                        🟢 مفعل
+                                    </span>
+                                                            <td>
+                                <div style="display: flex; gap: 0.5rem; justify-content: flex-start; align-items: center; flex-wrap: wrap;">
+                                                                            <span style="color: var(--gray-600); font-style: italic;">حسابك الحالي</span>
+                                                                    </div>
+                            </td>
+                        </tr>
+                                    </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    function resetPasswordPrompt(userId, userName, url) {
+        const password = prompt("أدخل كلمة المرور الجديدة لـ " + userName + ":");
+        if (password === null) return; // cancelled
+        if (password.length < 8) {
+            alert("يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.");
+            return;
+        }
+
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = url;
+
+        const csrfInput = document.createElement('input');
+        csrfInput.type = 'hidden';
+        csrfInput.name = '_token';
+        csrfInput.value = '0ubjpAu5pGPZdJrGHc2dnXPPR7v1XhEgw53vrjZM';
+        form.appendChild(csrfInput);
+
+        const passInput = document.createElement('input');
+        passInput.type = 'hidden';
+        passInput.name = 'password';
+        passInput.value = password;
+        form.appendChild(passInput);
+
+        document.body.appendChild(form);
+        form.submit();
+    }
+</script>
+    </main>
+<style>
+  #aa-demo-bar { position: fixed; bottom: 14px; left: 14px; z-index: 99999; display: flex; align-items: center; gap: 10px; background: #141413; color: #FAF9F6; padding: 8px 14px; border-radius: 999px; font-family: system-ui, -apple-system, sans-serif; font-size: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.22); direction: ltr; }
+  #aa-demo-bar a { color: #FAF9F6; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+  #aa-demo-toast { position: fixed; bottom: 58px; left: 14px; z-index: 99999; background: #141413; color: #FAF9F6; padding: 10px 14px; border-radius: 10px; font-size: 12px; display: none; font-family: system-ui, sans-serif; direction: ltr; }
+  @media print { #aa-demo-bar, #aa-demo-toast { display: none !important; } }
+</style>
+<div id="aa-demo-bar">
+  <a href="../../projects/cheques-management-printing-system">← Portfolio</a>
+  <span style="opacity:.6">·</span>
+  <span>Cheques Generator Real UI (Interactive Preview)</span>
+  <span style="opacity:.6">·</span>
+  <span style="opacity:.8">© 2026 Ammar Al-Saadi</span>
+</div>
+<div id="aa-demo-toast"></div>
+<script>
+document.addEventListener('submit', function(e) {
+  var form = e.target;
+  if (!form || (form.method && form.method.toLowerCase() === 'get')) return;
+  e.preventDefault();
+  var t = document.getElementById('aa-demo-toast');
+  if (t) {
+    t.textContent = 'Live Cheque Canvas & Print work directly here — DB save & mPDF export run on the Laravel backend (github.com/AmmarAl-saadi/Cheques-Generator).';
+    t.style.display = 'block';
+    clearTimeout(window.__aaT);
+    window.__aaT = setTimeout(function(){ t.style.display = 'none'; }, 3500);
+  }
+});
+</script>
+<script>if(location.search.indexOf('shot=1')!==-1){var _b=document.getElementById('aa-demo-bar');if(_b)_b.style.display='none';}</script>
+</body>
+</html>

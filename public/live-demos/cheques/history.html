@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="0ubjpAu5pGPZdJrGHc2dnXPPR7v1XhEgw53vrjZM">
+    <title>Cheques Generator</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@200..1000&family=Noto+Naskh+Arabic:wght@400..700&family=Tajawal:wght@200..900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --navy: #1E3A8A;
+            --blue: #2563EB;
+            --sky: #38BDF8;
+            --gold: #d4a017;
+            --cheque-bg: #f5f0e8;
+            --cheque-border: #1a3a6b;
+            --white: #ffffff;
+            --gray-100: #f0f4f8;
+            --gray-200: #e2e8f0;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --danger: #dc2626;
+            --cairo: 'Cairo', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        input, select, textarea, button, input[type="date"] {
+            font-family: 'Cairo', var(--cairo), sans-serif !important;
+        }
+
+        body {
+            font-family: var(--cairo);
+            background-color: var(--gray-100);
+            color: var(--gray-800);
+            direction: rtl;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--navy);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            direction: ltr !important;
+        }
+
+        .navbar-brand span {
+            color: var(--gold);
+        }
+
+        .navbar-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: var(--gray-700);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--blue);
+            background-color: var(--gray-100);
+        }
+
+        .user-info {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-left: 1px solid var(--gray-200);
+            padding-left: 1.5rem;
+            margin-left: 0.5rem;
+        }
+
+        .btn-logout {
+            background: none;
+            border: none;
+            color: var(--danger);
+            font-family: var(--cairo);
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-logout:hover {
+            background-color: #fee2e2;
+        }
+
+        /* Container & Grid layout */
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem;
+            flex: 1;
+        }
+
+        /* Alert notifications */
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .alert-success {
+            background-color: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .alert-danger {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        /* Print styles */
+        @media  print {
+            .navbar, .sidebar, .no-print {
+                display: none !important;
+            }
+            body {
+                background: white;
+                color: black;
+                padding: 0;
+                margin: 0;
+            }
+            .container {
+                padding: 0;
+                margin: 0;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="./index.html" class="navbar-brand">
+            <span style="font-weight:800;font-size:16px;color:#fff;">Cheques</span>
+        </a>
+
+        <div style="display: flex; gap: 1rem; align-items: center;">
+            <div class="lang-switcher" style="display: flex; gap: 0.5rem; font-weight: 700; font-size: 0.9rem;">
+                                    <a href="http://demo.local/lang/en" class="nav-link" style="color: var(--blue);">English</a>
+                            </div>
+
+                        <div class="navbar-menu">
+                                    <a href="http://demo.local/Cheques_Setup.exe" class="nav-link" download style="color: #10b981; border: 1px solid #10b981; display: inline-flex; align-items: center; gap: 0.3rem;">
+                        💻 تنزيل تطبيق سطح المكتب (.exe)
+                    </a>
+                                        <a href="./admin.html" class="nav-link" style="color: var(--gold); border: 1px solid var(--gold);">
+                        👤 إدارة المستخدمين
+                    </a>
+                                                    <a href="./history.html" class="nav-link">
+                    سجل الشيكات (4)
+                </a>
+                                    <a href="http://demo.local/profile" class="nav-link" style="display: inline-flex; align-items: center; gap: 0.3rem;">
+                        👤 إعدادات الحساب
+                    </a>
+                    <span class="user-info">
+                        مرحباً، Ammar Al-Saadi
+                    </span>
+                    <form method="POST" action="http://demo.local/logout" style="display: inline;">
+                        <input type="hidden" name="_token" value="0ubjpAu5pGPZdJrGHc2dnXPPR7v1XhEgw53vrjZM">                        <button type="submit" class="btn-logout">
+                            تسجيل الخروج
+                        </button>
+                    </form>
+                            </div>
+                    </div>
+    </nav>
+
+    <main class="container">
+        
+        
+        <!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    body .container {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 1.5rem !important;
+    }
+
+    :root {
+        --navy: #0f172a;
+        --navy-light: #1e293b;
+        --sky: #0284c7;
+        --sky-light: #e0f2fe;
+        --gold: #d97706;
+        --gray-50: #f8fafc;
+        --gray-100: #f1f5f9;
+        --gray-200: #e2e8f0;
+        --gray-300: #cbd5e1;
+        --gray-700: #334155;
+        --gray-800: #1e293b;
+        --white: #ffffff;
+        --green: #10b981;
+        --green-light: #d1fae5;
+        --purple: #8b5cf6;
+        --purple-light: #ede9fe;
+        --font-family: 'Cairo', sans-serif;
+    }
+
+    .history-container {
+        font-family: var(--font-family);
+        background-color: #f3f4f6;
+        color: var(--gray-800);
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 1px solid var(--gray-200);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        background: white;
+     }
+
+     .history-container,
+     .history-container * {
+        word-spacing: normal;
+     }
+
+    .toolbar-actions-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .btn {
+        font-family: var(--font-family);
+        font-size: 0.85rem;
+        font-weight: 700;
+        padding: 0.55rem 1.2rem;
+        border-radius: 6px;
+        cursor: pointer;
+        border: 1px solid transparent;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        transition: all 0.2s;
+    }
+
+    .btn-primary {
+        background-color: #0066ff;
+        color: var(--white);
+    }
+
+    .btn-primary:hover {
+        background-color: #0052cc;
+    }
+
+    /* Title Area */
+    .report-title-container {
+        text-align: center;
+        margin-bottom: 2.5rem;
+        position: relative;
+    }
+
+    .report-title {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--navy);
+        margin-bottom: 0.5rem;
+    }
+
+    .title-divider {
+        width: 100px;
+        height: 4px;
+        background-color: #0066ff;
+        margin: 0.5rem auto 0;
+        border-radius: 2px;
+        position: relative;
+    }
+
+    .title-divider::after {
+        content: '';
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background-color: #0066ff;
+        border-radius: 50%;
+        bottom: -1px;
+        left: -12px;
+    }
+
+    /* Stats Cards */
+    .stats-summary {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .stat-card {
+        border: 1px solid var(--gray-200);
+        border-radius: 12px;
+        padding: 1.5rem;
+        background-color: var(--white);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+        transition: transform 0.2s;
+        text-align: right;
+    }
+
+    .stat-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .stat-label {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--gray-700);
+    }
+
+    .stat-value {
+        font-size: 1.8rem;
+        font-weight: 800;
+    }
+
+    .stat-icon-container {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Stat Specific Theme */
+    .stat-total {
+        border-left: 4px solid var(--purple);
+    }
+    .stat-total .stat-value { color: var(--purple); }
+    .stat-total .stat-icon-container {
+        background-color: var(--purple-light);
+        color: var(--purple);
+    }
+
+    .stat-month {
+        border-left: 4px solid var(--green);
+    }
+    .stat-month .stat-value { color: var(--green); }
+    .stat-month .stat-icon-container {
+        background-color: var(--green-light);
+        color: var(--green);
+    }
+
+    .stat-amount {
+        border-left: 4px solid var(--sky);
+    }
+    .stat-amount .stat-value { color: var(--sky); }
+    .stat-amount .stat-icon-container {
+        background-color: var(--sky-light);
+        color: var(--sky);
+    }
+
+    /* Search / Filter Toolbar */
+    .table-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+    .toolbar-left, .toolbar-right {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .action-select-btn {
+        background-color: var(--white);
+        border: 1px solid var(--gray-300);
+        border-radius: 6px;
+        padding: 0.45rem 1rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--gray-800);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-family: var(--font-family);
+    }
+
+    .search-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .search-input {
+        border: 1px solid var(--gray-300);
+        border-radius: 6px;
+        padding: 0.45rem 1rem 0.45rem 2.5rem;
+        font-size: 0.85rem;
+        width: 240px;
+        font-family: inherit;
+        color: var(--gray-800);
+    }
+
+    .search-icon-wrapper {
+        position: absolute;
+        left: 0.75rem;
+        color: var(--gray-700);
+        display: flex;
+        align-items: center;
+    }
+
+    /* Modern Table Style */
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        border-radius: 8px;
+        border: 1px solid var(--gray-200);
+        margin-bottom: 1.5rem;
+    }
+
+    .report-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+    }
+
+    .report-table th, .report-table td {
+        padding: 0.9rem 1.2rem;
+        text-align: center;
+        vertical-align: middle;
+        border-bottom: 1px solid var(--gray-200);
+    }
+
+    .report-table td {
+        font-weight: 700;
+    }
+
+    .report-table th {
+        background-color: var(--navy);
+        color: var(--white);
+        font-weight: 700;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+    }
+
+    .report-table tbody tr:hover {
+        background-color: var(--gray-50);
+    }
+
+    .cell-bold {
+        font-weight: 700;
+        color: var(--navy);
+    }
+
+    .btn-view-details {
+        background-color: var(--white);
+        border: 1px solid var(--gray-300);
+        color: var(--gray-800);
+        border-radius: 6px;
+        padding: 0.35rem 0.8rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        transition: all 0.2s;
+        white-space: nowrap;
+    }
+
+    .btn-view-details:hover {
+        background-color: var(--gray-100);
+        color: var(--sky);
+        border-color: var(--sky);
+    }
+
+    /* Footer / Pagination */
+    .table-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85rem;
+        color: var(--gray-700);
+        margin-top: 1rem;
+    }
+
+    .pagination-wrapper {
+        display: flex;
+        justify-content: center;
+        margin-top: 1.5rem;
+    }
+
+    .pagination-wrapper nav {
+        display: inline-flex;
+        gap: 0.25rem;
+    }
+
+    .pagination-wrapper nav span, 
+    .pagination-wrapper nav a {
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        background-color: var(--white);
+        color: var(--navy);
+        text-decoration: none;
+        font-weight: 700;
+        border: 1px solid var(--gray-200);
+        transition: all 0.2s;
+    }
+
+    .pagination-wrapper nav .active {
+        background-color: var(--navy);
+        color: var(--white);
+        border-color: var(--navy);
+    }
+
+    .pagination-wrapper nav a:hover {
+        background-color: var(--gray-100);
+    }
+
+    .icon-svg {
+        width: 18px;
+        height: 18px;
+        fill: currentColor;
+        display: inline-block;
+        vertical-align: middle;
+    }
+</style>
+
+<div class="history-container">
+    
+    <!-- Top toolbar with Report action -->
+    <div class="toolbar-actions-top">
+        <div></div>
+        <div>
+            <a href="./report.html" target="_blank" class="btn btn-primary" style="background-color: #0066ff; gap: 0.5rem;">
+                <svg class="icon-svg" viewBox="0 0 24 24">
+                    <path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/>
+                </svg>
+                تقرير PDF
+            </a>
+        </div>
+    </div>
+
+    <!-- Center Title -->
+    <div class="report-title-container">
+        <h2 class="report-title">📋 سجل الشيكات الصادرة</h2>
+        <div class="title-divider"></div>
+    </div>
+
+    <!-- Stats Cards Summary -->
+    <div class="stats-summary">
+        <!-- Total Cheques -->
+        <div class="stat-card stat-total">
+            <div class="stat-info">
+                <span class="stat-label">إجمالي الشيكات</span>
+                <span class="stat-value">4</span>
+            </div>
+            <div class="stat-icon-container">
+                <svg class="icon-svg" viewBox="0 0 24 24" style="width: 24px; height: 24px;">
+                    <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Cheques this month -->
+        <div class="stat-card stat-month">
+            <div class="stat-info">
+                <span class="stat-label">شيكات هذا الشهر</span>
+                <span class="stat-value">4</span>
+            </div>
+            <div class="stat-icon-container">
+                <svg class="icon-svg" viewBox="0 0 24 24" style="width: 24px; height: 24px;">
+                    <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Total Amount -->
+        <div class="stat-card stat-amount">
+            <div class="stat-info">
+                <span class="stat-label">إجمالي المبالغ (JD)</span>
+                <span class="stat-value">2,885 JD</span>
+            </div>
+            <div class="stat-icon-container">
+                <svg class="icon-svg" viewBox="0 0 24 24" style="width: 24px; height: 24px;">
+                    <path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+            <!-- Search & Filter Toolbar -->
+        <div class="table-toolbar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; background: var(--gray-50); padding: 1rem; border-radius: 8px; border: 1px solid var(--gray-200);">
+            
+            <!-- Date Filter Form -->
+            <form action="http://demo.local/history" method="GET" style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin: 0;">
+                <div style="display: flex; align-items: center; gap: 0.4rem;">
+                    <label for="from_date" style="font-size: 0.85rem; font-weight: 700; color: var(--gray-700);">من:</label>
+                    <input type="date" name="from_date" id="from_date" class="search-input" value="" style="width: 140px; padding: 0.4rem 0.6rem;">
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.4rem;">
+                    <label for="to_date" style="font-size: 0.85rem; font-weight: 700; color: var(--gray-700);">إلى:</label>
+                    <input type="date" name="to_date" id="to_date" class="search-input" value="" style="width: 140px; padding: 0.4rem 0.6rem;">
+                </div>
+                <button type="submit" class="btn btn-primary" style="background-color: #0066ff; padding: 0.45rem 1rem;">
+                    فلترة
+                </button>
+                            </form>
+
+            <!-- Search Container -->
+            <div class="search-container">
+                <span class="search-icon-wrapper">
+                    <svg class="icon-svg" viewBox="0 0 24 24" style="width: 16px; height: 16px;">
+                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                    </svg>
+                </span>
+                <input type="text" class="search-input" placeholder="بحث في الشيكات..." style="width: 260px;">
+            </div>
+        </div>
+
+        <!-- Detailed Table -->
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th style="width: 5%;">#</th>
+                        <th style="width: 12%;">التاريخ</th>
+                        <th style="width: 16%;">المستفيد</th>
+                        <th style="width: 25%;">المبلغ لفظيا</th>
+                        <th style="width: 14%;">المبلغ</th>
+                        <th style="width: 12%;">مدفوع لأجل</th>
+                        <th style="width: 12%;">التسطير</th>
+                        <th style="width: 16%;">إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                                                                    <tr data-currency="JD">
+                            <td class="cell-bold">1</td>
+                            <td>
+                                2026/12/17
+                            </td>
+                            <td style="white-space: normal; word-wrap: break-word;">
+                                شركة الأفق للتجارة والمقاولات
+                            </td>
+                            <td style="text-align: right; font-style: normal; color: var(--gray-800); white-space: normal; word-wrap: break-word; max-width: 220px;">
+                                فقط ألف و أربعمائة و خمسون دينار أردني و سبعمائة و خمسون فلساً لا غير
+                            </td>
+                            <td>
+                                1,450.750
+                            </td>
+                            <td style="white-space: normal; word-wrap: break-word;">دفعة توريد أجهزة شبكة</td>
+                            <td style="white-space: normal; word-wrap: break-word;">
+                                ac_payee
+                            </td>
+                            <td>
+                                <div style="display: flex; gap: 0.4rem; justify-content: center; align-items: center;">
+                                    <a href="http://demo.local/cheque/1" class="btn-view-details">
+                                        <svg class="icon-svg" viewBox="0 0 24 24" style="width: 14px; height: 14px;">
+                                            <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                                        </svg>
+                                        عرض التفاصيل
+                                    </a>
+                                    <form action="http://demo.local/cheque/1" method="POST" style="display: inline;" onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذا الشيك؟')">
+                                        <input type="hidden" name="_token" value="0ubjpAu5pGPZdJrGHc2dnXPPR7v1XhEgw53vrjZM">                                        <input type="hidden" name="_method" value="DELETE">                                        <button type="submit" class="btn-view-details" style="color: #ef4444; border-color: #fca5a5;">
+                                            <svg class="icon-svg" viewBox="0 0 24 24" style="width: 14px; height: 14px; color: #ef4444;">
+                                                <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                                            </svg>
+                                            حذف
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                                                                    <tr data-currency="JD">
+                            <td class="cell-bold">2</td>
+                            <td>
+                                2026/12/14
+                            </td>
+                            <td style="white-space: normal; word-wrap: break-word;">
+                                مؤسسة النخبة للتوريدات الهندسية
+                            </td>
+                            <td style="text-align: right; font-style: normal; color: var(--gray-800); white-space: normal; word-wrap: break-word; max-width: 220px;">
+                                فقط ثمانمائة و عشرون دينار أردني لا غير
+                            </td>
+                            <td>
+                                820.000
+                            </td>
+                            <td style="white-space: normal; word-wrap: break-word;">صيانة أنظمة مراقبة</td>
+                            <td style="white-space: normal; word-wrap: break-word;">
+                                ac_payee
+                            </td>
+                            <td>
+                                <div style="display: flex; gap: 0.4rem; justify-content: center; align-items: center;">
+                                    <a href="http://demo.local/cheque/2" class="btn-view-details">
+                                        <svg class="icon-svg" viewBox="0 0 24 24" style="width: 14px; height: 14px;">
+                                            <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                                        </svg>
+                                        عرض التفاصيل
+                                    </a>
+                                    <form action="http://demo.local/cheque/2" method="POST" style="display: inline;" onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذا الشيك؟')">
+                                        <input type="hidden" name="_token" value="0ubjpAu5pGPZdJrGHc2dnXPPR7v1XhEgw53vrjZM">                                        <input type="hidden" name="_method" value="DELETE">                                        <button type="submit" class="btn-view-details" style="color: #ef4444; border-color: #fca5a5;">
+                                            <svg class="icon-svg" viewBox="0 0 24 24" style="width: 14px; height: 14px; color: #ef4444;">
+                                                <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                                            </svg>
+                                            حذف
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                                                                    <tr data-currency="USD">
+                            <td class="cell-bold">3</td>
+                            <td>
+                                2026/12/10
+                            </td>
+                            <td style="white-space: normal; word-wrap: break-word;">
+                                شركة الشرق للحلول الرقمية
+                            </td>
+                            <td style="text-align: right; font-style: normal; color: var(--gray-800); white-space: normal; word-wrap: break-word; max-width: 220px;">
+                                فقط ثلاثة آلاف و مئتان و خمسون دولار أمريكي و خمسون سنتاً لا غير
+                            </td>
+                            <td>
+                                3,250.500
+                            </td>
+                            <td style="white-space: normal; word-wrap: break-word;">تطوير منصة تجارة إلكترونية</td>
+                            <td style="white-space: normal; word-wrap: break-word;">
+                                co
+                            </td>
+                            <td>
+                                <div style="display: flex; gap: 0.4rem; justify-content: center; align-items: center;">
+                                    <a href="http://demo.local/cheque/3" class="btn-view-details">
+                                        <svg class="icon-svg" viewBox="0 0 24 24" style="width: 14px; height: 14px;">
+                                            <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                                        </svg>
+                                        عرض التفاصيل
+                                    </a>
+                                    <form action="http://demo.local/cheque/3" method="POST" style="display: inline;" onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذا الشيك؟')">
+                                        <input type="hidden" name="_token" value="0ubjpAu5pGPZdJrGHc2dnXPPR7v1XhEgw53vrjZM">                                        <input type="hidden" name="_method" value="DELETE">                                        <button type="submit" class="btn-view-details" style="color: #ef4444; border-color: #fca5a5;">
+                                            <svg class="icon-svg" viewBox="0 0 24 24" style="width: 14px; height: 14px; color: #ef4444;">
+                                                <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                                            </svg>
+                                            حذف
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                                                                    <tr data-currency="JD">
+                            <td class="cell-bold">4</td>
+                            <td>
+                                2026/12/05
+                            </td>
+                            <td style="white-space: normal; word-wrap: break-word;">
+                                مستودعات عمّان المركزية
+                            </td>
+                            <td style="text-align: right; font-style: normal; color: var(--gray-800); white-space: normal; word-wrap: break-word; max-width: 220px;">
+                                فقط ستمائة وخمسة عشر دينار أردني و مئتان و خمسون فلساً لا غير
+                            </td>
+                            <td>
+                                615.250
+                            </td>
+                            <td style="white-space: normal; word-wrap: break-word;">مستحقات توريد معدات</td>
+                            <td style="white-space: normal; word-wrap: break-word;">
+                                ac_payee
+                            </td>
+                            <td>
+                                <div style="display: flex; gap: 0.4rem; justify-content: center; align-items: center;">
+                                    <a href="http://demo.local/cheque/4" class="btn-view-details">
+                                        <svg class="icon-svg" viewBox="0 0 24 24" style="width: 14px; height: 14px;">
+                                            <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                                        </svg>
+                                        عرض التفاصيل
+                                    </a>
+                                    <form action="http://demo.local/cheque/4" method="POST" style="display: inline;" onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذا الشيك؟')">
+                                        <input type="hidden" name="_token" value="0ubjpAu5pGPZdJrGHc2dnXPPR7v1XhEgw53vrjZM">                                        <input type="hidden" name="_method" value="DELETE">                                        <button type="submit" class="btn-view-details" style="color: #ef4444; border-color: #fca5a5;">
+                                            <svg class="icon-svg" viewBox="0 0 24 24" style="width: 14px; height: 14px; color: #ef4444;">
+                                                <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                                            </svg>
+                                            حذف
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                                    </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-wrapper">
+            
+        </div>
+    
+</div>
+
+<script>
+    function exportToCSV() {
+        let csv = [];
+        let headers = ['#', 'Date', 'Beneficiary', 'Amount in Words', 'Amount', 'Paid For', 'Crossing'];
+        csv.push(headers.join(','));
+        
+        let rows = document.querySelectorAll('.report-table tbody tr');
+        rows.forEach(row => {
+            if (row.style.display !== 'none') {
+                let cols = [];
+                cols.push('"' + row.cells[0].innerText.trim() + '"');
+                cols.push('"' + row.cells[1].innerText.trim() + '"');
+                cols.push('"' + row.cells[2].innerText.trim() + '"');
+                cols.push('"' + row.cells[3].innerText.trim().replace(/"/g, '""') + '"');
+                cols.push('"' + row.cells[4].innerText.trim() + '"');
+                cols.push('"' + row.cells[5].innerText.trim().replace(/"/g, '""') + '"');
+                cols.push('"' + row.cells[6].innerText.trim().replace(/"/g, '""') + '"');
+                csv.push(cols.join(','));
+            }
+        });
+        
+        let csvContent = "data:text/csv;charset=utf-8,\uFEFF" + csv.join("\n");
+        let encodedUri = encodeURI(csvContent);
+        let link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", "Issued_Cheques_Report.csv");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    function applyFilters() {
+        const searchQuery = document.querySelector('.search-input').value.toLowerCase().trim();
+        const rows = document.querySelectorAll('.report-table tbody tr');
+
+        rows.forEach(row => {
+            const text = row.innerText.toLowerCase();
+            const matchesSearch = text.includes(searchQuery);
+
+            if (matchesSearch) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.querySelector('.search-input');
+        
+        if (searchInput) {
+            searchInput.addEventListener('input', applyFilters);
+        }
+    });
+</script>
+    </main>
+<style>
+  #aa-demo-bar { position: fixed; bottom: 14px; left: 14px; z-index: 99999; display: flex; align-items: center; gap: 10px; background: #141413; color: #FAF9F6; padding: 8px 14px; border-radius: 999px; font-family: system-ui, -apple-system, sans-serif; font-size: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.22); direction: ltr; }
+  #aa-demo-bar a { color: #FAF9F6; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+  #aa-demo-toast { position: fixed; bottom: 58px; left: 14px; z-index: 99999; background: #141413; color: #FAF9F6; padding: 10px 14px; border-radius: 10px; font-size: 12px; display: none; font-family: system-ui, sans-serif; direction: ltr; }
+  @media print { #aa-demo-bar, #aa-demo-toast { display: none !important; } }
+</style>
+<div id="aa-demo-bar">
+  <a href="../../projects/cheques-management-printing-system">← Portfolio</a>
+  <span style="opacity:.6">·</span>
+  <span>Cheques Generator Real UI (Interactive Preview)</span>
+  <span style="opacity:.6">·</span>
+  <span style="opacity:.8">© 2026 Ammar Al-Saadi</span>
+</div>
+<div id="aa-demo-toast"></div>
+<script>
+document.addEventListener('submit', function(e) {
+  var form = e.target;
+  if (!form || (form.method && form.method.toLowerCase() === 'get')) return;
+  e.preventDefault();
+  var t = document.getElementById('aa-demo-toast');
+  if (t) {
+    t.textContent = 'Live Cheque Canvas & Print work directly here — DB save & mPDF export run on the Laravel backend (github.com/AmmarAl-saadi/Cheques-Generator).';
+    t.style.display = 'block';
+    clearTimeout(window.__aaT);
+    window.__aaT = setTimeout(function(){ t.style.display = 'none'; }, 3500);
+  }
+});
+</script>
+<script>if(location.search.indexOf('shot=1')!==-1){var _b=document.getElementById('aa-demo-bar');if(_b)_b.style.display='none';}</script>
+</body>
+</html>

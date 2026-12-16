@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Status - PC Screen-to-NVR</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; background-color: #121212; color: #ffffff; }
+        .container { max-width: 900px; margin: 0 auto; background-color: #1e1e1e; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; padding-bottom: 15px; margin-bottom: 20px; }
+        h1 { margin: 0; font-size: 24px; font-weight: 500; }
+        .logout-btn { background-color: #333; color: white; text-decoration: none; padding: 8px 16px; border-radius: 4px; font-size: 14px; transition: background-color 0.2s; }
+        .logout-btn:hover { background-color: #cf6679; }
+        .status-card { display: flex; justify-content: space-between; align-items: center; background-color: #2c2c2c; padding: 15px; border-radius: 6px; margin-bottom: 15px; }
+        .status-indicator { font-weight: bold; padding: 5px 10px; border-radius: 4px; font-size: 12px; }
+        .online { background-color: #2e7d32; color: white; }
+        .offline { background-color: #c62828; color: white; }
+        .video-container { background-color: #000; border-radius: 6px; overflow: hidden; margin-bottom: 20px; position: relative; width: 100%; aspect-ratio: 16/9; display: flex; justify-content: center; align-items: center; border: 1px solid #333; }
+        video { width: 100%; height: 100%; object-fit: contain; }
+        .video-overlay { position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.7); padding: 5px 10px; border-radius: 4px; font-size: 12px; color: #00ff00; font-weight: bold; z-index: 10; border: 1px solid #00ff00; }
+        .config-section { background-color: #2c2c2c; padding: 15px; border-radius: 6px; }
+        .config-item { margin-bottom: 10px; font-size: 14px; }
+        .config-key { font-weight: bold; color: #bb86fc; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>PC Screen-to-NVR Status</h1>
+            <a href="../../projects/pc-screen-to-nvr-streaming-agent" class="logout-btn">← Back to Portfolio</a>
+        </div>
+        
+        <div class="video-container">
+            <div class="video-overlay">● LIVE PREVIEW</div>
+            <video id="videoElement" autoplay playsinline muted controls></video>
+        </div>
+        
+        <div style="display: flex; gap: 15px; margin-bottom: 15px; flex-wrap: wrap;">
+            <div class="status-card" style="flex: 1; min-width: 250px; margin-bottom: 0;">
+                <div>
+                    <h3 style="margin:0 0 5px 0; font-size: 16px;">Agent Service</h3>
+                    <p style="margin:0; font-size: 12px; color: #aaa;">2026-12-17 02:35:00 (Live Watchdog Active)</p>
+                </div>
+                <span class="status-indicator online">RUNNING</span>
+            </div>
+            <div class="status-card" style="flex: 1; min-width: 250px; margin-bottom: 0;">
+                <div>
+                    <h3 style="margin:0 0 5px 0; font-size: 16px;">MediaMTX</h3>
+                    <p style="margin:0; font-size: 12px; color: #aaa;">RTSP / WebRTC Server</p>
+                </div>
+                
+                    <span class="status-indicator online">ONLINE</span>
+                
+            </div>
+            <div class="status-card" style="flex: 1; min-width: 250px; margin-bottom: 0;">
+                <div>
+                    <h3 style="margin:0 0 5px 0; font-size: 16px;">FFmpeg</h3>
+                    <p style="margin:0; font-size: 12px; color: #aaa;">Screen Capture</p>
+                </div>
+                
+                    <span class="status-indicator online">ONLINE</span>
+                
+            </div>
+        </div>
+
+        <div class="config-section">
+            <h3 style="margin-top:0; font-size: 16px;">Stream Configuration</h3>
+            <div class="config-item"><span class="config-key">RTSP URL for NVR:</span> 
+                rtsp://admin:***@&lt;YOUR_PC_IP&gt;:8554/onvif/device_service
+            </div>
+            <div class="config-item"><span class="config-key">Target FPS:</span> 15 &nbsp;|&nbsp; <span class="config-key">Target Bitrate:</span> 4000 kbps</div>
+        </div>
+    </div>
+
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var video = document.getElementById('videoElement');
+            var container = video ? video.parentElement : null;
+            if (!container) return;
+            video.style.display = 'none';
+            var canvas = document.createElement('canvas');
+            canvas.width = 960;
+            canvas.height = 540;
+            canvas.style.width = '100%';
+            canvas.style.height = '100%';
+            canvas.style.objectFit = 'contain';
+            container.appendChild(canvas);
+            var ctx = canvas.getContext('2d');
+            var frame = 0;
+            function draw() {
+                frame++;
+                ctx.fillStyle = '#0d1117';
+                ctx.fillRect(0, 0, 960, 540);
+                // Simulated Windows desktop capture window
+                ctx.strokeStyle = '#30363d';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(48, 48, 864, 410);
+                ctx.fillStyle = '#161b22';
+                ctx.fillRect(50, 50, 860, 36);
+                ctx.fillStyle = '#c9d1d9';
+                ctx.font = '14px Consolas, monospace';
+                ctx.fillText('Windows Workstation DXGI Capture — 1920x1080 @ 15 FPS (h264_nvenc)', 68, 73);
+                ctx.fillStyle = '#3fb950';
+                ctx.fillText('STREAMING -> MediaMTX RTSP :8554/onvif/device_service -> Hikvision / Dahua NVR', 68, 128);
+                ctx.fillStyle = '#8b949e';
+                ctx.fillText('Timestamp: ' + new Date().toISOString() + '   |   Frame #' + (14200 + frame) + '   |   Bitrate: 4000 kbps', 68, 165);
+                // Animated throughput bars
+                for (var i = 0; i < 36; i++) {
+                    var h = 24 + Math.abs(Math.sin((frame + i * 3) * 0.08)) * 70;
+                    ctx.fillStyle = i % 2 === 0 ? '#bb86fc' : '#2e7d32';
+                    ctx.fillRect(68 + i * 22, 340 - h, 14, h);
+                }
+                ctx.fillStyle = '#8b949e';
+                ctx.fillText('Live H.264 Hardware Encoder Telemetry (Sample Preview — © 2026 Ammar Al-Saadi)', 68, 400);
+                requestAnimationFrame(draw);
+            }
+            draw();
+        });
+    </script>
+
+
+<div style="position:fixed;bottom:14px;left:14px;z-index:99999;display:flex;align-items:center;gap:10px;background:#141413;color:#FAF9F6;padding:8px 14px;border-radius:999px;font-family:system-ui,sans-serif;font-size:12px;border:1px solid #333;">
+  <a href="../../projects/pc-screen-to-nvr-streaming-agent" style="color:#FAF9F6;text-decoration:underline;">← Portfolio</a>
+  <span style="opacity:.6">·</span>
+  <span>PC Screen-to-NVR Real UI (:8080)</span>
+  <span style="opacity:.6">·</span>
+  <span style="opacity:.8">© 2026 Ammar Al-Saadi</span>
+</div>
+
+</body>
+</html>

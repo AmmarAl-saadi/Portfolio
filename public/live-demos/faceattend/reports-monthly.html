@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FaceAttend AI — Enterprise AI Biometric & VIP Reception Appliance">
+    <title>Monthly Attendance Executive Report — FaceAttend AI</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./static/img/favicon.png?v=9.2.0">
+    <link rel="shortcut icon" href="./static/favicon.ico?v=9.2.0">
+
+    <!-- Main stylesheet with cache-buster -->
+    <link rel="stylesheet" href="./static/css/app.css?v=9.2.0">
+    <script>
+        document.documentElement.setAttribute('data-theme', 'ocean');
+        localStorage.removeItem('faceattend_theme');
+    </script>
+    
+<style>#connectionLostBanner{display:none!important;}</style>
+<script>
+(function(){
+  var _fetch = window.fetch;
+  window.fetch = function(url, opts) {
+    var u = typeof url === 'string' ? url : (url && url.url ? url.url : '');
+    if (u.indexOf('/api/health') !== -1) {
+      return Promise.resolve(new Response(JSON.stringify({status:'healthy',app:'FaceAttend AI',database:'connected'}), {status:200, headers:{'Content-Type':'application/json'}}));
+    }
+    if (u.indexOf('/api/') !== -1) {
+      return Promise.resolve(new Response(JSON.stringify({status:'ok',events:[],guests:[],data:[]}), {status:200, headers:{'Content-Type':'application/json'}}));
+    }
+    return _fetch.apply(this, arguments);
+  };
+  var _ES = window.EventSource;
+  window.EventSource = function(url) {
+    if (typeof url === 'string' && url.indexOf('/api/') !== -1) {
+      return {
+        addEventListener: function(ev, fn){ if (ev === 'connected') setTimeout(function(){ try{fn({data:'{}'});}catch(e){} }, 50); },
+        close: function(){},
+        readyState: 1
+      };
+    }
+    return new _ES(url);
+  };
+})();
+</script>
+</head>
+<body>
+<div id="connectionLostBanner" style="display:none;position:fixed;top:0;left:0;right:0;background:#dc2626;color:#ffffff;font-weight:700;font-size:.82rem;padding:9px 16px;text-align:center;z-index:999999;box-shadow:0 4px 14px rgba(0,0,0,0.35);letter-spacing:.04em;text-transform:uppercase">
+    <span style="display:inline-block;width:8px;height:8px;background:#fff;border-radius:50%;margin-right:8px"></span>
+    Connection Lost to Biometric Appliance Engine &mdash; Reconnecting...
+</div>
+
+<!-- ── Sidebar ──────────────────────────────────────────────── -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <div class="brand-icon" style="width:44px;height:44px;min-width:44px;background:#ffffff;padding:3px;overflow:hidden;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,0.18)">
+            <img src="./static/img/logo.png?v=9.4.0" alt="Logo" style="width:94%;height:94%;object-fit:contain;border-radius:50%">
+        </div>
+        <div class="brand-text" style="flex:1">
+            <span class="brand-name">FaceAttend AI</span>
+            <span class="brand-sub">VIP Reception System</span>
+        </div>
+        <button type="button" id="sidebarCloseBtn" class="mobile-close-btn" style="display:none;background:rgba(255,255,255,0.15);border:none;color:#fff;width:34px;height:34px;border-radius:8px;align-items:center;justify-content:center;cursor:pointer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:18px;height:18px"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+    </div>
+
+    <nav class="sidebar-nav">
+        <div class="nav-section">
+            <span class="nav-label">Reception & VIP</span>
+            <a href="./hospitality-live.html" class="nav-item ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/><circle cx="12" cy="7" r="1" fill="currentColor"/></svg>
+                Reception Live
+                <span id="guest-seen-dot" style="display:none;width:8px;height:8px;background:#f59e0b;border-radius:50%;margin-left:auto;animation:pulse 1.5s infinite"></span>
+            </a>
+            <a href="./hospitality-guests.html" class="nav-item ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M16 3.13a4 4 0 010 7.75" stroke-dasharray="2 2"/></svg>
+                Guest Profiles
+            </a>
+            <a href="./hospitality-gallery.html" class="nav-item ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                Reception Gallery
+            </a>
+            <a href="./employees.html" class="nav-item ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/><line x1="18" y1="3" x2="18" y2="9"/><line x1="15" y1="6" x2="21" y2="6"/></svg>
+                Unknown Faces
+            </a>
+        </div>
+
+        
+        <div class="nav-section">
+            <span class="nav-label">Administration</span>
+            <a href="./settings.html" class="nav-item ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                Staff Accounts
+            </a>
+            <a href="./settings.html" class="nav-item ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                Camera Setup
+            </a>
+            <a href="./terminal.html" class="nav-item ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                Live AI Terminal
+            </a>
+        </div>
+        
+    </nav>
+</aside>
+
+<!-- ── Main Layout ──────────────────────────────────────────── -->
+<div class="main-content">
+    <!-- Topbar -->
+    <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1">
+            <button class="topbar-btn" id="sidebarToggle" type="button" aria-label="Toggle Navigation Menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:22px;height:22px"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <h1 class="topbar-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Monthly Attendance Report</h1>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
+            <!-- Appliance Online & Port Pill -->
+            <div id="applianceStatusPill" style="display:inline-flex;align-items:center;background:rgba(16, 185, 129, 0.08);border:1px solid rgba(16, 185, 129, 0.25);color:#10b981;font-size:0.75rem;font-weight:700;padding:5px 12px;border-radius:99px" title="Local Biometric Engine Operational">
+                <span style="display:inline-block;width:7px;height:7px;background:#10b981;border-radius:50%;margin-right:6px"></span><span id="appliancePortLabel">Online : 8080</span>
+            </div>
+
+            <!-- User Menu -->
+            <div class="topbar-user-badge">
+                <div class="user-avatar-circle">
+                    A
+                </div>
+                <div class="user-text-info">
+                    <span class="user-name-text">Ammar Al-Saadi</span>
+                    <span class="user-role-text">Administrator</span>
+                </div>
+                <form method="POST" action="/logout" style="margin-left:4px">
+                    <button type="submit" class="btn-logout" title="Logout">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="page-content">
+        
+
+        
+<!-- ── Screen Toolbar & Filters ── -->
+<div class="no-print" style="margin-bottom:24px">
+    <div class="card" style="padding:20px 24px;border-radius:18px;box-shadow:var(--shadow-card)">
+        <form method="GET" action="/reports/monthly" id="monthlyReportFilterForm" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px">
+            <div style="display:flex;align-items:flex-end;flex-wrap:wrap;gap:14px">
+                <!-- Preset Month Selector -->
+                <div>
+                    <label style="display:block;font-size:.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px">Preset Month</label>
+                    <input type="month" name="month" id="filterMonthInput" value="2026-12" onchange="clearCustomDatesAndSubmit()" style="padding:9px 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg-input);color:var(--text-primary);font-size:.9rem;font-weight:600;outline:none">
+                </div>
+
+                <!-- Custom Range: From Date -->
+                <div>
+                    <label style="display:block;font-size:.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px">From Date</label>
+                    <input type="date" name="from_date" id="filterFromDate" value="2026-12-01" onchange="this.form.submit()" style="padding:9px 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg-input);color:var(--text-primary);font-size:.9rem;font-weight:600;outline:none">
+                </div>
+
+                <!-- Custom Range: To Date -->
+                <div>
+                    <label style="display:block;font-size:.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px">To Date</label>
+                    <input type="date" name="to_date" id="filterToDate" value="2026-12-31" onchange="this.form.submit()" style="padding:9px 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg-input);color:var(--text-primary);font-size:.9rem;font-weight:600;outline:none">
+                </div>
+
+                <!-- Department Selector -->
+                <div>
+                    <label style="display:block;font-size:.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px">Department</label>
+                    <select name="department" onchange="this.form.submit()" style="padding:9px 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg-input);color:var(--text-primary);font-size:.9rem;font-weight:600;outline:none">
+                        <option value="">All Departments</option>
+                        
+                        <option value="Engineering" >Engineering</option>
+                        
+                        <option value="Finance" >Finance</option>
+                        
+                        <option value="Human Resources" >Human Resources</option>
+                        
+                        <option value="Infrastructure" >Infrastructure</option>
+                        
+                        <option value="Operations" >Operations</option>
+                        
+                    </select>
+                </div>
+
+                <!-- Employee Selector -->
+                <div>
+                    <label style="display:block;font-size:.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px">Employee</label>
+                    <select name="employee_id" onchange="this.form.submit()" style="padding:9px 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg-input);color:var(--text-primary);font-size:.9rem;font-weight:600;outline:none;min-width:180px">
+                        <option value="">All Staff</option>
+                        
+                        <option value="4" >Dina Al-Masri (EMP-104)</option>
+                        
+                        <option value="2" >Lina Haddad (EMP-102)</option>
+                        
+                        <option value="5" >Omar Al-Khatib (EMP-105)</option>
+                        
+                        <option value="3" >Rami Khoury (EMP-103)</option>
+                        
+                        <option value="1" >Tariq Al-Mansour (EMP-101)</option>
+                        
+                    </select>
+                </div>
+
+                <!-- Status Filter -->
+                <div>
+                    <label style="display:block;font-size:.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px">Status</label>
+                    <select name="status" onchange="this.form.submit()" style="padding:9px 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg-input);color:var(--text-primary);font-size:.9rem;font-weight:600;outline:none">
+                        <option value="">All Statuses</option>
+                        <option value="present" >Present Only</option>
+                        <option value="late" >Has Late Days</option>
+                        <option value="absent" >Has Absences</option>
+                        <option value="leave" >Has Approved Leaves</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px">
+                <!-- PDF Download Button -->
+                <button type="button" onclick="exportMonthlyReportPDF()" class="btn btn-primary" id="btnExportPDF" style="display:flex;align-items:center;gap:8px;padding:10px 18px;font-weight:700;background:linear-gradient(135deg, #0284c7 0%, #0369a1 100%);border:none;box-shadow:0 4px 12px rgba(2,132,199,0.25)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+                    <span>Download Official PDF</span>
+                </button>
+
+                <!-- Print Button -->
+                <button type="button" onclick="window.print()" class="btn btn-secondary" style="display:flex;align-items:center;gap:8px;padding:10px 16px;font-weight:700">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    <span>Print Summary</span>
+                </button>
+
+                <!-- CSV Export Button -->
+                <a href="/reports/monthly/export?month=2026-12&from_date=2026-12-01&to_date=2026-12-31&department=&employee_id=&status=" class="btn btn-secondary" style="display:flex;align-items:center;gap:8px;padding:10px 16px;font-weight:700">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Export CSV</span>
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function clearCustomDatesAndSubmit() {
+    const fromEl = document.getElementById('filterFromDate');
+    const toEl = document.getElementById('filterToDate');
+    if (fromEl) fromEl.value = '';
+    if (toEl) toEl.value = '';
+    document.getElementById('monthlyReportFilterForm').submit();
+}
+</script>
+
+
+<!-- ── Executive Summary KPI Cards ── -->
+<div class="no-print" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:16px;margin-bottom:24px">
+    <div class="card" style="padding:18px;border-radius:16px;border-left:4px solid var(--primary)">
+        <div style="font-size:.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase">
+            Evaluated Work Days (MTD)
+        </div>
+        <div style="font-size:1.6rem;font-weight:800;color:var(--text-primary);margin-top:4px">
+            13 <span style="font-size:.9rem;font-weight:600">days</span>
+        </div>
+        <div style="font-size:.75rem;color:var(--text-muted);margin-top:2px">
+            Day 1 to 13 (of 23 total)
+        </div>
+    </div>
+    <div class="card" style="padding:18px;border-radius:16px;border-left:4px solid var(--success)">
+        <div style="font-size:.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase">Overall Attendance Rate</div>
+        <div style="font-size:1.6rem;font-weight:800;color:var(--success);margin-top:4px">9.2%</div>
+        <div style="font-size:.75rem;color:var(--text-muted);margin-top:2px">Punctuality score on evaluated days</div>
+    </div>
+    <div class="card" style="padding:18px;border-radius:16px;border-left:4px solid #f59e0b">
+        <div style="font-size:.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase">Late Arrival Incidents</div>
+        <div style="font-size:1.6rem;font-weight:800;color:#f59e0b;margin-top:4px">1</div>
+        <div style="font-size:.75rem;color:var(--text-muted);margin-top:2px">16 total late minutes</div>
+    </div>
+    <div class="card" style="padding:18px;border-radius:16px;border-left:4px solid var(--accent)">
+        <div style="font-size:.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase">Overtime Logged</div>
+        <div style="font-size:1.6rem;font-weight:800;color:var(--accent);margin-top:4px">0.0 <span style="font-size:.9rem;font-weight:600">hrs</span></div>
+        <div style="font-size:.75rem;color:var(--text-muted);margin-top:2px">Eligible for 1.5x/2.0x multiplier</div>
+    </div>
+    <div class="card" style="padding:18px;border-radius:16px;border-left:4px solid var(--danger)">
+        <div style="font-size:.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase">Total Absences</div>
+        <div style="font-size:1.6rem;font-weight:800;color:var(--danger);margin-top:4px">59 <span style="font-size:.9rem;font-weight:600">days</span></div>
+        <div style="font-size:.75rem;color:var(--text-muted);margin-top:2px">1 approved leave days</div>
+    </div>
+</div>
+
+<!-- ── Main Official Monthly Sheet (For Display, Print, & PDF Rendering) ── -->
+<div class="card print-sheet" id="monthlyReportDoc" style="border-radius:18px;box-shadow:var(--shadow-card);padding:24px;background:#ffffff;color:#0f172a">
+
+    <!-- Official Corporate Header -->
+    <div class="report-header" style="display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:18px;margin-bottom:18px;border-bottom:2px solid #e2e8f0">
+        <div style="display:flex;align-items:center;gap:14px">
+            <div style="width:52px;height:52px;border-radius:12px;background:#fff;padding:3px;box-shadow:0 3px 10px rgba(0,0,0,0.08);border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                <img src="./static/img/logo.png?v=9.4.0" alt="Logo" style="width:100%;height:100%;object-fit:contain">
+            </div>
+            <div>
+                <h1 style="font-size:1.25rem;font-weight:800;color:#0f172a;margin:0;letter-spacing:-0.02em">MONTHLY ATTENDANCE MATRIX & AUDIT REPORT</h1>
+                <p style="font-size:.82rem;color:#64748b;margin:2px 0 0;font-weight:500">FaceAttend AI Enterprise Time & Attendance Platform</p>
+            </div>
+        </div>
+        <div style="text-align:right">
+            <div style="font-size:.9rem;font-weight:800;color:#0f172a">Month: December 2026</div>
+            <div style="font-size:.75rem;color:#64748b;margin-top:2px">Generated: Dec 17, 2026 - 02:44 AM</div>
+            <div style="font-size:.75rem;color:#64748b">Branch / Site: <strong style="color:#0f172a">Amman HQ</strong></div>
+        </div>
+    </div>
+
+    <!-- Official Printable & PDF KPI Summary Strip -->
+    <div class="official-kpi-strip" style="margin-bottom:16px;border:1px solid #cbd5e1;border-radius:8px;padding:9px 14px;background:#f8fafc">
+        <table style="width:100%;border:none;font-size:11px;color:#334155;margin:0">
+            <tr>
+                <td style="padding:3px 6px"><strong>Benchmark Days:</strong> 13</td>
+                <td style="padding:3px 6px"><strong>Avg Attendance:</strong> 9.2%</td>
+                <td style="padding:3px 6px"><strong>Late Incidents:</strong> 1 (16m)</td>
+                <td style="padding:3px 6px"><strong>Overtime:</strong> 0.0 hrs</td>
+                <td style="padding:3px 6px"><strong>Unexcused Absences:</strong> 59 days</td>
+                <td style="padding:3px 6px"><strong>Approved Leaves:</strong> 1 days</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Monthly Attendance Matrix Table -->
+    <div class="table-responsive" style="overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%">
+        <table class="report-table" style="width:100%;border-collapse:collapse;font-size:11px;text-align:left">
+            <thead>
+                <tr style="background:#f1f5f9;color:#0f172a;border-bottom:1.5px solid #cbd5e1">
+                    <th style="padding:7px 6px;font-weight:700;text-align:center;width:30px">#</th>
+                    <th style="padding:7px 8px;font-weight:700">Employee Name</th>
+                    <th style="padding:7px 6px;font-weight:700">Code</th>
+                    <th style="padding:7px 6px;font-weight:700">Dept</th>
+                    <th style="padding:7px 6px;font-weight:700">Type</th>
+                    <th style="padding:7px 6px;font-weight:700;text-align:center">Present</th>
+                    <th style="padding:7px 6px;font-weight:700;text-align:center">Late Days</th>
+                    <th style="padding:7px 6px;font-weight:700;text-align:center">Late Mins</th>
+                    <th style="padding:7px 6px;font-weight:700;text-align:center">Early Exits</th>
+                    <th style="padding:7px 6px;font-weight:700;text-align:center">Leaves</th>
+                    <th style="padding:7px 6px;font-weight:700;text-align:center">Absent</th>
+                    <th style="padding:7px 6px;font-weight:700;text-align:right">Reg Hours</th>
+                    <th style="padding:7px 6px;font-weight:700;text-align:right">Overtime</th>
+                    <th style="padding:7px 6px;font-weight:700;text-align:center">Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr style="border-bottom:1px solid #e2e8f0">
+                    <td style="padding:6px 6px;text-align:center;color:#64748b;font-size:10.5px">1</td>
+                    <td style="padding:6px 8px">
+                        <div style="font-weight:700;color:#0f172a">Dina Al-Masri</div>
+                        <div class="no-print" style="font-size:10px;color:#64748b">HR Specialist</div>
+                    </td>
+                    <td style="padding:6px 6px"><code style="font-size:10.5px;color:#334155;background:#f1f5f9;padding:2px 5px;border-radius:4px">EMP-104</code></td>
+                    <td style="padding:6px 6px;color:#334155">Human Resources</td>
+                    <td style="padding:6px 6px"><span style="font-size:10px;padding:2px 6px;border-radius:4px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;font-weight:600">Monthly</span></td>
+                    <td style="padding:6px 6px;text-align:center"><strong style="color:#16a34a">1</strong><span style="color:#64748b;font-size:10px"> / 13</span></td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#94a3b8">0</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#94a3b8">0m</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#94a3b8">0</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#0284c7;font-weight:700">1d</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#dc2626;font-weight:800">11d</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:right;font-weight:600;color:#0f172a">0.0h</td>
+                    <td style="padding:6px 6px;text-align:right">
+                        
+                        <span style="color:#94a3b8">0.0h</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <strong style="color:#dc2626">
+                        
+                            15%
+                        </strong>
+                    </td>
+                </tr>
+                
+                <tr style="border-bottom:1px solid #e2e8f0">
+                    <td style="padding:6px 6px;text-align:center;color:#64748b;font-size:10.5px">2</td>
+                    <td style="padding:6px 8px">
+                        <div style="font-weight:700;color:#0f172a">Lina Haddad</div>
+                        <div class="no-print" style="font-size:10px;color:#64748b">Senior Accountant</div>
+                    </td>
+                    <td style="padding:6px 6px"><code style="font-size:10.5px;color:#334155;background:#f1f5f9;padding:2px 5px;border-radius:4px">EMP-102</code></td>
+                    <td style="padding:6px 6px;color:#334155">Finance</td>
+                    <td style="padding:6px 6px"><span style="font-size:10px;padding:2px 6px;border-radius:4px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;font-weight:600">Monthly</span></td>
+                    <td style="padding:6px 6px;text-align:center"><strong style="color:#16a34a">1</strong><span style="color:#64748b;font-size:10px"> / 13</span></td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#94a3b8">0</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#94a3b8">0m</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#94a3b8">0</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#94a3b8">0</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#dc2626;font-weight:800">12d</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:right;font-weight:600;color:#0f172a">8.2h</td>
+                    <td style="padding:6px 6px;text-align:right">
+                        
+                        <span style="color:#94a3b8">0.0h</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <strong style="color:#dc2626">
+                        
+                            8%
+                        </strong>
+                    </td>
+                </tr>
+                
+                <tr style="border-bottom:1px solid #e2e8f0">
+                    <td style="padding:6px 6px;text-align:center;color:#64748b;font-size:10.5px">3</td>
+                    <td style="padding:6px 8px">
+                        <div style="font-weight:700;color:#0f172a">Omar Al-Khatib</div>
+                        <div class="no-print" style="font-size:10px;color:#64748b">Field Systems Engineer</div>
+                    </td>
+                    <td style="padding:6px 6px"><code style="font-size:10.5px;color:#334155;background:#f1f5f9;padding:2px 5px;border-radius:4px">EMP-105</code></td>
+                    <td style="padding:6px 6px;color:#334155">Operations</td>
+                    <td style="padding:6px 6px"><span style="font-size:10px;padding:2px 6px;border-radius:4px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;font-weight:600">Monthly</span></td>
+                    <td style="padding:6px 6px;text-align:center"><strong style="color:#16a34a">1</strong><span style="color:#64748b;font-size:10px"> / 13</span></td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#d97706;font-weight:700">1d</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#d97706;font-weight:700">16m</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#94a3b8">0</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#94a3b8">0</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#dc2626;font-weight:800">12d</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:right;font-weight:600;color:#0f172a">0.0h</td>
+                    <td style="padding:6px 6px;text-align:right">
+                        
+                        <span style="color:#94a3b8">0.0h</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <strong style="color:#dc2626">
+                        
+                            8%
+                        </strong>
+                    </td>
+                </tr>
+                
+                <tr style="border-bottom:1px solid #e2e8f0">
+                    <td style="padding:6px 6px;text-align:center;color:#64748b;font-size:10.5px">4</td>
+                    <td style="padding:6px 8px">
+                        <div style="font-weight:700;color:#0f172a">Rami Khoury</div>
+                        <div class="no-print" style="font-size:10px;color:#64748b">Backend Developer</div>
+                    </td>
+                    <td style="padding:6px 6px"><code style="font-size:10.5px;color:#334155;background:#f1f5f9;padding:2px 5px;border-radius:4px">EMP-103</code></td>
+                    <td style="padding:6px 6px;color:#334155">Engineering</td>
+                    <td style="padding:6px 6px"><span style="font-size:10px;padding:2px 6px;border-radius:4px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;font-weight:600">Monthly</span></td>
+                    <td style="padding:6px 6px;text-align:center"><strong style="color:#16a34a">1</strong><span style="color:#64748b;font-size:10px"> / 13</span></td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#94a3b8">0</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#94a3b8">0m</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#94a3b8">0</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#94a3b8">0</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#dc2626;font-weight:800">12d</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:right;font-weight:600;color:#0f172a">0.0h</td>
+                    <td style="padding:6px 6px;text-align:right">
+                        
+                        <span style="color:#94a3b8">0.0h</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <strong style="color:#dc2626">
+                        
+                            8%
+                        </strong>
+                    </td>
+                </tr>
+                
+                <tr style="border-bottom:1px solid #e2e8f0">
+                    <td style="padding:6px 6px;text-align:center;color:#64748b;font-size:10.5px">5</td>
+                    <td style="padding:6px 8px">
+                        <div style="font-weight:700;color:#0f172a">Tariq Al-Mansour</div>
+                        <div class="no-print" style="font-size:10px;color:#64748b">Network Engineer</div>
+                    </td>
+                    <td style="padding:6px 6px"><code style="font-size:10.5px;color:#334155;background:#f1f5f9;padding:2px 5px;border-radius:4px">EMP-101</code></td>
+                    <td style="padding:6px 6px;color:#334155">Infrastructure</td>
+                    <td style="padding:6px 6px"><span style="font-size:10px;padding:2px 6px;border-radius:4px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;font-weight:600">Monthly</span></td>
+                    <td style="padding:6px 6px;text-align:center"><strong style="color:#16a34a">1</strong><span style="color:#64748b;font-size:10px"> / 13</span></td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#94a3b8">0</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#94a3b8">0m</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#94a3b8">0</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#94a3b8">0</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <span style="color:#dc2626;font-weight:800">12d</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:right;font-weight:600;color:#0f172a">8.2h</td>
+                    <td style="padding:6px 6px;text-align:right">
+                        
+                        <span style="color:#94a3b8">0.0h</span>
+                        
+                    </td>
+                    <td style="padding:6px 6px;text-align:center">
+                        
+                        <strong style="color:#dc2626">
+                        
+                            8%
+                        </strong>
+                    </td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Official Corporate Sign-Off Section -->
+    <div class="sign-off-section" style="margin-top:32px;padding-top:20px;border-top:1.5px dashed #cbd5e1;display:grid;grid-template-columns:repeat(3, 1fr);gap:18px">
+        <div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px;text-align:center;background:#f8fafc">
+            <div style="font-size:10px;font-weight:700;color:#475569;text-transform:uppercase;margin-bottom:34px">Prepared By (HR Officer)</div>
+            <div style="border-top:1px solid #94a3b8;padding-top:5px;font-size:11px;color:#334155;font-weight:600">Signature & Date</div>
+        </div>
+        <div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px;text-align:center;background:#f8fafc">
+            <div style="font-size:10px;font-weight:700;color:#475569;text-transform:uppercase;margin-bottom:34px">Audited By (Finance & Compliance)</div>
+            <div style="border-top:1px solid #94a3b8;padding-top:5px;font-size:11px;color:#334155;font-weight:600">Signature & Date</div>
+        </div>
+        <div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px;text-align:center;background:#f8fafc">
+            <div style="font-size:10px;font-weight:700;color:#475569;text-transform:uppercase;margin-bottom:34px">Approved By (General Manager)</div>
+            <div style="border-top:1px solid #94a3b8;padding-top:5px;font-size:11px;color:#334155;font-weight:600">Official Stamp & Date</div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* ── Enterprise ZKBio-Style Responsive & Crisp Fitting ── */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 0;
+    border: 1px solid #94a3b8;
+}
+
+.report-table {
+    font-family: 'Arial', 'Helvetica', sans-serif;
+}
+.report-table th, .report-table td {
+    white-space: nowrap;
+    border: 1px solid #cbd5e1;
+}
+
+/* ── Print Styles (A4 Landscape) ── */
+@media print {
+    .no-print, .sidebar, .topbar, .header, nav, aside { display: none !important; }
+    body, html, .main-content { background: #fff !important; color: #000 !important; margin: 0 !important; padding: 0 !important; font-family: 'Arial', sans-serif !important; }
+    .card, .print-sheet { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; background: #fff !important; width: 100% !important; max-width: 100% !important; }
+    .table-responsive { border: none !important; overflow: visible !important; }
+    .report-table { font-size: 9px !important; width: 100% !important; border-collapse: collapse !important; margin-bottom: 0 !important; table-layout: auto !important; }
+    .report-table th { background: #1e3a8a !important; color: #ffffff !important; border: 1px solid #94a3b8 !important; padding: 4px 4px !important; font-weight: bold !important; text-transform: uppercase; font-size: 8px !important; }
+    .report-table td { border: 1px solid #94a3b8 !important; padding: 4px 4px !important; color: #000000 !important; font-size: 9px !important; }
+    .sign-off-section { page-break-inside: avoid; border-top: 2px solid #1e3a8a !important; margin-top: 15px !important; }
+    .official-kpi-strip { border: 1px solid #1e3a8a !important; background: #eff6ff !important; margin-bottom: 10px !important; }
+    .report-header h1 { color: #1e3a8a !important; font-size: 1.2rem !important; }
+    @page { size: A4 landscape; margin: 10mm; }
+}
+</style>
+
+<script>
+function exportMonthlyReportPDF() {
+    const btn = document.getElementById('btnExportPDF');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = `
+        <svg class="animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/></svg>
+        <span>Generating PDF...</span>
+    `;
+    btn.disabled = true;
+
+    const element = document.getElementById('monthlyReportDoc');
+    const opt = {
+        margin:       [10, 10, 10, 10],
+        filename:     `Monthly_Attendance_Report_2026-12.pdf`,
+        image:        { type: 'jpeg', quality: 1.0 },
+        html2canvas:  { 
+            scale: 2, 
+            useCORS: true, 
+            logging: false,
+            windowWidth: 1200 
+        },
+        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'landscape' }
+    };
+
+    html2pdf().set(opt).from(element).save().then(() => {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+    }).catch(err => {
+        console.error('PDF Generation Error:', err);
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        alert('PDF generated or printing fallback activated. Opening print preview.');
+        window.print();
+    });
+}
+</script>
+
+    </main>
+</div>
+
+<script src="./static/js/html2pdf.bundle.min.js"></script>
+<script src="./static/js/app.js"></script>
+<script>
+(function() {
+    const curPort = window.location.port || (window.location.protocol === 'https:' ? '443' : '80');
+    const portLabel = document.getElementById('appliancePortLabel');
+    if (portLabel) portLabel.textContent = 'Online : ' + curPort;
+
+    let isDown = false;
+    function checkApplianceHeartbeat() {
+        fetch('/api/health', { cache: 'no-store' })
+            .then(function(res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.json();
+            })
+            .then(function() {
+                if (isDown) {
+                    isDown = false;
+                    const banner = document.getElementById('connectionLostBanner');
+                    if (banner) banner.style.display = 'none';
+                    const pill = document.getElementById('applianceStatusPill');
+                    if (pill) {
+                        pill.style.borderColor = 'rgba(16, 185, 129, 0.25)';
+                        pill.style.background = 'rgba(16, 185, 129, 0.08)';
+                        pill.style.color = '#10b981';
+                        pill.innerHTML = '<span style="display:inline-block;width:7px;height:7px;background:#10b981;border-radius:50%;margin-right:6px"></span><span id="appliancePortLabel">Online : ' + curPort + '</span>';
+                    }
+                }
+            })
+            .catch(function() {
+                if (!isDown) {
+                    isDown = true;
+                    const banner = document.getElementById('connectionLostBanner');
+                    if (banner) banner.style.display = 'block';
+                    const pill = document.getElementById('applianceStatusPill');
+                    if (pill) {
+                        pill.style.borderColor = 'rgba(239, 68, 68, 0.4)';
+                        pill.style.background = 'rgba(239, 68, 68, 0.12)';
+                        pill.style.color = '#ef4444';
+                        pill.innerHTML = '<span style="display:inline-block;width:7px;height:7px;background:#ef4444;border-radius:50%;margin-right:6px"></span>Connection Lost';
+                    }
+                }
+            });
+    }
+    setInterval(checkApplianceHeartbeat, 3000);
+})();
+</script>
+
+
+<style>
+  #aa-demo-bar { position: fixed; bottom: 14px; left: 14px; z-index: 99999; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #141413; color: #FAF9F6; padding: 8px 14px; border-radius: 999px; font-family: system-ui, -apple-system, sans-serif; font-size: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.28); direction: ltr; }
+  #aa-demo-bar a { color: #FAF9F6; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+</style>
+<div id="aa-demo-bar">
+  <a href="../../projects/faceattend-ai-biometric-appliance">← Portfolio</a>
+  <span style="opacity:.5">·</span>
+  <a href="./index.html">VIP Hospitality Live</a>
+  <span style="opacity:.5">·</span>
+  <a href="./attendance.html">HR Attendance</a>
+  <span style="opacity:.5">·</span>
+  <a href="./employees.html">Employees</a>
+  <span style="opacity:.5">·</span>
+  <a href="./payroll.html">Payroll</a>
+  <span style="opacity:.5">·</span>
+  <a href="./terminal.html">Kiosk Terminal</a>
+  <span style="opacity:.5">·</span>
+  <span style="opacity:.8">© 2026 Ammar Al-Saadi</span>
+</div>
+
+<script>if(location.search.indexOf('shot=1')!==-1){var _b=document.getElementById('aa-demo-bar');if(_b)_b.style.display='none';}</script>
+</body>
+</html>

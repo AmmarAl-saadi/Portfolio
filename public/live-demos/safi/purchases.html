@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM">
+
+    <title>صافي | سجل المشتريات</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./img/favicon.png?v=3.0">
+    <link rel="shortcut icon" href="/favicon.ico?v=3.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FaceAttend Core CSS and Tailwind -->
+    <link rel="stylesheet" href="./css/faceattend.css">
+    <link rel="preload" as="style" href="./build/assets/app-YW8vAiS0.css" /><link rel="modulepreload" as="script" href="./build/assets/app-B-1yvuHX.js" /><link rel="stylesheet" href="./build/assets/app-YW8vAiS0.css" /><script type="module" src="./build/assets/app-B-1yvuHX.js"></script>
+    <!-- html-to-image and jsPDF for 100% Native Arabic Font Rendering in PDFs -->
+    <script src="./js/html-to-image.min.js"></script>
+    <script src="./js/jspdf.umd.min.js"></script>
+    <script src="./js/html2pdf.bundle.min.js"></script>
+</head>
+<body class="bg-[#fffef9] font-sans antialiased text-slate-800" x-data="{ mobileOpen: false }">
+    <div class="h-screen flex flex-col md:flex-row overflow-hidden">
+        <!-- Backdrop for mobile drawer -->
+        <div x-show="mobileOpen" 
+             x-transition:enter="transition-opacity ease-linear duration-300"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition-opacity ease-linear duration-300"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             @click="mobileOpen = false"
+             class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 md:hidden" 
+             style="display: none;"></div>
+
+        <!-- Exact FaceAttend Ocean Blue Sidebar (Desktop Fixed & Mobile Drawer) -->
+        <aside class="fixed inset-y-0 start-0 z-50 w-72 bg-[#0b5497] text-white flex flex-col shadow-2xl transition-transform duration-300 ease-in-out md:static md:translate-x-0 md:w-64 md:h-full md:z-20 md:flex-shrink-0 no-print border-e border-white/10"
+               :class="mobileOpen ? 'translate-x-0' : '-translate-x-full rtl:translate-x-full md:translate-x-0 rtl:md:translate-x-0'">
+            <!-- Sidebar Brand Header -->
+            <div class="h-20 px-5 py-4 flex items-center justify-between border-b border-white/15 bg-[#0b5497] flex-shrink-0">
+                <a href="./index.html" class="flex items-center gap-2">
+                    <div class="flex-1 min-w-0">
+                        <div class="text-xl font-black tracking-tight text-white leading-tight">
+                            صافي
+                        </div>
+                        <div class="text-[11px] text-blue-100/80 font-medium truncate">
+                            نظام تتبع الأرباح والمخزون
+                        </div>
+                    </div>
+                </a>
+                <button type="button" @click="mobileOpen = false" class="md:hidden text-white/80 hover:text-white p-2 rounded-lg hover:bg-white/10">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Nav Links (Scrolls independently) -->
+            <div class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+                <a href="./index.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    <span>لوحة التحكم</span>
+                </a>
+
+                <div class="pt-3 pb-1 px-3 text-[10px] font-extrabold text-blue-200/70 uppercase tracking-widest">
+                    المشتريات & المبيعات
+                </div>
+
+                <a href="./purchases.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition bg-white text-[#0b5497] shadow-lg shadow-black/10">
+                    <svg class="w-5 h-5 text-[#0b5497]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                    <span>المشتريات</span>
+                </a>
+
+                <a href="./sales.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>المبيعات</span>
+                </a>
+
+                <a href="./parties.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    <span>العملاء والموردون</span>
+                </a>
+
+                <a href="./employees.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <span>الموظفون</span>
+                </a>
+
+                <div class="pt-3 pb-1 px-3 text-[10px] font-extrabold text-blue-200/70 uppercase tracking-widest">
+                    الصندوق والخزينة
+                </div>
+
+                <a href="./treasury.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                    </svg>
+                    <span>الصندوق والخزينة</span>
+                </a>
+
+                <div class="pt-3 pb-1 px-3 text-[10px] font-extrabold text-blue-200/70 uppercase tracking-widest">
+                    المصاريف & إيرادات أخرى
+                </div>
+
+                <a href="./expenses.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2zM10 8.5a.5.5 0 11-1 0 .5.5 0 011 0zm5 5a.5.5 0 11-1 0 .5.5 0 011 0z"/></svg>
+                    <span>المصاريف</span>
+                </a>
+
+                <a href="./incomes.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+                    <span>إيرادات أخرى</span>
+                </a>
+
+                <div class="pt-3 pb-1 px-3 text-[10px] font-extrabold text-blue-200/70 uppercase tracking-widest">
+                    التقارير المالية
+                </div>
+
+                <a href="./reports-daily.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <span>التقرير اليومي</span>
+                </a>
+
+                <a href="./reports-monthly.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    <span>التقرير الشهري</span>
+                </a>
+
+                <a href="./reports-yearly.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+                    <span>التقرير السنوي</span>
+                </a>
+
+                <div class="pt-3 pb-1 px-3 text-[10px] font-extrabold text-blue-200/70 uppercase tracking-widest">
+                    إعدادات النظام
+                </div>
+
+                <a href="./settings.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span>إعدادات النظام</span>
+                </a>
+
+                <a href="./settings.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    <span>إعدادات الحساب</span>
+                </a>
+            </div>
+
+            <!-- Sidebar Bottom User Box (EXACTLY AS DRAWN: Administrator profile card PINNED at bottom of sidebar) -->
+            <div class="sidebar-user flex-shrink-0" style="display:flex;align-items:center;gap:12px;padding:16px 18px;border-top:1px solid rgba(255,255,255,0.14);background:rgba(0,0,0,0.18);margin-top:auto">
+                <a href="./settings.html" class="flex items-center gap-3 flex-1 min-w-0 group" title="إعدادات الحساب">
+                    <div class="user-avatar" style="width:38px;height:38px;border-radius:50%;background:#ffffff;color:#0b5497;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1rem;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.2)">
+                        A
+                    </div>
+                    <div class="user-info" style="flex:1;min-width:0">
+                        <span class="user-name" style="display:block;font-size:0.88rem;font-weight:800;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+                            Ammar Admin
+                        </span>
+                        <span class="user-role" style="display:block;font-size:0.72rem;color:rgba(255,255,255,0.72);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:lowercase!important">
+                            admin@safi.test
+                        </span>
+                    </div>
+                </a>
+
+                <form method="POST" action="http://demo.local/logout" style="margin:0;display:flex">
+                    <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                    <button type="submit" class="btn-logout" title="تسجيل الخروج" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#ffffff;cursor:pointer;padding:7px;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:all 0.2s ease" onmouseover="this.style.background='rgba(239,68,68,0.85)';this.style.borderColor='transparent'" onmouseout="this.style.background='rgba(255,255,255,0.12)';this.style.borderColor='rgba(255,255,255,0.2)'">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col min-w-0 h-full overflow-y-auto">
+            <!-- Exact FaceAttend Topbar -->
+            <header class="h-16 md:h-18 bg-white border-b border-slate-200 px-4 md:px-6 py-3 md:py-4 flex items-center justify-between shadow-sm no-print sticky top-0 z-30">
+                <div class="flex items-center gap-3">
+                    <!-- Mobile Hamburger Button -->
+                    <button type="button" 
+                            @click="mobileOpen = true" 
+                            class="md:hidden text-slate-700 hover:text-slate-900 p-2 -ms-2 rounded-xl hover:bg-slate-100 transition focus:outline-none focus:ring-2 focus:ring-[#0b5497]"
+                            aria-label="Open Navigation Menu">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+
+                    <h1 class="text-base md:text-xl font-black text-slate-900 tracking-tight truncate">
+                        سجل المشتريات
+                    </h1>
+                </div>
+
+                <!-- Right Topbar Controls -->
+                <div class="flex items-center gap-2 md:gap-4">
+                    <!-- Language switcher -->
+                    <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200 text-xs font-semibold">
+                        <a href="http://demo.local/locale/ar" class="px-2.5 md:px-3 py-1 rounded-lg transition bg-[#0b5497] text-white shadow-sm font-bold">
+                            عربي
+                        </a>
+                        <a href="http://demo.local/locale/en" class="px-2.5 md:px-3 py-1 rounded-lg transition text-slate-600 hover:text-slate-900">
+                            English
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Flash alerts -->
+            <div class="px-4 md:px-6 pt-4 md:pt-5 no-print">
+                
+                
+                            </div>
+
+            <!-- Page Slot -->
+            <main class="flex-1 p-4 md:p-6">
+                <!-- Top Exact ERP Invoice Form & Always-Visible Filter Bar -->
+    <div class="mb-6 space-y-4" x-data="{
+        supplierQuery: '',
+        supplierOpen: false,
+        parties: [&quot;\u0631\u0627\u0626\u062f \u0627\u0644\u0632\u0639\u0628\u064a&quot;,&quot;\u0633\u0627\u0645\u0631 \u0627\u0644\u062e\u0637\u064a\u0628&quot;,&quot;\u0634\u0631\u0643\u0629 \u0627\u0644\u0623\u0641\u0642 \u0644\u0644\u0627\u0633\u062a\u064a\u0631\u0627\u062f (\u0623\u062d\u0645\u062f \u0627\u0644\u062a\u0645\u064a\u0645\u064a)&quot;,&quot;\u0634\u0631\u0643\u0629 \u0627\u0644\u0631\u0624\u064a\u0629 \u0627\u0644\u062d\u062f\u064a\u062b\u0629 (\u0637\u0627\u0631\u0642 \u0627\u0644\u0642\u0648\u0627\u0633\u0645\u064a)&quot;,&quot;\u0641\u0627\u062f\u064a \u0627\u0644\u0634\u0648\u0627\u0628\u0643\u0629&quot;,&quot;\u0645\u0624\u0633\u0633\u0629 \u0627\u0644\u0634\u0631\u0648\u0642 \u0644\u0644\u062a\u062c\u0627\u0631\u0629 (\u062e\u0627\u0644\u062f \u0627\u0644\u0645\u0635\u0631\u064a)&quot;,&quot;\u0645\u0624\u0633\u0633\u0629 \u0627\u0644\u0646\u062c\u0645 \u0627\u0644\u0641\u0636\u064a (\u0639\u0645\u0631 \u0627\u0644\u0646\u062c\u0627\u0631)&quot;,&quot;\u0645\u062d\u0645\u0648\u062f \u0627\u0644\u0639\u0628\u062f\u0627\u0644\u0644\u0627\u062a&quot;,&quot;\u0645\u0639\u0627\u0630 \u0627\u0644\u0643\u0631\u062f\u064a&quot;,&quot;\u064a\u0632\u0646 \u0627\u0644\u062d\u0646\u064a\u0637\u064a&quot;],
+        distinctItems: [&quot;AirPods Pro 2nd Gen USB-C MagSafe [#004]&quot;,&quot;AirPods Pro 2nd Gen USB-C MagSafe [#014]&quot;,&quot;AirPods Pro 2nd Gen USB-C MagSafe [#024]&quot;,&quot;AirPods Pro 2nd Gen USB-C MagSafe [#034]&quot;,&quot;AirPods Pro 2nd Gen USB-C MagSafe [#044]&quot;,&quot;Apple Watch Series 9 45mm Midnight [#009]&quot;,&quot;Apple Watch Series 9 45mm Midnight [#019]&quot;,&quot;Apple Watch Series 9 45mm Midnight [#029]&quot;,&quot;Apple Watch Series 9 45mm Midnight [#039]&quot;,&quot;Canon EOS R50 Mirrorless Camera + 18-45mm [#008]&quot;,&quot;Canon EOS R50 Mirrorless Camera + 18-45mm [#018]&quot;,&quot;Canon EOS R50 Mirrorless Camera + 18-45mm [#028]&quot;,&quot;Canon EOS R50 Mirrorless Camera + 18-45mm [#038]&quot;,&quot;Dell XPS 13 9315 Core i7 16GB 512GB [#006]&quot;,&quot;Dell XPS 13 9315 Core i7 16GB 512GB [#016]&quot;,&quot;Dell XPS 13 9315 Core i7 16GB 512GB [#026]&quot;,&quot;Dell XPS 13 9315 Core i7 16GB 512GB [#036]&quot;,&quot;MacBook Pro 14\&quot; M3 Pro 18GB\/512GB [#001]&quot;,&quot;MacBook Pro 14\&quot; M3 Pro 18GB\/512GB [#011]&quot;,&quot;MacBook Pro 14\&quot; M3 Pro 18GB\/512GB [#021]&quot;,&quot;MacBook Pro 14\&quot; M3 Pro 18GB\/512GB [#031]&quot;,&quot;MacBook Pro 14\&quot; M3 Pro 18GB\/512GB [#041]&quot;,&quot;Samsung 27\&quot; 4K IPS Monitor&quot;,&quot;Samsung Galaxy S24 Ultra 512GB Grey [#005]&quot;,&quot;Samsung Galaxy S24 Ultra 512GB Grey [#015]&quot;,&quot;Samsung Galaxy S24 Ultra 512GB Grey [#025]&quot;,&quot;Samsung Galaxy S24 Ultra 512GB Grey [#035]&quot;,&quot;Samsung Galaxy S24 Ultra 512GB Grey [#045]&quot;,&quot;Sony PlayStation 5 Slim Digital Edition [#002]&quot;,&quot;Sony PlayStation 5 Slim Digital Edition [#012]&quot;,&quot;Sony PlayStation 5 Slim Digital Edition [#022]&quot;,&quot;Sony PlayStation 5 Slim Digital Edition [#032]&quot;,&quot;Sony PlayStation 5 Slim Digital Edition [#042]&quot;,&quot;Sony WH-1000XM5 Wireless Headphones [#007]&quot;,&quot;Sony WH-1000XM5 Wireless Headphones [#017]&quot;,&quot;Sony WH-1000XM5 Wireless Headphones [#027]&quot;,&quot;Sony WH-1000XM5 Wireless Headphones [#037]&quot;,&quot;iPad Air 11\&quot; M2 WiFi 128GB Blue [#003]&quot;,&quot;iPad Air 11\&quot; M2 WiFi 128GB Blue [#013]&quot;,&quot;iPad Air 11\&quot; M2 WiFi 128GB Blue [#023]&quot;,&quot;iPad Air 11\&quot; M2 WiFi 128GB Blue [#033]&quot;,&quot;iPad Air 11\&quot; M2 WiFi 128GB Blue [#043]&quot;,&quot;iPhone 15 Pro Max 256GB Natural Titanium [#010]&quot;,&quot;iPhone 15 Pro Max 256GB Natural Titanium [#020]&quot;,&quot;iPhone 15 Pro Max 256GB Natural Titanium [#030]&quot;,&quot;iPhone 15 Pro Max 256GB Natural Titanium [#040]&quot;],
+        filterSearchOpen: false,
+        payMethod: 'cash',
+        shipping: 0,
+        extraDiscount: 0,
+        rows: [
+            { item: '', description: '', quantity: '', rate: '', taxPercent: '', discount: '', openItems: false }
+        ],
+        addRow() {
+            this.rows.push({ item: '', description: '', quantity: '', rate: '', taxPercent: '', discount: '', openItems: false });
+        },
+        removeRow(index) {
+            if (this.rows.length > 1) {
+                this.rows.splice(index, 1);
+            }
+        },
+        rowTax(row) {
+            const base = (parseFloat(row.quantity) || 0) * (parseFloat(row.rate) || 0);
+            const tp = parseFloat(row.taxPercent) || 0;
+            return (base * tp) / 100;
+        },
+        rowAmount(row) {
+            const base = (parseFloat(row.quantity) || 0) * (parseFloat(row.rate) || 0);
+            const tax = this.rowTax(row);
+            const disc = parseFloat(row.discount) || 0;
+            return Math.max(0, (base + tax) - disc);
+        },
+        get totalTax() {
+            return this.rows.reduce((sum, r) => sum + this.rowTax(r), 0);
+        },
+        get totalDiscount() {
+            return this.rows.reduce((sum, r) => sum + (parseFloat(r.discount) || 0), 0);
+        },
+        get subtotal() {
+            return this.rows.reduce((sum, r) => sum + this.rowAmount(r), 0);
+        },
+        get grandTotal() {
+            return this.subtotal;
+        },
+        invoiceNotes: '',
+        representative: '',
+    }">
+        <!-- Search & Filter Toggle Bar -->
+        <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-3 text-xs font-bold text-slate-500">
+                <div>
+                    <span>عدد الفواتير:</span>
+                    <span class="text-slate-800 font-extrabold text-sm">46</span>
+                </div>
+                <span class="text-slate-300">|</span>
+                <div>
+                    <span>الإجمالي:</span>
+                    <span class="text-emerald-700 font-extrabold text-sm">26,015.000 JOD</span>
+                </div>
+            </div>
+            <button type="button" @click="showSearch = !showSearch" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 shadow-2xs transition cursor-pointer" :class="showSearch ? 'bg-slate-100 border-slate-300' : ''">
+                <svg class="w-3.5 h-3.5 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <span>بحث... / تصفية</span>
+            </button>
+        </div>
+
+        <!-- Exact ERP Invoice Form Card -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 text-slate-800">
+            <form id="purchase-invoice-form" method="POST" action="http://demo.local/purchases/bulk-store" class="space-y-6">
+                <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">
+                <!-- Bill To & Representative Section -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl">
+                    <!-- Bill To Section (Client / Supplier Info) -->
+                    <div class="space-y-3.5">
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm font-bold text-slate-700">بيانات المورد (فاتورة الشراء)</span>
+                            <a href="http://demo.local/parties/create" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold text-white bg-[#00bcd4] hover:bg-[#00acc1] transition shadow-xs">
+                                <span>+</span>
+                                <span>إضافة مورد / عميل</span>
+                            </a>
+                        </div>
+
+                        <!-- Search Supplier / Client -->
+                        <div class="relative" @click.away="supplierOpen = false">
+                            <label class="block text-xs font-bold text-slate-600 mb-1">
+                                اسم المورد (المشتَرى منه) <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="text" name="from_party_name" x-model="supplierQuery" @focus="supplierOpen = true" @input="supplierOpen = true" required placeholder="اكتب اسم المورد للبحث أو الاختيار..." autocomplete="off" class="w-full text-xs rounded-lg border-slate-300 focus:border-[#00bcd4] focus:ring-[#00bcd4] shadow-2xs py-2 px-3 text-slate-800 font-semibold" />
+                            
+                            <div x-show="supplierOpen && parties.filter(p => p.toLowerCase().includes(supplierQuery.toLowerCase())).length > 0" class="absolute z-50 w-full mt-1 bg-white border border-slate-200 rounded-lg shadow-xl custom-scroll-menu" style="display: none; max-height: 220px; overflow-y: scroll !important; padding: 4px; box-sizing: border-box;">
+                                <template x-for="name in parties.filter(p => p.toLowerCase().includes(supplierQuery.toLowerCase()))" :key="name">
+                                    <div @click="supplierQuery = name; supplierOpen = false" class="custom-scroll-item px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:text-[#00acc1] cursor-pointer transition border-b border-slate-50 last:border-0 flex items-center justify-between">
+                                        <span x-text="name"></span>
+                                        <span class="text-[10px] text-slate-400">مورد</span>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Representative Field (اسم المندوب) -->
+                    <div class="space-y-3.5">
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm font-bold text-slate-700">المندوب المسؤول</span>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">
+                                اسم المندوب <span class="text-slate-400 font-normal">(اختياري)</span>
+                            </label>
+                            <input type="text" name="representative" x-model="representative" placeholder="اكتب اسم المندوب إن وجد..." autocomplete="off" class="w-full text-xs rounded-lg border-slate-300 focus:border-[#00bcd4] focus:ring-[#00bcd4] shadow-2xs py-2 px-3 text-slate-800 font-semibold" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ERP Items Table (Exact Cyan Header & Column Layout) -->
+                <div class="border border-slate-300 rounded-xl overflow-hidden shadow-sm">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-start text-xs border-collapse">
+                            <thead>
+                                <tr style="background-color: #00bcd4 !important;" class="text-white font-black text-center text-xs">
+                                    <th style="background-color: #00bcd4 !important; color: #ffffff !important; padding: 8px 10px !important;" class="text-start font-black border-r rtl:border-l rtl:border-r-0 border-white/20 min-w-[200px]">
+                                        اسم الصنف / القطعة
+                                    </th>
+                                    <th style="background-color: #00bcd4 !important; color: #ffffff !important; padding: 8px 4px !important;" class="font-black border-r rtl:border-l rtl:border-r-0 border-white/20 w-16">
+                                        الكمية
+                                    </th>
+                                    <th style="background-color: #00bcd4 !important; color: #ffffff !important; padding: 8px 4px !important;" class="font-black border-r rtl:border-l rtl:border-r-0 border-white/20 w-24">
+                                        السعر
+                                    </th>
+                                    <th style="background-color: #00bcd4 !important; color: #ffffff !important; padding: 8px 4px !important;" class="font-black border-r rtl:border-l rtl:border-r-0 border-white/20 w-20">
+                                        الضريبة (%)
+                                    </th>
+                                    <th style="background-color: #00bcd4 !important; color: #ffffff !important; padding: 8px 4px !important;" class="font-black border-r rtl:border-l rtl:border-r-0 border-white/20 w-20">
+                                        الضريبة
+                                    </th>
+                                    <th style="background-color: #00bcd4 !important; color: #ffffff !important; padding: 8px 4px !important;" class="font-black border-r rtl:border-l rtl:border-r-0 border-white/20 w-24">
+                                        الخصم
+                                    </th>
+                                    <th style="background-color: #00bcd4 !important; color: #ffffff !important; padding: 8px 4px !important;" class="font-black border-r rtl:border-l rtl:border-r-0 border-white/20 w-24">
+                                        المجموع
+                                    </th>
+                                    <th style="background-color: #00bcd4 !important; color: #ffffff !important; padding: 8px 4px !important;" class="font-black w-12">
+                                        إجراء
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 bg-white">
+                                <template x-for="(row, index) in rows" :key="index">
+                                    <tr class="hover:bg-cyan-50/20 transition">
+                                        <!-- Item Name & Discreet Compact Description Sub-row with Search/Dropdown Suggestions -->
+                                        <td class="p-2.5 align-top">
+                                            <div class="relative" @click.away="row.openItems = false">
+                                                <div class="rounded-lg border border-slate-300 focus-within:border-[#00bcd4] focus-within:ring-1 focus-within:ring-[#00bcd4]/30 bg-white shadow-2xs overflow-hidden transition" style="border: 1px solid #cbd5e1 !important; border-radius: 8px !important;">
+                                                    <input type="text" :name="'items[' + index + '][item]'" x-model="row.item" @focus="row.openItems = true" @input="row.openItems = true" autocomplete="off" required placeholder="اسم الصنف أو القطعة..." style="border: none !important; box-shadow: none !important; min-width: 100% !important; width: 100% !important; padding: 7px 10px !important; font-size: 13px !important; font-weight: 700 !important; background: transparent !important; margin: 0 !important; border-radius: 0 !important; outline: none !important;" />
+                                                    <div style="border-top: 1px dashed #e2e8f0 !important; background-color: #f8fafc !important; padding: 3px 10px !important;">
+                                                        <input type="text" :name="'items[' + index + '][description]'" x-model="row.description" placeholder="وصف أو ملاحظة إضافية (اختياري)..." style="border: none !important; box-shadow: none !important; min-width: 0 !important; width: 100% !important; padding: 2px 0 !important; font-size: 10.5px !important; color: #64748b !important; background: transparent !important; margin: 0 !important; border-radius: 0 !important; outline: none !important;" />
+                                                    </div>
+                                                </div>
+
+                                                <!-- Suggestions Dropdown for Items previously purchased -->
+                                                <div x-show="row.openItems && distinctItems.filter(i => i.toLowerCase().includes((row.item || '').toLowerCase())).length > 0" class="absolute z-50 w-full mt-1 bg-white border border-slate-200 rounded-lg shadow-xl custom-scroll-menu" style="display: none; max-height: 220px; overflow-y: scroll !important; padding: 4px; box-sizing: border-box;">
+                                                    <template x-for="savedItem in distinctItems.filter(i => i.toLowerCase().includes((row.item || '').toLowerCase()))" :key="savedItem">
+                                                        <div @click="row.item = savedItem; row.openItems = false" class="custom-scroll-item px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:text-[#00acc1] cursor-pointer transition border-b border-slate-50 last:border-0 flex items-center justify-between">
+                                                            <span x-text="savedItem"></span>
+                                                            <span class="text-[10px] text-slate-400">صنف سابق</span>
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                            </div>
+                                        </td>
+
+                                        <!-- Quantity -->
+                                        <td class="p-1.5 align-top text-center">
+                                            <input type="number" min="1" step="1" :name="'items[' + index + '][quantity]'" x-model="row.quantity" placeholder="1" class="w-full text-xs text-center rounded-lg border-slate-300 py-2 px-1 font-bold text-slate-800 focus:border-[#00bcd4] focus:ring-2 focus:ring-[#00bcd4]/20 shadow-2xs" />
+                                        </td>
+
+                                        <!-- Rate -->
+                                        <td class="p-1.5 align-top text-center">
+                                            <input type="number" step="0.001" min="0" :name="'items[' + index + '][price]'" x-model="row.rate" required placeholder="0.000" class="w-full text-xs text-center rounded-lg border-slate-300 py-2 px-1 font-bold text-slate-800 focus:border-[#00bcd4] focus:ring-2 focus:ring-[#00bcd4]/20 shadow-2xs" />
+                                        </td>
+
+                                        <!-- Tax(%) -->
+                                        <td class="p-1.5 align-top text-center">
+                                            <input type="number" step="0.1" min="0" :name="'items[' + index + '][tax_percent]'" x-model="row.taxPercent" placeholder="0" class="w-full text-xs text-center rounded-lg border-slate-300 py-2 px-1 font-semibold text-slate-700 focus:border-[#00bcd4] focus:ring-2 focus:ring-[#00bcd4]/20 shadow-2xs" />
+                                        </td>
+
+                                        <!-- Tax (Calculated Value) -->
+                                        <td class="p-1.5 align-top text-center pt-4 font-bold text-slate-700">
+                                            <span x-text="rowTax(row).toFixed(3)">0.000</span>
+                                        </td>
+
+                                        <!-- Discount -->
+                                        <td class="p-1.5 align-top text-center">
+                                            <div class="relative">
+                                                <input type="number" step="0.001" min="0" :name="'items[' + index + '][discount]'" x-model="row.discount" placeholder="0" class="w-full text-xs text-center rounded-lg border-slate-300 py-2 px-1 ltr:pr-5 rtl:pl-5 font-semibold text-slate-700 focus:border-[#00bcd4] focus:ring-2 focus:ring-[#00bcd4]/20 shadow-2xs" />
+                                                <span class="absolute ltr:right-1.5 rtl:left-1.5 top-2 text-[9px] text-slate-400 font-black">JD</span>
+                                            </div>
+                                        </td>
+
+                                        <!-- Amount -->
+                                        <td class="p-1.5 align-top text-center pt-4 font-black text-slate-900 text-xs">
+                                            <span x-text="rowAmount(row).toFixed(3)">0.000</span>
+                                        </td>
+
+                                        <!-- Action (Delete Row) -->
+                                        <td class="p-1.5 align-top text-center pt-3">
+                                            <button type="button" @click="removeRow(index)" :disabled="rows.length === 1" class="p-1 rounded-lg text-rose-500 hover:text-white hover:bg-rose-600 disabled:opacity-20 disabled:hover:bg-transparent disabled:hover:text-rose-500 disabled:cursor-not-allowed transition" title="حذف السطر">
+                                                <svg class="w-4 h-4 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                </svg>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- + Add Row Bar (High-Contrast Guaranteed Button) -->
+                    <div class="p-3.5 bg-slate-100/90 border-t border-slate-200 flex items-center justify-between">
+                        <button type="button" @click="addRow()" style="background-color: #00c58a !important; color: #ffffff !important; border: 1px solid #00ad79 !important; display: inline-flex !important; align-items: center !important; gap: 8px !important; padding: 8px 20px !important; border-radius: 8px !important; font-weight: 800 !important; font-size: 13px !important; box-shadow: 0 2px 6px rgba(0, 197, 138, 0.35) !important; cursor: pointer !important;">
+                            <span style="font-size: 16px; font-weight: 900; line-height: 1;">+</span>
+                            <span>إضافة سطر جديد</span>
+                        </button>
+                        <span class="text-xs text-slate-500 font-bold">
+                            عدد البنود: <strong class="text-slate-800" x-text="rows.length"></strong>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Bottom Layout: Left (Payment Terms) & Right (Totals & Generate Invoice) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pt-2">
+                    <!-- Left Column: Payment Terms & Invoice Notes -->
+                    <div class="lg:col-span-6 space-y-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">
+                                طريقة الدفع <span class="text-rose-500">*</span>
+                            </label>
+                            <select name="payment_method" x-model="payMethod" class="w-full text-xs rounded-lg border-slate-300 bg-white py-2 px-3 shadow-2xs text-slate-800 font-semibold focus:border-[#00bcd4] focus:ring-[#00bcd4]">
+                                <option value="cash">💵 كاش (نقدي) (من الصندوق)</option>
+                                <option value="cliq">⚡ كليك (CliQ) (من الصندوق)</option>
+                                <option value="cheque">📝 شيك بنكي (شيك من الصندوق)</option>
+                                <option value="credit">⏳ ذمم / آجل (Credit) (ذمم / آجل)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">
+                                ملاحظات الفاتورة
+                            </label>
+                            <textarea name="invoice_notes" x-model="invoiceNotes" rows="2" placeholder="اكتب ملاحظات عامة حول الفاتورة..." class="w-full text-xs rounded-lg border-slate-300 bg-white py-2 px-3 shadow-2xs text-slate-800 font-medium focus:border-[#00bcd4] focus:ring-[#00bcd4] resize-none" style="min-width: 100% !important; border: 1px solid #cbd5e1 !important; border-radius: 8px !important;"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Exact Totals Table & Green Generate Invoice Button -->
+                    <div class="lg:col-span-6 space-y-2">
+                        <div class="flex items-center justify-between text-xs py-1">
+                            <span class="font-bold text-slate-600">إجمالي الضريبة</span>
+                            <span class="font-bold text-slate-800" x-text="totalTax.toFixed(3) + ' JOD'">0.000 JOD</span>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs py-1">
+                            <span class="font-bold text-slate-600">إجمالي الخصم</span>
+                            <span class="font-bold text-slate-800" x-text="totalDiscount.toFixed(3) + ' JOD'">0.000 JOD</span>
+                        </div>
+
+                        <div class="flex items-center justify-between text-sm py-2 border-t border-slate-200 mt-2">
+                            <span class="font-black text-slate-800">الإجمالي الكلي (JD)</span>
+                            <input type="text" readonly :value="grandTotal.toFixed(3) + ' JOD'" class="w-36 text-sm text-center rounded border-slate-200 bg-slate-50 py-1.5 px-2 font-black text-slate-900 cursor-not-allowed" />
+                        </div>
+
+                        <div class="pt-3 flex flex-wrap items-center justify-end gap-2">
+                            <button type="submit" style="background-color: #0b5497 !important; color: #ffffff !important; border: 1px solid #073b6b !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important; padding: 10px 24px !important; border-radius: 8px !important; font-weight: 800 !important; font-size: 13px !important; box-shadow: 0 2px 8px rgba(11, 84, 151, 0.35) !important; cursor: pointer !important;">
+                                <svg style="width: 16px; height: 16px; flex-shrink: 0;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <span>حفظ الفاتورة (Save)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+    <!-- Always-Visible Filter & Date Search Bar (Placed directly above the Purchases Table) -->
+    <div class="mb-4 bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#0b5497]"></span>
+                <h3 class="text-xs font-bold text-slate-800">
+                    البحث والفلترة حسب التاريخ
+                </h3>
+            </div>
+            <div class="flex items-center gap-3 text-xs">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 font-bold text-slate-700">
+                    عدد الفواتير المعروضة:
+                    <strong class="text-[#0b5497] font-black text-sm">46</strong>
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">
+                    إجمالي المشتريات:
+                    <strong class="font-black">26,015.000 JOD</strong>
+                </span>
+            </div>
+        </div>
+
+        <form method="GET" action="http://demo.local/purchases" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-7 gap-3 items-end">
+            <div class="relative" x-data="{ filterSearchQuery: '', filterOpen: false }" @click.away="filterOpen = false">
+                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">بحث...</label>
+                <input type="text" name="search" x-model="filterSearchQuery" @focus="filterOpen = true" @input="filterOpen = true" placeholder="اسم القطعة / الصنف..." autocomplete="off" class="w-full text-xs rounded-xl border-slate-300 bg-white focus:border-[#0b5497] focus:ring-[#0b5497]" />
+
+                <div x-show="filterOpen && distinctItems.filter(i => i.toLowerCase().includes((filterSearchQuery || '').toLowerCase())).length > 0" class="absolute z-50 w-full mt-1 bg-white border border-slate-200 rounded-lg shadow-xl custom-scroll-menu" style="display: none; max-height: 220px; overflow-y: scroll !important; padding: 4px; box-sizing: border-box; min-width: 200px;">
+                    <template x-for="item in distinctItems.filter(i => i.toLowerCase().includes((filterSearchQuery || '').toLowerCase()))" :key="item">
+                        <div @click="filterSearchQuery = item; filterOpen = false" class="custom-scroll-item px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:text-[#00acc1] cursor-pointer transition border-b border-slate-50 last:border-0 flex items-center justify-between">
+                            <span x-text="item"></span>
+                            <span class="text-[10px] text-slate-400">صنف سابق</span>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">المورد (تم الشراء من)</label>
+                <select name="from_party_id" class="w-full text-xs rounded-xl border-slate-300 bg-white focus:border-[#0b5497] focus:ring-[#0b5497]">
+                    <option value="">الكل</option>
+                                            <option value="9" >رائد الزعبي</option>
+                                            <option value="6" >سامر الخطيب</option>
+                                            <option value="1" >شركة الأفق للاستيراد (أحمد التميمي)</option>
+                                            <option value="3" >شركة الرؤية الحديثة (طارق القواسمي)</option>
+                                            <option value="8" >فادي الشوابكة</option>
+                                            <option value="2" >مؤسسة الشروق للتجارة (خالد المصري)</option>
+                                            <option value="4" >مؤسسة النجم الفضي (عمر النجار)</option>
+                                            <option value="5" >محمود العبداللات</option>
+                                            <option value="10" >معاذ الكردي</option>
+                                            <option value="7" >يزن الحنيطي</option>
+                                    </select>
+            </div>
+
+            <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">الحالة</label>
+                <select name="status" class="w-full text-xs rounded-xl border-slate-300 bg-white focus:border-[#0b5497] focus:ring-[#0b5497]">
+                    <option value="">الكل</option>
+                    <option value="pending" >قيد الانتظار</option>
+                    <option value="done" >مكتمل</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">حالة المخزون</label>
+                <select name="stock" class="w-full text-xs rounded-xl border-slate-300 bg-white focus:border-[#0b5497] focus:ring-[#0b5497]">
+                    <option value="">الكل</option>
+                    <option value="in_stock" >في المخزن</option>
+                    <option value="sold" >تم البيع</option>
+                </select>
+            </div>
+
+            <div class="bg-blue-50/60 p-1.5 rounded-xl border border-blue-100">
+                <label class="block text-[10px] font-bold text-[#0b5497] uppercase mb-1">📅 من تاريخ</label>
+                <input type="date" name="date_from" value="" class="w-full text-xs rounded-lg border-blue-200 bg-white focus:border-[#0b5497] focus:ring-[#0b5497] font-semibold" />
+            </div>
+
+            <div class="bg-blue-50/60 p-1.5 rounded-xl border border-blue-100">
+                <label class="block text-[10px] font-bold text-[#0b5497] uppercase mb-1">📅 إلى تاريخ</label>
+                <input type="date" name="date_to" value="" class="w-full text-xs rounded-lg border-blue-200 bg-white focus:border-[#0b5497] focus:ring-[#0b5497] font-semibold" />
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button type="submit" style="background-color: #0b5497 !important; color: #ffffff !important;" class="flex-1 py-2.5 hover:bg-[#073b6b] text-white text-xs font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+                    <span>تصفية</span>
+                </button>
+                <a href="./purchases.html" class="px-3 py-2.5 text-xs text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-xl transition font-semibold">
+                    إعادة تعيين
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Purchases Table -->
+    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-xs text-start">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold text-xs uppercase tracking-wider">
+                    <tr>
+                        <th class="px-2.5 py-3 text-start w-8">#</th>
+                        <th class="px-2.5 py-3 text-start min-w-[140px]">الفاتورة / الأصناف</th>
+                        <th class="px-2.5 py-3 text-start min-w-[110px]">المورد (تم الشراء من)</th>
+                        <th class="px-2.5 py-3 text-start whitespace-nowrap">العميل (تم البيع إلى)</th>
+                        <th class="px-2.5 py-3 text-start whitespace-nowrap">سعر الشراء (التكلفة)</th>
+                        <th class="px-2.5 py-3 text-start whitespace-nowrap">سعر البيع</th>
+                        <th class="px-2.5 py-3 text-start whitespace-nowrap">التاريخ</th>
+                        <th class="px-2.5 py-3 text-start min-w-[110px]">ملاحظات</th>
+                        <th class="px-2.5 py-3 text-center whitespace-nowrap">حالة المخزون</th>
+                        <th class="px-2.5 py-3 text-center whitespace-nowrap">الحالة</th>
+                        <th class="px-2.5 py-3 text-center whitespace-nowrap w-28">إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+                                            <tr class="hover:bg-slate-50/60 transition align-top">
+                            <td class="px-2.5 py-3 text-xs text-slate-400">1</td>
+                            <td class="px-2.5 py-3">
+                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-black text-slate-600 mb-1.5">
+                                    فاتورة INV-00001
+                                </span>
+
+                                                                    <div class="flex items-center gap-1.5 flex-wrap leading-tight mb-0.5">
+                                        <span class="font-bold text-slate-900">Samsung 27&quot; 4K IPS Monitor</span>
+                                        <span class="px-1.5 py-0.5 rounded bg-cyan-50 border border-cyan-200 text-cyan-700 text-[10px] font-black">×1</span>
+                                        <span class="text-[10px] text-slate-400 font-semibold">200.000 JOD</span>
+                                    </div>
+                                
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
+                                                                    <a href="http://demo.local/parties/1" class="hover:text-[#0b5497] hover:underline">
+                                        شركة الأفق للاستيراد (أحمد التميمي)
+                                    </a>
+                                                                                            </td>
+                            <td class="px-2.5 py-3 text-xs whitespace-nowrap">
+                                                                                                                                                <a href="http://demo.local/parties/5" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
+                                            محمود العبداللات
+                                        </a>
+                                                                                                                                    </td>
+                            <td class="px-2.5 py-3 font-bold text-slate-900 whitespace-nowrap">
+                                <div>200.000 JOD</div>
+                                                            </td>
+                            <td class="px-2.5 py-3 whitespace-nowrap">
+                                                                    <span class="font-bold text-slate-900">400.000 JOD</span>
+                                    <span class="text-[10px] block font-bold text-emerald-700">
+                                        (+200.000 JOD)
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-slate-500 whitespace-nowrap">
+                                <span class="font-bold text-slate-800 block text-xs leading-tight">2026-12-12</span>
+                                                                    <span class="text-[10px] text-slate-400 font-semibold block leading-tight mt-0.5">02:36</span>
+                                                            </td>
+                            <!-- Dedicated Notes Column -->
+                            <td class="px-2.5 py-3 text-xs text-slate-700 max-w-[150px]">
+                                                                    <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 font-medium text-[11px] leading-relaxed break-words" title="مثال عملي رئيسي: شراء من أحمد بسعر 200">
+                                        مثال عملي رئيسي: شراء من أحمد بسعر 200
+                                    </div>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-center whitespace-nowrap">
+                                                                    <span class="inline-flex items-center font-bold text-slate-500" title="تم البيع">
+                                        <span class="w-2 h-2 rounded-full bg-slate-400 ml-1.5"></span>
+                                        0/1
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center text-xs font-bold text-emerald-800 font-bold">
+        <span class="w-2 h-2 rounded-full bg-emerald-600 ml-1.5"></span>
+        مكتمل
+    </span>
+
+                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <div class="flex flex-col items-center justify-center gap-1 py-0.5">
+                                    <a href="http://demo.local/purchases/1" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                        عرض الفاتورة
+                                    </a>
+
+                                    
+                                    
+                                    <div class="flex items-center justify-center gap-1.5 mt-0.5">
+                                                                                    <a href="http://demo.local/purchases/1/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            </a>
+                                        
+                                        <form method="POST" action="http://demo.local/purchases/1/invoice" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
+                                            <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr class="hover:bg-slate-50/60 transition align-top">
+                            <td class="px-2.5 py-3 text-xs text-slate-400">2</td>
+                            <td class="px-2.5 py-3">
+                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-black text-slate-600 mb-1.5">
+                                    فاتورة INV-00043
+                                </span>
+
+                                                                    <div class="flex items-center gap-1.5 flex-wrap leading-tight mb-0.5">
+                                        <span class="font-bold text-slate-900">Sony PlayStation 5 Slim Digital Edition [#042]</span>
+                                        <span class="px-1.5 py-0.5 rounded bg-cyan-50 border border-cyan-200 text-cyan-700 text-[10px] font-black">×1</span>
+                                        <span class="text-[10px] text-slate-400 font-semibold">310.000 JOD</span>
+                                    </div>
+                                
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
+                                                                    <a href="http://demo.local/parties/3" class="hover:text-[#0b5497] hover:underline">
+                                        شركة الرؤية الحديثة (طارق القواسمي)
+                                    </a>
+                                                                                            </td>
+                            <td class="px-2.5 py-3 text-xs whitespace-nowrap">
+                                                                    <span class="text-slate-400 font-normal">—</span>
+                                                            </td>
+                            <td class="px-2.5 py-3 font-bold text-slate-900 whitespace-nowrap">
+                                <div>310.000 JOD</div>
+                                                            </td>
+                            <td class="px-2.5 py-3 whitespace-nowrap">
+                                                                    <span class="text-slate-400 font-normal">—</span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-slate-500 whitespace-nowrap">
+                                <span class="font-bold text-slate-800 block text-xs leading-tight">2026-11-28</span>
+                                                                    <span class="text-[10px] text-slate-400 font-semibold block leading-tight mt-0.5">02:36</span>
+                                                            </td>
+                            <!-- Dedicated Notes Column -->
+                            <td class="px-2.5 py-3 text-xs text-slate-700 max-w-[150px]">
+                                                                    <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 font-medium text-[11px] leading-relaxed break-words" title="دفعة تجارية رقم 42 من مورد شركة الرؤية الحديثة (طارق القواسمي)">
+                                        دفعة تجارية رقم 42 من مورد شركة الرؤية الحديثة (طارق القواسمي)
+                                    </div>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-center whitespace-nowrap">
+                                                                    <span class="inline-flex items-center font-bold text-[#0b5497]" title="في المخزن">
+                                        <span class="w-2 h-2 rounded-full bg-[#0b5497] ml-1.5"></span>
+                                        1/1
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center text-xs font-bold text-amber-800 font-bold">
+        <span class="w-2 h-2 rounded-full bg-amber-600 ml-1.5"></span>
+        قيد الانتظار
+    </span>
+
+                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <div class="flex flex-col items-center justify-center gap-1 py-0.5">
+                                    <a href="http://demo.local/purchases/43" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                        عرض الفاتورة
+                                    </a>
+
+                                                                            <a href="./sales-create.html" class="w-full max-w-[115px] text-center rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap" style="background-color: #00c58a !important; color: #ffffff !important; border: 1px solid #00ad79 !important; padding: 3px 8px !important; display: block !important;">
+                                            بيع هذه القطعة
+                                        </a>
+                                    
+                                                                            <form method="POST" action="http://demo.local/purchases/43/done" class="w-full max-w-[115px]">
+                                            <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="PATCH">                                            <button type="submit" class="w-full text-center px-2 py-1 border border-emerald-600 text-emerald-700 hover:bg-emerald-50 rounded-lg text-[10.5px] font-bold transition whitespace-nowrap" title="تحديد كمكتمل">
+                                                تحديد كمكتمل
+                                            </button>
+                                        </form>
+                                    
+                                    <div class="flex items-center justify-center gap-1.5 mt-0.5">
+                                                                                    <a href="http://demo.local/purchases/43/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            </a>
+                                        
+                                        <form method="POST" action="http://demo.local/purchases/43/invoice" onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذا السجل؟ لا يمكن التراجع عن هذا الإجراء.')" class="inline-block">
+                                            <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr class="hover:bg-slate-50/60 transition align-top">
+                            <td class="px-2.5 py-3 text-xs text-slate-400">3</td>
+                            <td class="px-2.5 py-3">
+                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-black text-slate-600 mb-1.5">
+                                    فاتورة INV-00029
+                                </span>
+
+                                                                    <div class="flex items-center gap-1.5 flex-wrap leading-tight mb-0.5">
+                                        <span class="font-bold text-slate-900">Canon EOS R50 Mirrorless Camera + 18-45mm [#028]</span>
+                                        <span class="px-1.5 py-0.5 rounded bg-cyan-50 border border-cyan-200 text-cyan-700 text-[10px] font-black">×1</span>
+                                        <span class="text-[10px] text-slate-400 font-semibold">490.000 JOD</span>
+                                    </div>
+                                
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
+                                                                    <a href="http://demo.local/parties/1" class="hover:text-[#0b5497] hover:underline">
+                                        شركة الأفق للاستيراد (أحمد التميمي)
+                                    </a>
+                                                                                            </td>
+                            <td class="px-2.5 py-3 text-xs whitespace-nowrap">
+                                                                                                                                                <a href="http://demo.local/parties/9" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
+                                            رائد الزعبي
+                                        </a>
+                                                                                                                                    </td>
+                            <td class="px-2.5 py-3 font-bold text-slate-900 whitespace-nowrap">
+                                <div>490.000 JOD</div>
+                                                            </td>
+                            <td class="px-2.5 py-3 whitespace-nowrap">
+                                                                    <span class="font-bold text-slate-900">580.000 JOD</span>
+                                    <span class="text-[10px] block font-bold text-emerald-700">
+                                        (+90.000 JOD)
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-slate-500 whitespace-nowrap">
+                                <span class="font-bold text-slate-800 block text-xs leading-tight">2026-11-26</span>
+                                                                    <span class="text-[10px] text-slate-400 font-semibold block leading-tight mt-0.5">02:36</span>
+                                                            </td>
+                            <!-- Dedicated Notes Column -->
+                            <td class="px-2.5 py-3 text-xs text-slate-700 max-w-[150px]">
+                                                                    <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 font-medium text-[11px] leading-relaxed break-words" title="دفعة تجارية رقم 28 من مورد شركة الأفق للاستيراد (أحمد التميمي)">
+                                        دفعة تجارية رقم 28 من مورد شركة الأفق للاستيراد (أحمد التميمي)
+                                    </div>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-center whitespace-nowrap">
+                                                                    <span class="inline-flex items-center font-bold text-slate-500" title="تم البيع">
+                                        <span class="w-2 h-2 rounded-full bg-slate-400 ml-1.5"></span>
+                                        0/1
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center text-xs font-bold text-amber-800 font-bold">
+        <span class="w-2 h-2 rounded-full bg-amber-600 ml-1.5"></span>
+        قيد الانتظار
+    </span>
+
+                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <div class="flex flex-col items-center justify-center gap-1 py-0.5">
+                                    <a href="http://demo.local/purchases/29" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                        عرض الفاتورة
+                                    </a>
+
+                                    
+                                                                            <form method="POST" action="http://demo.local/purchases/29/done" class="w-full max-w-[115px]">
+                                            <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="PATCH">                                            <button type="submit" class="w-full text-center px-2 py-1 border border-emerald-600 text-emerald-700 hover:bg-emerald-50 rounded-lg text-[10.5px] font-bold transition whitespace-nowrap" title="تحديد كمكتمل">
+                                                تحديد كمكتمل
+                                            </button>
+                                        </form>
+                                    
+                                    <div class="flex items-center justify-center gap-1.5 mt-0.5">
+                                                                                    <a href="http://demo.local/purchases/29/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            </a>
+                                        
+                                        <form method="POST" action="http://demo.local/purchases/29/invoice" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
+                                            <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr class="hover:bg-slate-50/60 transition align-top">
+                            <td class="px-2.5 py-3 text-xs text-slate-400">4</td>
+                            <td class="px-2.5 py-3">
+                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-black text-slate-600 mb-1.5">
+                                    فاتورة INV-00015
+                                </span>
+
+                                                                    <div class="flex items-center gap-1.5 flex-wrap leading-tight mb-0.5">
+                                        <span class="font-bold text-slate-900">AirPods Pro 2nd Gen USB-C MagSafe [#014]</span>
+                                        <span class="px-1.5 py-0.5 rounded bg-cyan-50 border border-cyan-200 text-cyan-700 text-[10px] font-black">×1</span>
+                                        <span class="text-[10px] text-slate-400 font-semibold">165.000 JOD</span>
+                                    </div>
+                                
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
+                                                                    <a href="http://demo.local/parties/3" class="hover:text-[#0b5497] hover:underline">
+                                        شركة الرؤية الحديثة (طارق القواسمي)
+                                    </a>
+                                                                                            </td>
+                            <td class="px-2.5 py-3 text-xs whitespace-nowrap">
+                                                                                                                                                <a href="http://demo.local/parties/7" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
+                                            يزن الحنيطي
+                                        </a>
+                                                                                                                                    </td>
+                            <td class="px-2.5 py-3 font-bold text-slate-900 whitespace-nowrap">
+                                <div>165.000 JOD</div>
+                                                            </td>
+                            <td class="px-2.5 py-3 whitespace-nowrap">
+                                                                    <span class="font-bold text-slate-900">205.000 JOD</span>
+                                    <span class="text-[10px] block font-bold text-emerald-700">
+                                        (+40.000 JOD)
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-slate-500 whitespace-nowrap">
+                                <span class="font-bold text-slate-800 block text-xs leading-tight">2026-11-24</span>
+                                                                    <span class="text-[10px] text-slate-400 font-semibold block leading-tight mt-0.5">02:36</span>
+                                                            </td>
+                            <!-- Dedicated Notes Column -->
+                            <td class="px-2.5 py-3 text-xs text-slate-700 max-w-[150px]">
+                                                                    <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 font-medium text-[11px] leading-relaxed break-words" title="دفعة تجارية رقم 14 من مورد شركة الرؤية الحديثة (طارق القواسمي)">
+                                        دفعة تجارية رقم 14 من مورد شركة الرؤية الحديثة (طارق القواسمي)
+                                    </div>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-center whitespace-nowrap">
+                                                                    <span class="inline-flex items-center font-bold text-slate-500" title="تم البيع">
+                                        <span class="w-2 h-2 rounded-full bg-slate-400 ml-1.5"></span>
+                                        0/1
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center text-xs font-bold text-amber-800 font-bold">
+        <span class="w-2 h-2 rounded-full bg-amber-600 ml-1.5"></span>
+        قيد الانتظار
+    </span>
+
+                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <div class="flex flex-col items-center justify-center gap-1 py-0.5">
+                                    <a href="http://demo.local/purchases/15" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                        عرض الفاتورة
+                                    </a>
+
+                                    
+                                                                            <form method="POST" action="http://demo.local/purchases/15/done" class="w-full max-w-[115px]">
+                                            <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="PATCH">                                            <button type="submit" class="w-full text-center px-2 py-1 border border-emerald-600 text-emerald-700 hover:bg-emerald-50 rounded-lg text-[10.5px] font-bold transition whitespace-nowrap" title="تحديد كمكتمل">
+                                                تحديد كمكتمل
+                                            </button>
+                                        </form>
+                                    
+                                    <div class="flex items-center justify-center gap-1.5 mt-0.5">
+                                                                                    <a href="http://demo.local/purchases/15/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            </a>
+                                        
+                                        <form method="POST" action="http://demo.local/purchases/15/invoice" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
+                                            <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr class="hover:bg-slate-50/60 transition align-top">
+                            <td class="px-2.5 py-3 text-xs text-slate-400">5</td>
+                            <td class="px-2.5 py-3">
+                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-black text-slate-600 mb-1.5">
+                                    فاتورة INV-00044
+                                </span>
+
+                                                                    <div class="flex items-center gap-1.5 flex-wrap leading-tight mb-0.5">
+                                        <span class="font-bold text-slate-900">iPad Air 11&quot; M2 WiFi 128GB Blue [#043]</span>
+                                        <span class="px-1.5 py-0.5 rounded bg-cyan-50 border border-cyan-200 text-cyan-700 text-[10px] font-black">×1</span>
+                                        <span class="text-[10px] text-slate-400 font-semibold">460.000 JOD</span>
+                                    </div>
+                                
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
+                                                                    <a href="http://demo.local/parties/4" class="hover:text-[#0b5497] hover:underline">
+                                        مؤسسة النجم الفضي (عمر النجار)
+                                    </a>
+                                                                                            </td>
+                            <td class="px-2.5 py-3 text-xs whitespace-nowrap">
+                                                                                                                                                <a href="http://demo.local/parties/6" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
+                                            سامر الخطيب
+                                        </a>
+                                                                                                                                    </td>
+                            <td class="px-2.5 py-3 font-bold text-slate-900 whitespace-nowrap">
+                                <div>460.000 JOD</div>
+                                                            </td>
+                            <td class="px-2.5 py-3 whitespace-nowrap">
+                                                                    <span class="font-bold text-slate-900">540.000 JOD</span>
+                                    <span class="text-[10px] block font-bold text-emerald-700">
+                                        (+80.000 JOD)
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-slate-500 whitespace-nowrap">
+                                <span class="font-bold text-slate-800 block text-xs leading-tight">2026-11-16</span>
+                                                                    <span class="text-[10px] text-slate-400 font-semibold block leading-tight mt-0.5">02:36</span>
+                                                            </td>
+                            <!-- Dedicated Notes Column -->
+                            <td class="px-2.5 py-3 text-xs text-slate-700 max-w-[150px]">
+                                                                    <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 font-medium text-[11px] leading-relaxed break-words" title="دفعة تجارية رقم 43 من مورد مؤسسة النجم الفضي (عمر النجار)">
+                                        دفعة تجارية رقم 43 من مورد مؤسسة النجم الفضي (عمر النجار)
+                                    </div>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-center whitespace-nowrap">
+                                                                    <span class="inline-flex items-center font-bold text-slate-500" title="تم البيع">
+                                        <span class="w-2 h-2 rounded-full bg-slate-400 ml-1.5"></span>
+                                        0/1
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center text-xs font-bold text-emerald-800 font-bold">
+        <span class="w-2 h-2 rounded-full bg-emerald-600 ml-1.5"></span>
+        مكتمل
+    </span>
+
+                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <div class="flex flex-col items-center justify-center gap-1 py-0.5">
+                                    <a href="http://demo.local/purchases/44" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                        عرض الفاتورة
+                                    </a>
+
+                                    
+                                    
+                                    <div class="flex items-center justify-center gap-1.5 mt-0.5">
+                                                                                    <a href="http://demo.local/purchases/44/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            </a>
+                                        
+                                        <form method="POST" action="http://demo.local/purchases/44/invoice" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
+                                            <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr class="hover:bg-slate-50/60 transition align-top">
+                            <td class="px-2.5 py-3 text-xs text-slate-400">6</td>
+                            <td class="px-2.5 py-3">
+                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-black text-slate-600 mb-1.5">
+                                    فاتورة INV-00030
+                                </span>
+
+                                                                    <div class="flex items-center gap-1.5 flex-wrap leading-tight mb-0.5">
+                                        <span class="font-bold text-slate-900">Apple Watch Series 9 45mm Midnight [#029]</span>
+                                        <span class="px-1.5 py-0.5 rounded bg-cyan-50 border border-cyan-200 text-cyan-700 text-[10px] font-black">×1</span>
+                                        <span class="text-[10px] text-slate-400 font-semibold">280.000 JOD</span>
+                                    </div>
+                                
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
+                                                                    <a href="http://demo.local/parties/2" class="hover:text-[#0b5497] hover:underline">
+                                        مؤسسة الشروق للتجارة (خالد المصري)
+                                    </a>
+                                                                                            </td>
+                            <td class="px-2.5 py-3 text-xs whitespace-nowrap">
+                                                                                                                                                <a href="http://demo.local/parties/10" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
+                                            معاذ الكردي
+                                        </a>
+                                                                                                                                    </td>
+                            <td class="px-2.5 py-3 font-bold text-slate-900 whitespace-nowrap">
+                                <div>280.000 JOD</div>
+                                                            </td>
+                            <td class="px-2.5 py-3 whitespace-nowrap">
+                                                                    <span class="font-bold text-slate-900">335.000 JOD</span>
+                                    <span class="text-[10px] block font-bold text-emerald-700">
+                                        (+55.000 JOD)
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-slate-500 whitespace-nowrap">
+                                <span class="font-bold text-slate-800 block text-xs leading-tight">2026-11-14</span>
+                                                                    <span class="text-[10px] text-slate-400 font-semibold block leading-tight mt-0.5">02:36</span>
+                                                            </td>
+                            <!-- Dedicated Notes Column -->
+                            <td class="px-2.5 py-3 text-xs text-slate-700 max-w-[150px]">
+                                                                    <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 font-medium text-[11px] leading-relaxed break-words" title="دفعة تجارية رقم 29 من مورد مؤسسة الشروق للتجارة (خالد المصري)">
+                                        دفعة تجارية رقم 29 من مورد مؤسسة الشروق للتجارة (خالد المصري)
+                                    </div>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-center whitespace-nowrap">
+                                                                    <span class="inline-flex items-center font-bold text-slate-500" title="تم البيع">
+                                        <span class="w-2 h-2 rounded-full bg-slate-400 ml-1.5"></span>
+                                        0/1
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center text-xs font-bold text-emerald-800 font-bold">
+        <span class="w-2 h-2 rounded-full bg-emerald-600 ml-1.5"></span>
+        مكتمل
+    </span>
+
+                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <div class="flex flex-col items-center justify-center gap-1 py-0.5">
+                                    <a href="http://demo.local/purchases/30" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                        عرض الفاتورة
+                                    </a>
+
+                                    
+                                    
+                                    <div class="flex items-center justify-center gap-1.5 mt-0.5">
+                                                                                    <a href="http://demo.local/purchases/30/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            </a>
+                                        
+                                        <form method="POST" action="http://demo.local/purchases/30/invoice" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
+                                            <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr class="hover:bg-slate-50/60 transition align-top">
+                            <td class="px-2.5 py-3 text-xs text-slate-400">7</td>
+                            <td class="px-2.5 py-3">
+                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-black text-slate-600 mb-1.5">
+                                    فاتورة INV-00016
+                                </span>
+
+                                                                    <div class="flex items-center gap-1.5 flex-wrap leading-tight mb-0.5">
+                                        <span class="font-bold text-slate-900">Samsung Galaxy S24 Ultra 512GB Grey [#015]</span>
+                                        <span class="px-1.5 py-0.5 rounded bg-cyan-50 border border-cyan-200 text-cyan-700 text-[10px] font-black">×1</span>
+                                        <span class="text-[10px] text-slate-400 font-semibold">790.000 JOD</span>
+                                    </div>
+                                
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
+                                                                    <a href="http://demo.local/parties/4" class="hover:text-[#0b5497] hover:underline">
+                                        مؤسسة النجم الفضي (عمر النجار)
+                                    </a>
+                                                                                            </td>
+                            <td class="px-2.5 py-3 text-xs whitespace-nowrap">
+                                                                    <span class="text-slate-400 font-normal">—</span>
+                                                            </td>
+                            <td class="px-2.5 py-3 font-bold text-slate-900 whitespace-nowrap">
+                                <div>790.000 JOD</div>
+                                                            </td>
+                            <td class="px-2.5 py-3 whitespace-nowrap">
+                                                                    <span class="text-slate-400 font-normal">—</span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-slate-500 whitespace-nowrap">
+                                <span class="font-bold text-slate-800 block text-xs leading-tight">2026-11-12</span>
+                                                                    <span class="text-[10px] text-slate-400 font-semibold block leading-tight mt-0.5">02:36</span>
+                                                            </td>
+                            <!-- Dedicated Notes Column -->
+                            <td class="px-2.5 py-3 text-xs text-slate-700 max-w-[150px]">
+                                                                    <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 font-medium text-[11px] leading-relaxed break-words" title="دفعة تجارية رقم 15 من مورد مؤسسة النجم الفضي (عمر النجار)">
+                                        دفعة تجارية رقم 15 من مورد مؤسسة النجم الفضي (عمر النجار)
+                                    </div>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-center whitespace-nowrap">
+                                                                    <span class="inline-flex items-center font-bold text-[#0b5497]" title="في المخزن">
+                                        <span class="w-2 h-2 rounded-full bg-[#0b5497] ml-1.5"></span>
+                                        1/1
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center text-xs font-bold text-emerald-800 font-bold">
+        <span class="w-2 h-2 rounded-full bg-emerald-600 ml-1.5"></span>
+        مكتمل
+    </span>
+
+                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <div class="flex flex-col items-center justify-center gap-1 py-0.5">
+                                    <a href="http://demo.local/purchases/16" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                        عرض الفاتورة
+                                    </a>
+
+                                                                            <a href="./sales-create.html" class="w-full max-w-[115px] text-center rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap" style="background-color: #00c58a !important; color: #ffffff !important; border: 1px solid #00ad79 !important; padding: 3px 8px !important; display: block !important;">
+                                            بيع هذه القطعة
+                                        </a>
+                                    
+                                    
+                                    <div class="flex items-center justify-center gap-1.5 mt-0.5">
+                                                                                    <a href="http://demo.local/purchases/16/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            </a>
+                                        
+                                        <form method="POST" action="http://demo.local/purchases/16/invoice" onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذا السجل؟ لا يمكن التراجع عن هذا الإجراء.')" class="inline-block">
+                                            <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr class="hover:bg-slate-50/60 transition align-top">
+                            <td class="px-2.5 py-3 text-xs text-slate-400">8</td>
+                            <td class="px-2.5 py-3">
+                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-black text-slate-600 mb-1.5">
+                                    فاتورة INV-00002
+                                </span>
+
+                                                                    <div class="flex items-center gap-1.5 flex-wrap leading-tight mb-0.5">
+                                        <span class="font-bold text-slate-900">MacBook Pro 14&quot; M3 Pro 18GB/512GB [#001]</span>
+                                        <span class="px-1.5 py-0.5 rounded bg-cyan-50 border border-cyan-200 text-cyan-700 text-[10px] font-black">×1</span>
+                                        <span class="text-[10px] text-slate-400 font-semibold">1,350.000 JOD</span>
+                                    </div>
+                                
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
+                                                                    <a href="http://demo.local/parties/2" class="hover:text-[#0b5497] hover:underline">
+                                        مؤسسة الشروق للتجارة (خالد المصري)
+                                    </a>
+                                                                                            </td>
+                            <td class="px-2.5 py-3 text-xs whitespace-nowrap">
+                                                                                                                                                <a href="http://demo.local/parties/6" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
+                                            سامر الخطيب
+                                        </a>
+                                                                                                                                    </td>
+                            <td class="px-2.5 py-3 font-bold text-slate-900 whitespace-nowrap">
+                                <div>1,350.000 JOD</div>
+                                                            </td>
+                            <td class="px-2.5 py-3 whitespace-nowrap">
+                                                                    <span class="font-bold text-slate-900">1,580.000 JOD</span>
+                                    <span class="text-[10px] block font-bold text-emerald-700">
+                                        (+230.000 JOD)
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-slate-500 whitespace-nowrap">
+                                <span class="font-bold text-slate-800 block text-xs leading-tight">2026-11-10</span>
+                                                                    <span class="text-[10px] text-slate-400 font-semibold block leading-tight mt-0.5">02:36</span>
+                                                            </td>
+                            <!-- Dedicated Notes Column -->
+                            <td class="px-2.5 py-3 text-xs text-slate-700 max-w-[150px]">
+                                                                    <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 font-medium text-[11px] leading-relaxed break-words" title="دفعة تجارية رقم 1 من مورد مؤسسة الشروق للتجارة (خالد المصري)">
+                                        دفعة تجارية رقم 1 من مورد مؤسسة الشروق للتجارة (خالد المصري)
+                                    </div>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-center whitespace-nowrap">
+                                                                    <span class="inline-flex items-center font-bold text-slate-500" title="تم البيع">
+                                        <span class="w-2 h-2 rounded-full bg-slate-400 ml-1.5"></span>
+                                        0/1
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center text-xs font-bold text-emerald-800 font-bold">
+        <span class="w-2 h-2 rounded-full bg-emerald-600 ml-1.5"></span>
+        مكتمل
+    </span>
+
+                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <div class="flex flex-col items-center justify-center gap-1 py-0.5">
+                                    <a href="http://demo.local/purchases/2" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                        عرض الفاتورة
+                                    </a>
+
+                                    
+                                    
+                                    <div class="flex items-center justify-center gap-1.5 mt-0.5">
+                                                                                    <a href="http://demo.local/purchases/2/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            </a>
+                                        
+                                        <form method="POST" action="http://demo.local/purchases/2/invoice" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
+                                            <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr class="hover:bg-slate-50/60 transition align-top">
+                            <td class="px-2.5 py-3 text-xs text-slate-400">9</td>
+                            <td class="px-2.5 py-3">
+                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-black text-slate-600 mb-1.5">
+                                    فاتورة INV-00045
+                                </span>
+
+                                                                    <div class="flex items-center gap-1.5 flex-wrap leading-tight mb-0.5">
+                                        <span class="font-bold text-slate-900">AirPods Pro 2nd Gen USB-C MagSafe [#044]</span>
+                                        <span class="px-1.5 py-0.5 rounded bg-cyan-50 border border-cyan-200 text-cyan-700 text-[10px] font-black">×1</span>
+                                        <span class="text-[10px] text-slate-400 font-semibold">165.000 JOD</span>
+                                    </div>
+                                
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
+                                                                    <a href="http://demo.local/parties/1" class="hover:text-[#0b5497] hover:underline">
+                                        شركة الأفق للاستيراد (أحمد التميمي)
+                                    </a>
+                                                                                            </td>
+                            <td class="px-2.5 py-3 text-xs whitespace-nowrap">
+                                                                                                                                                <a href="http://demo.local/parties/7" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
+                                            يزن الحنيطي
+                                        </a>
+                                                                                                                                    </td>
+                            <td class="px-2.5 py-3 font-bold text-slate-900 whitespace-nowrap">
+                                <div>165.000 JOD</div>
+                                                            </td>
+                            <td class="px-2.5 py-3 whitespace-nowrap">
+                                                                    <span class="font-bold text-slate-900">205.000 JOD</span>
+                                    <span class="text-[10px] block font-bold text-emerald-700">
+                                        (+40.000 JOD)
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-slate-500 whitespace-nowrap">
+                                <span class="font-bold text-slate-800 block text-xs leading-tight">2026-10-09</span>
+                                                                    <span class="text-[10px] text-slate-400 font-semibold block leading-tight mt-0.5">02:36</span>
+                                                            </td>
+                            <!-- Dedicated Notes Column -->
+                            <td class="px-2.5 py-3 text-xs text-slate-700 max-w-[150px]">
+                                                                    <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 font-medium text-[11px] leading-relaxed break-words" title="دفعة تجارية رقم 44 من مورد شركة الأفق للاستيراد (أحمد التميمي)">
+                                        دفعة تجارية رقم 44 من مورد شركة الأفق للاستيراد (أحمد التميمي)
+                                    </div>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-center whitespace-nowrap">
+                                                                    <span class="inline-flex items-center font-bold text-slate-500" title="تم البيع">
+                                        <span class="w-2 h-2 rounded-full bg-slate-400 ml-1.5"></span>
+                                        0/1
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center text-xs font-bold text-emerald-800 font-bold">
+        <span class="w-2 h-2 rounded-full bg-emerald-600 ml-1.5"></span>
+        مكتمل
+    </span>
+
+                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <div class="flex flex-col items-center justify-center gap-1 py-0.5">
+                                    <a href="http://demo.local/purchases/45" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                        عرض الفاتورة
+                                    </a>
+
+                                    
+                                    
+                                    <div class="flex items-center justify-center gap-1.5 mt-0.5">
+                                                                                    <a href="http://demo.local/purchases/45/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            </a>
+                                        
+                                        <form method="POST" action="http://demo.local/purchases/45/invoice" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
+                                            <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr class="hover:bg-slate-50/60 transition align-top">
+                            <td class="px-2.5 py-3 text-xs text-slate-400">10</td>
+                            <td class="px-2.5 py-3">
+                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-black text-slate-600 mb-1.5">
+                                    فاتورة INV-00031
+                                </span>
+
+                                                                    <div class="flex items-center gap-1.5 flex-wrap leading-tight mb-0.5">
+                                        <span class="font-bold text-slate-900">iPhone 15 Pro Max 256GB Natural Titanium [#030]</span>
+                                        <span class="px-1.5 py-0.5 rounded bg-cyan-50 border border-cyan-200 text-cyan-700 text-[10px] font-black">×1</span>
+                                        <span class="text-[10px] text-slate-400 font-semibold">880.000 JOD</span>
+                                    </div>
+                                
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
+                                                                    <a href="http://demo.local/parties/3" class="hover:text-[#0b5497] hover:underline">
+                                        شركة الرؤية الحديثة (طارق القواسمي)
+                                    </a>
+                                                                                            </td>
+                            <td class="px-2.5 py-3 text-xs whitespace-nowrap">
+                                                                    <span class="text-slate-400 font-normal">—</span>
+                                                            </td>
+                            <td class="px-2.5 py-3 font-bold text-slate-900 whitespace-nowrap">
+                                <div>880.000 JOD</div>
+                                                            </td>
+                            <td class="px-2.5 py-3 whitespace-nowrap">
+                                                                    <span class="text-slate-400 font-normal">—</span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-slate-500 whitespace-nowrap">
+                                <span class="font-bold text-slate-800 block text-xs leading-tight">2026-10-07</span>
+                                                                    <span class="text-[10px] text-slate-400 font-semibold block leading-tight mt-0.5">02:36</span>
+                                                            </td>
+                            <!-- Dedicated Notes Column -->
+                            <td class="px-2.5 py-3 text-xs text-slate-700 max-w-[150px]">
+                                                                    <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 font-medium text-[11px] leading-relaxed break-words" title="دفعة تجارية رقم 30 من مورد شركة الرؤية الحديثة (طارق القواسمي)">
+                                        دفعة تجارية رقم 30 من مورد شركة الرؤية الحديثة (طارق القواسمي)
+                                    </div>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-center whitespace-nowrap">
+                                                                    <span class="inline-flex items-center font-bold text-[#0b5497]" title="في المخزن">
+                                        <span class="w-2 h-2 rounded-full bg-[#0b5497] ml-1.5"></span>
+                                        1/1
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center text-xs font-bold text-emerald-800 font-bold">
+        <span class="w-2 h-2 rounded-full bg-emerald-600 ml-1.5"></span>
+        مكتمل
+    </span>
+
+                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <div class="flex flex-col items-center justify-center gap-1 py-0.5">
+                                    <a href="http://demo.local/purchases/31" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                        عرض الفاتورة
+                                    </a>
+
+                                                                            <a href="./sales-create.html" class="w-full max-w-[115px] text-center rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap" style="background-color: #00c58a !important; color: #ffffff !important; border: 1px solid #00ad79 !important; padding: 3px 8px !important; display: block !important;">
+                                            بيع هذه القطعة
+                                        </a>
+                                    
+                                    
+                                    <div class="flex items-center justify-center gap-1.5 mt-0.5">
+                                                                                    <a href="http://demo.local/purchases/31/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            </a>
+                                        
+                                        <form method="POST" action="http://demo.local/purchases/31/invoice" onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذا السجل؟ لا يمكن التراجع عن هذا الإجراء.')" class="inline-block">
+                                            <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr class="hover:bg-slate-50/60 transition align-top">
+                            <td class="px-2.5 py-3 text-xs text-slate-400">11</td>
+                            <td class="px-2.5 py-3">
+                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-black text-slate-600 mb-1.5">
+                                    فاتورة INV-00017
+                                </span>
+
+                                                                    <div class="flex items-center gap-1.5 flex-wrap leading-tight mb-0.5">
+                                        <span class="font-bold text-slate-900">Dell XPS 13 9315 Core i7 16GB 512GB [#016]</span>
+                                        <span class="px-1.5 py-0.5 rounded bg-cyan-50 border border-cyan-200 text-cyan-700 text-[10px] font-black">×1</span>
+                                        <span class="text-[10px] text-slate-400 font-semibold">720.000 JOD</span>
+                                    </div>
+                                
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
+                                                                    <a href="http://demo.local/parties/1" class="hover:text-[#0b5497] hover:underline">
+                                        شركة الأفق للاستيراد (أحمد التميمي)
+                                    </a>
+                                                                                            </td>
+                            <td class="px-2.5 py-3 text-xs whitespace-nowrap">
+                                                                                                                                                <a href="http://demo.local/parties/9" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
+                                            رائد الزعبي
+                                        </a>
+                                                                                                                                    </td>
+                            <td class="px-2.5 py-3 font-bold text-slate-900 whitespace-nowrap">
+                                <div>720.000 JOD</div>
+                                                            </td>
+                            <td class="px-2.5 py-3 whitespace-nowrap">
+                                                                    <span class="font-bold text-slate-900">850.000 JOD</span>
+                                    <span class="text-[10px] block font-bold text-emerald-700">
+                                        (+130.000 JOD)
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-slate-500 whitespace-nowrap">
+                                <span class="font-bold text-slate-800 block text-xs leading-tight">2026-10-05</span>
+                                                                    <span class="text-[10px] text-slate-400 font-semibold block leading-tight mt-0.5">02:36</span>
+                                                            </td>
+                            <!-- Dedicated Notes Column -->
+                            <td class="px-2.5 py-3 text-xs text-slate-700 max-w-[150px]">
+                                                                    <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 font-medium text-[11px] leading-relaxed break-words" title="دفعة تجارية رقم 16 من مورد شركة الأفق للاستيراد (أحمد التميمي)">
+                                        دفعة تجارية رقم 16 من مورد شركة الأفق للاستيراد (أحمد التميمي)
+                                    </div>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-center whitespace-nowrap">
+                                                                    <span class="inline-flex items-center font-bold text-slate-500" title="تم البيع">
+                                        <span class="w-2 h-2 rounded-full bg-slate-400 ml-1.5"></span>
+                                        0/1
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center text-xs font-bold text-emerald-800 font-bold">
+        <span class="w-2 h-2 rounded-full bg-emerald-600 ml-1.5"></span>
+        مكتمل
+    </span>
+
+                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <div class="flex flex-col items-center justify-center gap-1 py-0.5">
+                                    <a href="http://demo.local/purchases/17" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                        عرض الفاتورة
+                                    </a>
+
+                                    
+                                    
+                                    <div class="flex items-center justify-center gap-1.5 mt-0.5">
+                                                                                    <a href="http://demo.local/purchases/17/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            </a>
+                                        
+                                        <form method="POST" action="http://demo.local/purchases/17/invoice" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
+                                            <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr class="hover:bg-slate-50/60 transition align-top">
+                            <td class="px-2.5 py-3 text-xs text-slate-400">12</td>
+                            <td class="px-2.5 py-3">
+                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-black text-slate-600 mb-1.5">
+                                    فاتورة INV-00003
+                                </span>
+
+                                                                    <div class="flex items-center gap-1.5 flex-wrap leading-tight mb-0.5">
+                                        <span class="font-bold text-slate-900">Sony PlayStation 5 Slim Digital Edition [#002]</span>
+                                        <span class="px-1.5 py-0.5 rounded bg-cyan-50 border border-cyan-200 text-cyan-700 text-[10px] font-black">×1</span>
+                                        <span class="text-[10px] text-slate-400 font-semibold">310.000 JOD</span>
+                                    </div>
+                                
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
+                                                                    <a href="http://demo.local/parties/3" class="hover:text-[#0b5497] hover:underline">
+                                        شركة الرؤية الحديثة (طارق القواسمي)
+                                    </a>
+                                                                                            </td>
+                            <td class="px-2.5 py-3 text-xs whitespace-nowrap">
+                                                                                                                                                <a href="http://demo.local/parties/7" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
+                                            يزن الحنيطي
+                                        </a>
+                                                                                                                                    </td>
+                            <td class="px-2.5 py-3 font-bold text-slate-900 whitespace-nowrap">
+                                <div>310.000 JOD</div>
+                                                            </td>
+                            <td class="px-2.5 py-3 whitespace-nowrap">
+                                                                    <span class="font-bold text-slate-900">380.000 JOD</span>
+                                    <span class="text-[10px] block font-bold text-emerald-700">
+                                        (+70.000 JOD)
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-slate-500 whitespace-nowrap">
+                                <span class="font-bold text-slate-800 block text-xs leading-tight">2026-10-03</span>
+                                                                    <span class="text-[10px] text-slate-400 font-semibold block leading-tight mt-0.5">02:36</span>
+                                                            </td>
+                            <!-- Dedicated Notes Column -->
+                            <td class="px-2.5 py-3 text-xs text-slate-700 max-w-[150px]">
+                                                                    <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 font-medium text-[11px] leading-relaxed break-words" title="دفعة تجارية رقم 2 من مورد شركة الرؤية الحديثة (طارق القواسمي)">
+                                        دفعة تجارية رقم 2 من مورد شركة الرؤية الحديثة (طارق القواسمي)
+                                    </div>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-center whitespace-nowrap">
+                                                                    <span class="inline-flex items-center font-bold text-slate-500" title="تم البيع">
+                                        <span class="w-2 h-2 rounded-full bg-slate-400 ml-1.5"></span>
+                                        0/1
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center text-xs font-bold text-emerald-800 font-bold">
+        <span class="w-2 h-2 rounded-full bg-emerald-600 ml-1.5"></span>
+        مكتمل
+    </span>
+
+                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <div class="flex flex-col items-center justify-center gap-1 py-0.5">
+                                    <a href="http://demo.local/purchases/3" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                        عرض الفاتورة
+                                    </a>
+
+                                    
+                                    
+                                    <div class="flex items-center justify-center gap-1.5 mt-0.5">
+                                                                                    <a href="http://demo.local/purchases/3/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            </a>
+                                        
+                                        <form method="POST" action="http://demo.local/purchases/3/invoice" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
+                                            <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr class="hover:bg-slate-50/60 transition align-top">
+                            <td class="px-2.5 py-3 text-xs text-slate-400">13</td>
+                            <td class="px-2.5 py-3">
+                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-black text-slate-600 mb-1.5">
+                                    فاتورة INV-00046
+                                </span>
+
+                                                                    <div class="flex items-center gap-1.5 flex-wrap leading-tight mb-0.5">
+                                        <span class="font-bold text-slate-900">Samsung Galaxy S24 Ultra 512GB Grey [#045]</span>
+                                        <span class="px-1.5 py-0.5 rounded bg-cyan-50 border border-cyan-200 text-cyan-700 text-[10px] font-black">×1</span>
+                                        <span class="text-[10px] text-slate-400 font-semibold">790.000 JOD</span>
+                                    </div>
+                                
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
+                                                                    <a href="http://demo.local/parties/2" class="hover:text-[#0b5497] hover:underline">
+                                        مؤسسة الشروق للتجارة (خالد المصري)
+                                    </a>
+                                                                                            </td>
+                            <td class="px-2.5 py-3 text-xs whitespace-nowrap">
+                                                                    <span class="text-slate-400 font-normal">—</span>
+                                                            </td>
+                            <td class="px-2.5 py-3 font-bold text-slate-900 whitespace-nowrap">
+                                <div>790.000 JOD</div>
+                                                            </td>
+                            <td class="px-2.5 py-3 whitespace-nowrap">
+                                                                    <span class="text-slate-400 font-normal">—</span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-slate-500 whitespace-nowrap">
+                                <span class="font-bold text-slate-800 block text-xs leading-tight">2026-09-02</span>
+                                                                    <span class="text-[10px] text-slate-400 font-semibold block leading-tight mt-0.5">02:36</span>
+                                                            </td>
+                            <!-- Dedicated Notes Column -->
+                            <td class="px-2.5 py-3 text-xs text-slate-700 max-w-[150px]">
+                                                                    <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 font-medium text-[11px] leading-relaxed break-words" title="دفعة تجارية رقم 45 من مورد مؤسسة الشروق للتجارة (خالد المصري)">
+                                        دفعة تجارية رقم 45 من مورد مؤسسة الشروق للتجارة (خالد المصري)
+                                    </div>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-center whitespace-nowrap">
+                                                                    <span class="inline-flex items-center font-bold text-[#0b5497]" title="في المخزن">
+                                        <span class="w-2 h-2 rounded-full bg-[#0b5497] ml-1.5"></span>
+                                        1/1
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center text-xs font-bold text-emerald-800 font-bold">
+        <span class="w-2 h-2 rounded-full bg-emerald-600 ml-1.5"></span>
+        مكتمل
+    </span>
+
+                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <div class="flex flex-col items-center justify-center gap-1 py-0.5">
+                                    <a href="http://demo.local/purchases/46" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                        عرض الفاتورة
+                                    </a>
+
+                                                                            <a href="./sales-create.html" class="w-full max-w-[115px] text-center rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap" style="background-color: #00c58a !important; color: #ffffff !important; border: 1px solid #00ad79 !important; padding: 3px 8px !important; display: block !important;">
+                                            بيع هذه القطعة
+                                        </a>
+                                    
+                                    
+                                    <div class="flex items-center justify-center gap-1.5 mt-0.5">
+                                                                                    <a href="http://demo.local/purchases/46/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            </a>
+                                        
+                                        <form method="POST" action="http://demo.local/purchases/46/invoice" onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذا السجل؟ لا يمكن التراجع عن هذا الإجراء.')" class="inline-block">
+                                            <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr class="hover:bg-slate-50/60 transition align-top">
+                            <td class="px-2.5 py-3 text-xs text-slate-400">14</td>
+                            <td class="px-2.5 py-3">
+                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-black text-slate-600 mb-1.5">
+                                    فاتورة INV-00032
+                                </span>
+
+                                                                    <div class="flex items-center gap-1.5 flex-wrap leading-tight mb-0.5">
+                                        <span class="font-bold text-slate-900">MacBook Pro 14&quot; M3 Pro 18GB/512GB [#031]</span>
+                                        <span class="px-1.5 py-0.5 rounded bg-cyan-50 border border-cyan-200 text-cyan-700 text-[10px] font-black">×1</span>
+                                        <span class="text-[10px] text-slate-400 font-semibold">1,350.000 JOD</span>
+                                    </div>
+                                
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
+                                                                    <a href="http://demo.local/parties/4" class="hover:text-[#0b5497] hover:underline">
+                                        مؤسسة النجم الفضي (عمر النجار)
+                                    </a>
+                                                                                            </td>
+                            <td class="px-2.5 py-3 text-xs whitespace-nowrap">
+                                                                                                                                                <a href="http://demo.local/parties/6" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
+                                            سامر الخطيب
+                                        </a>
+                                                                                                                                    </td>
+                            <td class="px-2.5 py-3 font-bold text-slate-900 whitespace-nowrap">
+                                <div>1,350.000 JOD</div>
+                                                            </td>
+                            <td class="px-2.5 py-3 whitespace-nowrap">
+                                                                    <span class="font-bold text-slate-900">1,580.000 JOD</span>
+                                    <span class="text-[10px] block font-bold text-emerald-700">
+                                        (+230.000 JOD)
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-slate-500 whitespace-nowrap">
+                                <span class="font-bold text-slate-800 block text-xs leading-tight">2026-08-31</span>
+                                                                    <span class="text-[10px] text-slate-400 font-semibold block leading-tight mt-0.5">02:36</span>
+                                                            </td>
+                            <!-- Dedicated Notes Column -->
+                            <td class="px-2.5 py-3 text-xs text-slate-700 max-w-[150px]">
+                                                                    <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 font-medium text-[11px] leading-relaxed break-words" title="دفعة تجارية رقم 31 من مورد مؤسسة النجم الفضي (عمر النجار)">
+                                        دفعة تجارية رقم 31 من مورد مؤسسة النجم الفضي (عمر النجار)
+                                    </div>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-center whitespace-nowrap">
+                                                                    <span class="inline-flex items-center font-bold text-slate-500" title="تم البيع">
+                                        <span class="w-2 h-2 rounded-full bg-slate-400 ml-1.5"></span>
+                                        0/1
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center text-xs font-bold text-emerald-800 font-bold">
+        <span class="w-2 h-2 rounded-full bg-emerald-600 ml-1.5"></span>
+        مكتمل
+    </span>
+
+                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <div class="flex flex-col items-center justify-center gap-1 py-0.5">
+                                    <a href="http://demo.local/purchases/32" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                        عرض الفاتورة
+                                    </a>
+
+                                    
+                                    
+                                    <div class="flex items-center justify-center gap-1.5 mt-0.5">
+                                                                                    <a href="http://demo.local/purchases/32/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            </a>
+                                        
+                                        <form method="POST" action="http://demo.local/purchases/32/invoice" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
+                                            <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                                            <tr class="hover:bg-slate-50/60 transition align-top">
+                            <td class="px-2.5 py-3 text-xs text-slate-400">15</td>
+                            <td class="px-2.5 py-3">
+                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-black text-slate-600 mb-1.5">
+                                    فاتورة INV-00018
+                                </span>
+
+                                                                    <div class="flex items-center gap-1.5 flex-wrap leading-tight mb-0.5">
+                                        <span class="font-bold text-slate-900">Sony WH-1000XM5 Wireless Headphones [#017]</span>
+                                        <span class="px-1.5 py-0.5 rounded bg-cyan-50 border border-cyan-200 text-cyan-700 text-[10px] font-black">×1</span>
+                                        <span class="text-[10px] text-slate-400 font-semibold">240.000 JOD</span>
+                                    </div>
+                                
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
+                                                                    <a href="http://demo.local/parties/2" class="hover:text-[#0b5497] hover:underline">
+                                        مؤسسة الشروق للتجارة (خالد المصري)
+                                    </a>
+                                                                                            </td>
+                            <td class="px-2.5 py-3 text-xs whitespace-nowrap">
+                                                                                                                                                <a href="http://demo.local/parties/10" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
+                                            معاذ الكردي
+                                        </a>
+                                                                                                                                    </td>
+                            <td class="px-2.5 py-3 font-bold text-slate-900 whitespace-nowrap">
+                                <div>240.000 JOD</div>
+                                                            </td>
+                            <td class="px-2.5 py-3 whitespace-nowrap">
+                                                                    <span class="font-bold text-slate-900">295.000 JOD</span>
+                                    <span class="text-[10px] block font-bold text-emerald-700">
+                                        (+55.000 JOD)
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-slate-500 whitespace-nowrap">
+                                <span class="font-bold text-slate-800 block text-xs leading-tight">2026-08-29</span>
+                                                                    <span class="text-[10px] text-slate-400 font-semibold block leading-tight mt-0.5">02:36</span>
+                                                            </td>
+                            <!-- Dedicated Notes Column -->
+                            <td class="px-2.5 py-3 text-xs text-slate-700 max-w-[150px]">
+                                                                    <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 font-medium text-[11px] leading-relaxed break-words" title="دفعة تجارية رقم 17 من مورد مؤسسة الشروق للتجارة (خالد المصري)">
+                                        دفعة تجارية رقم 17 من مورد مؤسسة الشروق للتجارة (خالد المصري)
+                                    </div>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-xs text-center whitespace-nowrap">
+                                                                    <span class="inline-flex items-center font-bold text-slate-500" title="تم البيع">
+                                        <span class="w-2 h-2 rounded-full bg-slate-400 ml-1.5"></span>
+                                        0/1
+                                    </span>
+                                                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center text-xs font-bold text-emerald-800 font-bold">
+        <span class="w-2 h-2 rounded-full bg-emerald-600 ml-1.5"></span>
+        مكتمل
+    </span>
+
+                            </td>
+                            <td class="px-2.5 py-3 text-center whitespace-nowrap">
+                                <div class="flex flex-col items-center justify-center gap-1 py-0.5">
+                                    <a href="http://demo.local/purchases/18" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                        عرض الفاتورة
+                                    </a>
+
+                                    
+                                    
+                                    <div class="flex items-center justify-center gap-1.5 mt-0.5">
+                                                                                    <a href="http://demo.local/purchases/18/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            </a>
+                                        
+                                        <form method="POST" action="http://demo.local/purchases/18/invoice" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
+                                            <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                                    </tbody>
+            </table>
+        </div>
+
+                    <div class="px-6 py-4 border-t border-slate-200">
+                <nav role="navigation" aria-label="Pagination Navigation">
+
+        <div class="flex gap-2 items-center justify-between sm:hidden">
+
+                            <span class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-600 bg-white border border-gray-300 cursor-not-allowed leading-5 rounded-md dark:text-gray-300 dark:bg-gray-700 dark:border-gray-600">
+                    &laquo; Previous
+                </span>
+            
+                            <a href="./purchases.html" rel="next" class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-800 bg-white border border-gray-300 leading-5 rounded-md hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-800 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-200 dark:focus:border-blue-700 dark:active:bg-gray-700 dark:active:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-900 dark:hover:text-gray-200">
+                    Next &raquo;
+                </a>
+            
+        </div>
+
+        <div class="hidden sm:flex-1 sm:flex sm:gap-2 sm:items-center sm:justify-between">
+
+            <div>
+                <p class="text-sm text-gray-700 leading-5 dark:text-gray-600">
+                    Showing
+                                            <span class="font-medium">1</span>
+                        to
+                        <span class="font-medium">15</span>
+                                        of
+                    <span class="font-medium">46</span>
+                    results
+                </p>
+            </div>
+
+            <div>
+                <span class="inline-flex rtl:flex-row-reverse shadow-sm rounded-md">
+
+                    
+                                            <span aria-disabled="true" aria-label="&amp;laquo; Previous">
+                            <span class="inline-flex items-center px-2 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 cursor-not-allowed rounded-l-md leading-5 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-400" aria-hidden="true">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </span>
+                        </span>
+                    
+                    
+                                            
+                        
+                        
+                                                                                                                        <span aria-current="page">
+                                        <span class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-gray-200 border border-gray-300 cursor-default leading-5 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300">1</span>
+                                    </span>
+                                                                                                                                <a href="./purchases.html" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 2">
+                                        2
+                                    </a>
+                                                                                                                                <a href="./purchases.html" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 3">
+                                        3
+                                    </a>
+                                                                                                                                <a href="./purchases.html" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 4">
+                                        4
+                                    </a>
+                                                                                                        
+                    
+                                            <a href="./purchases.html" rel="next" class="inline-flex items-center px-2 py-2 -ml-px text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-r-md leading-5 hover:text-gray-400 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-500 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:active:bg-gray-700 dark:focus:border-blue-800 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-gray-300" aria-label="Next &amp;raquo;">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                                    </span>
+            </div>
+        </div>
+    </nav>
+
+            </div>
+            </div>
+
+    <style>
+        .erp-dropdown-scroll::-webkit-scrollbar {
+            width: 8px !important;
+            height: 8px !important;
+        }
+        .erp-dropdown-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9 !important;
+            border-radius: 6px !important;
+        }
+        .erp-dropdown-scroll::-webkit-scrollbar-thumb {
+            background: #00bcd4 !important;
+            border-radius: 6px !important;
+        }
+        .erp-dropdown-scroll::-webkit-scrollbar-thumb:hover {
+            background: #00acc1 !important;
+        }
+    </style>
+            </main>
+        </div>
+    </div>
+<style>
+  #aa-demo-bar { position: fixed; bottom: 14px; left: 14px; z-index: 99999; display: flex; align-items: center; gap: 10px; background: #141413; color: #FAF9F6; padding: 8px 14px; border-radius: 999px; font-family: system-ui, -apple-system, sans-serif; font-size: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.22); direction: ltr; }
+  #aa-demo-bar a { color: #FAF9F6; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+  #aa-demo-toast { position: fixed; bottom: 58px; left: 14px; z-index: 99999; background: #141413; color: #FAF9F6; padding: 10px 14px; border-radius: 10px; font-size: 12px; display: none; font-family: system-ui, sans-serif; direction: ltr; }
+</style>
+<div id="aa-demo-bar">
+  <a href="../../projects/safi-merchant-profit-treasury">← Portfolio</a>
+  <span style="opacity:.6">·</span>
+  <span>Safi Real UI Preview (Sample Data)</span>
+  <span style="opacity:.6">·</span>
+  <span style="opacity:.8">© 2026 Ammar Al-Saadi</span>
+</div>
+<div id="aa-demo-toast"></div>
+<script>
+document.addEventListener('submit', function(e) {
+  var form = e.target;
+  if (!form || (form.method && form.method.toLowerCase() === 'get')) return;
+  e.preventDefault();
+  var t = document.getElementById('aa-demo-toast');
+  if (t) {
+    t.textContent = 'Interactive Frontend Preview — Write operations run on the full Laravel 13 backend (github.com/AmmarAl-saadi/Safi).';
+    t.style.display = 'block';
+    clearTimeout(window.__aaT);
+    window.__aaT = setTimeout(function(){ t.style.display = 'none'; }, 3500);
+  }
+});
+</script>
+<script>if(location.search.indexOf('shot=1')!==-1){var _b=document.getElementById('aa-demo-bar');if(_b)_b.style.display='none';}</script>
+</body>
+</html>
+

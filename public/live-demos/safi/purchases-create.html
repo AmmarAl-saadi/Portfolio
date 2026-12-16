@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="2C8IrSp2Z6yFIqEk46JBLdxwtsbuEeTMmcvnqLVg">
+
+    <title>صافي | شراء قطعة جديدة</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./img/favicon.png?v=3.0">
+    <link rel="shortcut icon" href="/favicon.ico?v=3.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FaceAttend Core CSS and Tailwind -->
+    <link rel="stylesheet" href="./css/faceattend.css">
+    <link rel="preload" as="style" href="./build/assets/app-YW8vAiS0.css" /><link rel="modulepreload" as="script" href="./build/assets/app-B-1yvuHX.js" /><link rel="stylesheet" href="./build/assets/app-YW8vAiS0.css" /><script type="module" src="./build/assets/app-B-1yvuHX.js"></script>
+    <!-- html-to-image and jsPDF for 100% Native Arabic Font Rendering in PDFs -->
+    <script src="./js/html-to-image.min.js"></script>
+    <script src="./js/jspdf.umd.min.js"></script>
+    <script src="./js/html2pdf.bundle.min.js"></script>
+</head>
+<body class="bg-[#fffef9] font-sans antialiased text-slate-800" x-data="{ mobileOpen: false }">
+    <div class="h-screen flex flex-col md:flex-row overflow-hidden">
+        <!-- Backdrop for mobile drawer -->
+        <div x-show="mobileOpen" 
+             x-transition:enter="transition-opacity ease-linear duration-300"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition-opacity ease-linear duration-300"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             @click="mobileOpen = false"
+             class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 md:hidden" 
+             style="display: none;"></div>
+
+        <!-- Exact FaceAttend Ocean Blue Sidebar (Desktop Fixed & Mobile Drawer) -->
+        <aside class="fixed inset-y-0 start-0 z-50 w-72 bg-[#0b5497] text-white flex flex-col shadow-2xl transition-transform duration-300 ease-in-out md:static md:translate-x-0 md:w-64 md:h-full md:z-20 md:flex-shrink-0 no-print border-e border-white/10"
+               :class="mobileOpen ? 'translate-x-0' : '-translate-x-full rtl:translate-x-full md:translate-x-0 rtl:md:translate-x-0'">
+            <!-- Sidebar Brand Header -->
+            <div class="h-20 px-5 py-4 flex items-center justify-between border-b border-white/15 bg-[#0b5497] flex-shrink-0">
+                <a href="./index.html" class="flex items-center gap-2">
+                    <div class="flex-1 min-w-0">
+                        <div class="text-xl font-black tracking-tight text-white leading-tight">
+                            صافي
+                        </div>
+                        <div class="text-[11px] text-blue-100/80 font-medium truncate">
+                            نظام تتبع الأرباح والمخزون
+                        </div>
+                    </div>
+                </a>
+                <button type="button" @click="mobileOpen = false" class="md:hidden text-white/80 hover:text-white p-2 rounded-lg hover:bg-white/10">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Nav Links (Scrolls independently) -->
+            <div class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+                <a href="./index.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    <span>لوحة التحكم</span>
+                </a>
+
+                <div class="pt-3 pb-1 px-3 text-[10px] font-extrabold text-blue-200/70 uppercase tracking-widest">
+                    المشتريات & المبيعات
+                </div>
+
+                <a href="./purchases.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition bg-white text-[#0b5497] shadow-lg shadow-black/10">
+                    <svg class="w-5 h-5 text-[#0b5497]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                    <span>المشتريات</span>
+                </a>
+
+                <a href="./sales.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>المبيعات</span>
+                </a>
+
+                <a href="./parties.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    <span>العملاء والموردون</span>
+                </a>
+
+                <a href="./employees.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <span>الموظفون</span>
+                </a>
+
+                <div class="pt-3 pb-1 px-3 text-[10px] font-extrabold text-blue-200/70 uppercase tracking-widest">
+                    الصندوق والخزينة
+                </div>
+
+                <a href="./treasury.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                    </svg>
+                    <span>الصندوق والخزينة</span>
+                </a>
+
+                <div class="pt-3 pb-1 px-3 text-[10px] font-extrabold text-blue-200/70 uppercase tracking-widest">
+                    المصاريف & إيرادات أخرى
+                </div>
+
+                <a href="./expenses.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2zM10 8.5a.5.5 0 11-1 0 .5.5 0 011 0zm5 5a.5.5 0 11-1 0 .5.5 0 011 0z"/></svg>
+                    <span>المصاريف</span>
+                </a>
+
+                <a href="./incomes.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+                    <span>إيرادات أخرى</span>
+                </a>
+
+                <div class="pt-3 pb-1 px-3 text-[10px] font-extrabold text-blue-200/70 uppercase tracking-widest">
+                    التقارير المالية
+                </div>
+
+                <a href="./reports-daily.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <span>التقرير اليومي</span>
+                </a>
+
+                <a href="./reports-monthly.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    <span>التقرير الشهري</span>
+                </a>
+
+                <a href="./reports-yearly.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+                    <span>التقرير السنوي</span>
+                </a>
+
+                <div class="pt-3 pb-1 px-3 text-[10px] font-extrabold text-blue-200/70 uppercase tracking-widest">
+                    إعدادات النظام
+                </div>
+
+                <a href="./settings.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span>إعدادات النظام</span>
+                </a>
+
+                <a href="./settings.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition text-white/90 hover:bg-white/15 hover:text-white">
+                    <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    <span>إعدادات الحساب</span>
+                </a>
+            </div>
+
+            <!-- Sidebar Bottom User Box (EXACTLY AS DRAWN: Administrator profile card PINNED at bottom of sidebar) -->
+            <div class="sidebar-user flex-shrink-0" style="display:flex;align-items:center;gap:12px;padding:16px 18px;border-top:1px solid rgba(255,255,255,0.14);background:rgba(0,0,0,0.18);margin-top:auto">
+                <a href="./settings.html" class="flex items-center gap-3 flex-1 min-w-0 group" title="إعدادات الحساب">
+                    <div class="user-avatar" style="width:38px;height:38px;border-radius:50%;background:#ffffff;color:#0b5497;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1rem;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.2)">
+                        A
+                    </div>
+                    <div class="user-info" style="flex:1;min-width:0">
+                        <span class="user-name" style="display:block;font-size:0.88rem;font-weight:800;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+                            Ammar Admin
+                        </span>
+                        <span class="user-role" style="display:block;font-size:0.72rem;color:rgba(255,255,255,0.72);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:lowercase!important">
+                            admin@safi.test
+                        </span>
+                    </div>
+                </a>
+
+                <form method="POST" action="http://demo.local/logout" style="margin:0;display:flex">
+                    <input type="hidden" name="_token" value="2C8IrSp2Z6yFIqEk46JBLdxwtsbuEeTMmcvnqLVg" autocomplete="off">                    <button type="submit" class="btn-logout" title="تسجيل الخروج" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#ffffff;cursor:pointer;padding:7px;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:all 0.2s ease" onmouseover="this.style.background='rgba(239,68,68,0.85)';this.style.borderColor='transparent'" onmouseout="this.style.background='rgba(255,255,255,0.12)';this.style.borderColor='rgba(255,255,255,0.2)'">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col min-w-0 h-full overflow-y-auto">
+            <!-- Exact FaceAttend Topbar -->
+            <header class="h-16 md:h-18 bg-white border-b border-slate-200 px-4 md:px-6 py-3 md:py-4 flex items-center justify-between shadow-sm no-print sticky top-0 z-30">
+                <div class="flex items-center gap-3">
+                    <!-- Mobile Hamburger Button -->
+                    <button type="button" 
+                            @click="mobileOpen = true" 
+                            class="md:hidden text-slate-700 hover:text-slate-900 p-2 -ms-2 rounded-xl hover:bg-slate-100 transition focus:outline-none focus:ring-2 focus:ring-[#0b5497]"
+                            aria-label="Open Navigation Menu">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+
+                    <h1 class="text-base md:text-xl font-black text-slate-900 tracking-tight truncate">
+                        شراء قطعة جديدة
+                    </h1>
+                </div>
+
+                <!-- Right Topbar Controls -->
+                <div class="flex items-center gap-2 md:gap-4">
+                    <!-- Language switcher -->
+                    <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200 text-xs font-semibold">
+                        <a href="http://demo.local/locale/ar" class="px-2.5 md:px-3 py-1 rounded-lg transition bg-[#0b5497] text-white shadow-sm font-bold">
+                            عربي
+                        </a>
+                        <a href="http://demo.local/locale/en" class="px-2.5 md:px-3 py-1 rounded-lg transition text-slate-600 hover:text-slate-900">
+                            English
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Flash alerts -->
+            <div class="px-4 md:px-6 pt-4 md:pt-5 no-print">
+                
+                
+                            </div>
+
+            <!-- Page Slot -->
+            <main class="flex-1 p-4 md:p-6">
+                <div class="max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm">
+        <form method="POST" action="http://demo.local/purchases" class="space-y-4">
+            <input type="hidden" name="_token" value="2C8IrSp2Z6yFIqEk46JBLdxwtsbuEeTMmcvnqLVg" autocomplete="off">
+            <div>
+                <label for="item" class="block font-semibold text-xs text-slate-700 uppercase tracking-wider mb-1">
+                    اسم القطعة / الصنف <span class="text-rose-500">*</span>
+                </label>
+                <input type="text" name="item" id="item" value="" required placeholder="e.g. iPhone 15 Pro Max 256GB" class="w-full text-sm rounded-xl border-slate-300 focus:border-[#0b5497] focus:ring-[#0b5497] shadow-sm" />
+                            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="price" class="block font-semibold text-xs text-slate-700 uppercase tracking-wider mb-1">
+                        سعر الشراء (التكلفة) <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="number" step="0.001" name="price" id="price" value="" required placeholder="0.000" class="w-full text-sm rounded-xl border-slate-300 focus:border-[#0b5497] focus:ring-[#0b5497] shadow-sm " />
+                                    </div>
+
+                <div>
+                    <label for="from_party_id" class="block font-semibold text-xs text-slate-700 uppercase tracking-wider mb-1">
+                        المورد (تم الشراء من) <span class="text-rose-500">*</span>
+                    </label>
+                    <select name="from_party_id" id="from_party_id" required class="w-full text-sm rounded-xl border-slate-300 focus:border-[#0b5497] focus:ring-[#0b5497] shadow-sm">
+                        <option value="">-- المورد (تم الشراء من) --</option>
+                                                    <option value="9" >رائد الزعبي</option>
+                                                    <option value="6" >سامر الخطيب</option>
+                                                    <option value="1" >شركة الأفق للاستيراد (أحمد التميمي)</option>
+                                                    <option value="3" >شركة الرؤية الحديثة (طارق القواسمي)</option>
+                                                    <option value="8" >فادي الشوابكة</option>
+                                                    <option value="2" >مؤسسة الشروق للتجارة (خالد المصري)</option>
+                                                    <option value="4" >مؤسسة النجم الفضي (عمر النجار)</option>
+                                                    <option value="5" >محمود العبداللات</option>
+                                                    <option value="10" >معاذ الكردي</option>
+                                                    <option value="7" >يزن الحنيطي</option>
+                                            </select>
+                                    </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="date" class="block font-semibold text-xs text-slate-700 uppercase tracking-wider mb-1">
+                        التاريخ <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="date" name="date" id="date" value="2026-12-17" required class="w-full text-sm rounded-xl border-slate-300 focus:border-[#0b5497] focus:ring-[#0b5497] shadow-sm" />
+                                    </div>
+
+                <div>
+                    <label for="status" class="block font-semibold text-xs text-slate-700 uppercase tracking-wider mb-1">
+                        الحالة <span class="text-rose-500">*</span>
+                    </label>
+                    <select name="status" id="status" required class="w-full text-sm rounded-xl border-slate-300 focus:border-[#0b5497] focus:ring-[#0b5497] shadow-sm">
+                        <option value="pending" selected>قيد الانتظار</option>
+                        <option value="done" >مكتمل</option>
+                    </select>
+                                    </div>
+            </div>
+
+            <div class="p-3 bg-blue-50/70 border border-blue-200/80 rounded-xl" x-data="{ deductMethod: 'cash' }">
+                <label class="inline-flex items-center gap-2 cursor-pointer mb-2">
+                    <input type="checkbox" name="deduct_from_treasury" value="1" checked class="rounded border-slate-300 text-[#0b5497] focus:ring-[#0b5497]">
+                    <span class="text-xs font-bold text-[#0b5497]">
+                        خصم المبلغ تلقائياً من رصيد الصندوق (خصم/تسجيل الدفعة من الصندوق)
+                    </span>
+                </label>
+
+                <div class="grid grid-cols-2 gap-2 mt-2 pt-2 border-t border-blue-200/60">
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700">
+                        <input type="radio" name="treasury_payment_method" value="cash" x-model="deductMethod" checked class="text-[#0b5497]">
+                        <span>💵 كاش (نقدي)</span>
+                    </label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700">
+                        <input type="radio" name="treasury_payment_method" value="cheque" x-model="deductMethod" class="text-[#0b5497]">
+                        <span>📝 شيك بنكي</span>
+                    </label>
+                </div>
+
+                <div x-show="deductMethod === 'cheque'" class="mt-2 pt-2 grid grid-cols-2 gap-2" style="display:none;">
+                    <div>
+                        <input type="text" name="treasury_cheque_number" value="" placeholder="رقم الشيك الصادر" class="w-full text-xs rounded-xl border-slate-300">
+                                            </div>
+                    <div>
+                        <input type="date" name="treasury_cheque_due_date" value="2026-12-17" class="w-full text-xs rounded-xl border-slate-300">
+                                            </div>
+                </div>
+            </div>
+
+            <div>
+                <label for="notes" class="block font-semibold text-xs text-slate-700 uppercase tracking-wider mb-1">
+                    ملاحظات
+                </label>
+                <textarea name="notes" id="notes" rows="3" class="w-full text-sm rounded-xl border-slate-300 focus:border-[#0b5497] focus:ring-[#0b5497] shadow-sm"></textarea>
+                            </div>
+
+            <div class="pt-4 flex items-center justify-end gap-3 border-t border-slate-100">
+                <a href="./purchases.html" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">
+                    إلغاء
+                </a>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#0b5497] hover:bg-[#073b6b] text-xs font-bold text-white shadow-sm transition">
+                    حفظ البيانات
+                </button>
+            </div>
+        </form>
+    </div>
+            </main>
+        </div>
+    </div>
+<style>
+  #aa-demo-bar { position: fixed; bottom: 14px; left: 14px; z-index: 99999; display: flex; align-items: center; gap: 10px; background: #141413; color: #FAF9F6; padding: 8px 14px; border-radius: 999px; font-family: system-ui, -apple-system, sans-serif; font-size: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.22); direction: ltr; }
+  #aa-demo-bar a { color: #FAF9F6; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+  #aa-demo-toast { position: fixed; bottom: 58px; left: 14px; z-index: 99999; background: #141413; color: #FAF9F6; padding: 10px 14px; border-radius: 10px; font-size: 12px; display: none; font-family: system-ui, sans-serif; direction: ltr; }
+</style>
+<div id="aa-demo-bar">
+  <a href="../../projects/safi-merchant-profit-treasury">← Portfolio</a>
+  <span style="opacity:.6">·</span>
+  <span>Safi Real UI Preview (Sample Data)</span>
+  <span style="opacity:.6">·</span>
+  <span style="opacity:.8">© 2026 Ammar Al-Saadi</span>
+</div>
+<div id="aa-demo-toast"></div>
+<script>
+document.addEventListener('submit', function(e) {
+  var form = e.target;
+  if (!form || (form.method && form.method.toLowerCase() === 'get')) return;
+  e.preventDefault();
+  var t = document.getElementById('aa-demo-toast');
+  if (t) {
+    t.textContent = 'Interactive Frontend Preview — Write operations run on the full Laravel 13 backend (github.com/AmmarAl-saadi/Safi).';
+    t.style.display = 'block';
+    clearTimeout(window.__aaT);
+    window.__aaT = setTimeout(function(){ t.style.display = 'none'; }, 3500);
+  }
+});
+</script>
+<script>if(location.search.indexOf('shot=1')!==-1){var _b=document.getElementById('aa-demo-bar');if(_b)_b.style.display='none';}</script>
+</body>
+</html>
+

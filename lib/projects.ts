@@ -45,6 +45,10 @@ export interface Project {
   architecture: ProjectArchitecture;
   liveUrl?: string;
   demoPath?: string;
+  liveDemoUrl?: string;
+  demoBadge?: string;
+  screenshot: string;
+  secondaryScreenshot?: { src: string; caption: string };
   githubUrl?: string;
   accessNote?: string;
 }
@@ -99,9 +103,9 @@ export const siteConfig = {
 
 export const impactMetrics = [
   {
-    value: "8 Online",
-    label: "Live Store + 7 Interactive Demos",
-    detail: "dctechshop.com live + 7 zero-login browser sandboxes",
+    value: "8 Live UIs",
+    label: "1 Live Store + 7 Real Frontend Previews",
+    detail: "dctechshop.com live + 7 real multi-page app exports (no login)",
   },
   {
     value: "<50ms",
@@ -180,6 +184,8 @@ export const projects: Project[] = [
       deploymentModel: "Docker Compose (Dev) -> Live Production at dctechshop.com",
     },
     liveUrl: "https://dctechshop.com",
+    screenshot: "/screenshots/dctechshop.png",
+    demoBadge: "Live Production · dctechshop.com",
     githubUrl: "https://github.com/AmmarAl-saadi/DCTech-Shop",
   },
   {
@@ -239,6 +245,13 @@ export const projects: Project[] = [
       deploymentModel: "1-Click Offline Windows Appliance (Zero Terminal)",
     },
     demoPath: "/demos/faceattend",
+    liveDemoUrl: "/live-demos/faceattend/index.html",
+    demoBadge: "15 Real Pages · VIP & Corporate HR",
+    screenshot: "/screenshots/faceattend.png",
+    secondaryScreenshot: {
+      src: "/screenshots/faceattend-hr.png",
+      caption: "Corporate HR Mode — Biometric Attendance Log & Shift Verification",
+    },
     githubUrl: "https://github.com/AmmarAl-saadi/FaceAttend-AI",
   },
   {
@@ -291,6 +304,9 @@ export const projects: Project[] = [
       deploymentModel: "Enterprise On-Premise / Cloud Linux Stack",
     },
     demoPath: "/demos/watheeq",
+    liveDemoUrl: "/live-demos/watheeq/index.html",
+    demoBadge: "20 Real ERP Modules · Arabic RTL",
+    screenshot: "/screenshots/watheeq.png",
     githubUrl: "https://github.com/AmmarAl-saadi/WATHEEQ",
   },
   {
@@ -345,6 +361,9 @@ export const projects: Project[] = [
       deploymentModel: "Self-Hosted Laravel 13 Web Application · © Ammar Al-Saadi",
     },
     demoPath: "/demos/safi",
+    liveDemoUrl: "/live-demos/safi/index.html",
+    demoBadge: "14 Real Laravel Pages · Chart.js & RTL",
+    screenshot: "/screenshots/safi.png",
     githubUrl: "https://github.com/AmmarAl-saadi/Safi",
   },
   {
@@ -396,6 +415,9 @@ export const projects: Project[] = [
       deploymentModel: "Self-Hosted Laravel 13 Web Application · © Ammar Al-Saadi",
     },
     demoPath: "/demos/sanadat",
+    liveDemoUrl: "/live-demos/sanadat/index.html",
+    demoBadge: "7 Real Laravel Pages · Vouchers & Tasks",
+    screenshot: "/screenshots/sanadat.png",
     githubUrl: "https://github.com/AmmarAl-saadi/Sanadat",
   },
   {
@@ -449,6 +471,9 @@ export const projects: Project[] = [
       deploymentModel: "Silent Windows Background Service + Local Health Dashboard",
     },
     demoPath: "/demos/screen-to-nvr",
+    liveDemoUrl: "/live-demos/screen-to-nvr/index.html",
+    demoBadge: "Live Status Console UI (:8080)",
+    screenshot: "/screenshots/screen-to-nvr.png",
     githubUrl: "https://github.com/AmmarAl-saadi/PC-Screen-to-NVR-Agent",
   },
   {
@@ -502,6 +527,9 @@ export const projects: Project[] = [
       deploymentModel: "Web App + Electron Office Desktop Client",
     },
     demoPath: "/demos/cheques",
+    liveDemoUrl: "/live-demos/cheques/index.html",
+    demoBadge: "4 Real Pages · Live Cheque Canvas & Tafqeet",
+    screenshot: "/screenshots/cheques.png",
     githubUrl: "https://github.com/AmmarAl-saadi/Cheques-Generator",
   },
   {
@@ -545,6 +573,9 @@ export const projects: Project[] = [
       deploymentModel: "Standard PHP 8.3 / Nginx Deployment · © Ammar Al-Saadi",
     },
     demoPath: "/demos/brada",
+    liveDemoUrl: "/live-demos/brada/index.html",
+    demoBadge: "169 Real Pages · EN / AR Storefront",
+    screenshot: "/screenshots/brada.png",
     githubUrl: "https://github.com/AmmarAl-saadi/BRADA",
   },
 ];

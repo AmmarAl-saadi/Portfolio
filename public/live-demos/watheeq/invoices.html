@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="font-sans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فواتير المبيعات والمشتريات | وثيق ERP</title>
+    <!-- Local Fast Cached Tailwind Engine -->
+    <script src="./js/tailwind.js"></script>
+    <!-- Instant Page Prefetcher for Instant Navigation -->
+    <script src="./js/instantpage.js" type="module"></script>
+    <!-- Offline Barcode & QR Scanner Engine (Zero Dependencies) -->
+    <script src="./js/html5-qrcode.min.js"></script>
+    <script src="./js/watheeq-scanner.js"></script>
+    <script>
+        // Translated strings for the shared scanner script (see public/js/watheeq-scanner.js)
+        window.WatheeqI18n = {
+            noProductByCode: "\u0644\u0645 \u064a\u062a\u0645 \u0627\u0644\u0639\u062b\u0648\u0631 \u0639\u0644\u0649 \u0635\u0646\u0641 \u0628\u0627\u0644\u0631\u0645\u0632:",
+            cameraStartFailed: "\u062a\u0639\u0630\u0631 \u062a\u0634\u063a\u064a\u0644 \u0627\u0644\u0643\u0627\u0645\u064a\u0631\u0627. \u064a\u0631\u062c\u0649 \u0627\u0644\u062a\u0623\u0643\u062f \u0645\u0646 \u0635\u0644\u0627\u062d\u064a\u0627\u062a \u0627\u0644\u0645\u062a\u0635\u0641\u062d.",
+            noCamera: "\u0644\u0645 \u064a\u062a\u0645 \u0627\u0644\u0639\u062b\u0648\u0631 \u0639\u0644\u0649 \u0643\u0627\u0645\u064a\u0631\u0627 \u0645\u0648\u0635\u0648\u0644\u0629 \u0628\u0627\u0644\u062c\u0647\u0627\u0632.",
+            cameraPermission: "\u064a\u0631\u062c\u0649 \u0645\u0646\u062d \u0635\u0644\u0627\u062d\u064a\u0629 \u0627\u0644\u0643\u0627\u0645\u064a\u0631\u0627 \u0644\u0644\u0645\u062a\u0635\u0641\u062d.",
+            deviceCameraFailed: "\u062a\u0639\u0630\u0631 \u062a\u0634\u063a\u064a\u0644 \u0643\u0627\u0645\u064a\u0631\u0627 \u0627\u0644\u062c\u0647\u0627\u0632.",
+            scannerHint: "\u064a\u0645\u0643\u0646\u0643 \u0645\u0633\u062d \u0627\u0644\u0623\u0643\u0648\u0627\u062f \u0641\u0648\u0631\u0627\u064b \u0639\u0628\u0631 \u062c\u0647\u0627\u0632 \u0642\u0627\u0631\u0626 \u0627\u0644\u0628\u0627\u0631\u0643\u0648\u062f (Barcode Scanner) \u0623\u0648 \u062a\u0641\u0639\u064a\u0644 \u0643\u0627\u0645\u064a\u0631\u0627 \u0627\u0644\u0645\u062a\u0635\u0641\u062d.",
+            serverError: "\u062e\u0637\u0623 \u0641\u064a \u0627\u0644\u0627\u062a\u0635\u0627\u0644 \u0628\u0627\u0644\u062e\u0627\u062f\u0645"        };
+    </script>
+    <!-- Local Self-Hosted Bootstrap 5 (RTL/LTR) & Bootstrap Icons (Zero External CDN Dependencies) -->
+    <link rel="stylesheet" href="./vendor/bootstrap/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="./vendor/bootstrap/bootstrap-icons.min.css">
+    <script src="./vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                fontFamily: {
+                    sans: ['"Segoe UI"', 'Tahoma', 'Arial', 'sans-serif'],
+                    mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+                },
+                extend: {
+                    colors: {
+                        ssc: {
+                            green: '#1F2E4A',
+                            gold: '#343A40',
+                            surface: '#CED4DA'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Map weights 500 and 600 directly to Almarai Bold to guarantee identical typeface everywhere */
+        @font-face {
+            font-family: 'Almarai';
+            font-style: normal;
+            font-weight: 500;
+            font-display: swap;
+            src: url(https://fonts.gstatic.com/s/almarai/v19/tssoApxBaigK_hnnS-aghng.ttf) format('truetype');
+        }
+        @font-face {
+            font-family: 'Almarai';
+            font-style: normal;
+            font-weight: 600;
+            font-display: swap;
+            src: url(https://fonts.gstatic.com/s/almarai/v19/tssoApxBaigK_hnnS-aghng.ttf) format('truetype');
+        }
+
+        /* ── Universal Executive Typography: 100% Pure Almarai for Arabic + Plus Jakarta Sans for Latin/Numbers ── */
+        *, *::before, *::after,
+        html, body,
+        h1, h2, h3, h4, h5, h6,
+        p, span, a, label, div,
+        button, input, select, textarea, optgroup, option,
+        table, th, td, tr, thead, tbody, aside, header, nav, main, footer,
+        .font-sans {
+            font-family: 'Plus Jakarta Sans', 'Almarai', sans-serif !important;
+            letter-spacing: normal !important;
+            word-spacing: normal !important;
+        }
+
+        /* Guarantee that all bold/medium elements render with true Almarai 700 bold weight matching header */
+        .font-medium, .font-semibold, .font-bold, .font-extrabold, .font-black,
+        b, strong, h1, h2, h3, h4, h5, h6, th,
+        nav a, button, .btn {
+            font-weight: 700 !important;
+        }
+
+        /* ── Tabular Numbers Matching FaceAttend ── */
+        .font-mono, td.font-mono, span.font-mono {
+            font-family: 'Plus Jakarta Sans', 'Almarai', sans-serif !important;
+            font-feature-settings: "tnum" 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        body {
+            background-color: #F8F9FA;
+            line-height: 1.6;
+            letter-spacing: normal !important;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+        /* Responsive tables and forms modern polish */
+        .card { border-radius: 0.75rem !important; }
+        .form-control, .form-select { border-radius: 0.5rem !important; }
+        .btn { border-radius: 0.5rem !important; }
+        .table thead th { background-color: #F1F5F9 !important; color: #1E293B !important; font-weight: 700 !important; }
+        /* Fix modal backdrops and layout flow */
+        .modal-backdrop { z-index: 1040 !important; }
+        .modal { z-index: 1050 !important; }
+
+        /* ══════════════════════════════════════════════════════════════════
+           WATHEEQ UNIVERSAL ENTERPRISE PRINT ENGINE
+           Supports full A4 reports, tax declarations, ledgers & 80mm thermal
+           ══════════════════════════════════════════════════════════════════ */
+        @media print {
+            /* 1. Global Reset: Crisp black-on-white paper layout */
+            html, body {
+                background: #ffffff !important;
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-family: 'Almarai', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+                font-size: 10pt !important;
+                line-height: 1.4 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            /* 2. Strip Screen-Only Chrome & Navigation */
+            .no-print,
+            header,
+            nav,
+            aside,
+            footer,
+            button,
+            .btn,
+            input[type="button"],
+            input[type="submit"],
+            .modal-backdrop,
+            #userSwitchMenu,
+            #scannerModal,
+            #cameraScannerModal,
+            #testQrModal,
+            #testStockQrModal {
+                display: none !important;
+                visibility: hidden !important;
+            }
+
+            /* 3. Expand Main Workspace to 100% Paper Width */
+            main,
+            .max-w-7xl,
+            .max-w-4xl,
+            .max-w-xl,
+            .max-w-2xl,
+            .space-y-6,
+            .space-y-4 {
+                max-width: 100% !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: none !important;
+                box-shadow: none !important;
+                overflow: visible !important;
+            }
+
+            /* 4. Multi-Page Table & Accounting Ledger Formatting */
+            table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+                page-break-inside: auto !important;
+            }
+            thead {
+                display: table-header-group !important;
+            }
+            tr {
+                page-break-inside: avoid !important;
+                page-break-after: auto !important;
+            }
+            th, td {
+                border: 1px solid #cbd5e1 !important;
+                padding: 5px 8px !important;
+                color: #000000 !important;
+                font-size: 9.5pt !important;
+            }
+            th {
+                background-color: #f1f5f9 !important;
+                color: #0f172a !important;
+                font-weight: 700 !important;
+            }
+
+            /* Remove shadows, flatten rounded corners for crisp ink */
+            * {
+                box-shadow: none !important;
+                text-shadow: none !important;
+            }
+            .rounded-2xl, .rounded-xl, .rounded-lg, .rounded {
+                border-radius: 4px !important;
+            }
+            .border, .border-2, .border-b, .border-t {
+                border-color: #cbd5e1 !important;
+            }
+
+            /* 5. Isolated Print Target Mode (Triggered by watheeqPrint) */
+            body.watheeq-printing-active > *:not(#watheeqPrintHost) {
+                display: none !important;
+                visibility: hidden !important;
+            }
+            body.watheeq-printing-active #watheeqPrintHost {
+                display: block !important;
+                visibility: visible !important;
+                position: static !important;
+                margin: 0 auto !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                width: 100% !important;
+            }
+            body.watheeq-printing-active #watheeqPrintHost * {
+                visibility: visible !important;
+            }
+            /* Hide any internal action buttons inside cloned content */
+            body.watheeq-printing-active #watheeqPrintHost button,
+            body.watheeq-printing-active #watheeqPrintHost .no-print {
+                display: none !important;
+            }
+
+            /* 80mm POS Thermal Receipt Styling */
+            body.watheeq-print-thermal #watheeqPrintHost {
+                width: 76mm !important;
+                max-width: 76mm !important;
+                margin: 0 auto !important;
+                font-family: 'Plus Jakarta Sans', 'Almarai', monospace !important;
+                font-size: 9.5pt !important;
+                line-height: 1.35 !important;
+            }
+            body.watheeq-print-thermal #watheeqPrintHost table {
+                border: none !important;
+            }
+            body.watheeq-print-thermal #watheeqPrintHost th,
+            body.watheeq-print-thermal #watheeqPrintHost td {
+                border-top: 1px dashed #64748b !important;
+                border-bottom: 1px dashed #64748b !important;
+                border-left: none !important;
+                border-right: none !important;
+                padding: 3px 0 !important;
+                background: transparent !important;
+            }
+
+            /* Barcode / QR Label Sticker Styling */
+            body.watheeq-print-label #watheeqPrintHost {
+                width: 65mm !important;
+                max-width: 65mm !important;
+                margin: 0 auto !important;
+                text-align: center !important;
+            }
+
+            /* 6. Standard Print Page Margins */
+            @page {
+                size: auto;
+                margin: 8mm 10mm 8mm 10mm;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-gray-800 font-sans">
+
+    <!-- Top Utility Ribbon in Legal Eminence Palette (Clean, Uncluttered) -->
+    <header class="w-full text-white shadow-md z-30 sticky top-0 no-print" style="background-color: #1F2E4A;">
+        <div class="bg-[#18243A] text-white text-xs py-1.5 px-4 sm:px-8 flex justify-between items-center border-b border-[#2A3B5C]/60">
+            <div class="flex items-center gap-3 text-[11px] text-[#CED4DA]">
+                <span class="font-medium text-white/90">منظومة وثيق السحابية لإدارة الأعمال</span>
+                <span class="text-white/30">•</span>
+                <span>2026-12-17</span>
+            </div>
+            <div class="flex items-center gap-3 text-[11px]">
+                                <span class="text-[#CED4DA]">العملة: <strong class="text-white font-mono">JOD</strong> (16% ض.م)</span>
+                <span class="text-white/30">|</span>
+                <span class="text-[#CED4DA]">الرقم الضريبي: <strong class="text-white font-mono">1004829103</strong></span>
+            </div>
+        </div>
+
+        <!-- Corporate Brand Header (Pure Executive Typography, Zero Icons) -->
+        <div class="w-full px-4 sm:px-8 py-2.5 flex flex-wrap gap-2 justify-between items-center">
+            <!-- Brand Identity: Watheeq | وثيق -->
+            <a href="./index.html" class="block min-w-0 max-w-full">
+                <div class="flex items-center gap-2">
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white truncate">وثيق | Watheeq</h1>
+                    <span class="hidden sm:inline-block bg-white/15 text-[10px] text-white font-bold px-2 py-0.5 rounded border border-white/20 font-mono shrink-0">ERP Suite</span>
+                </div>
+                <p class="text-xs text-[#CED4DA] font-medium truncate">شركة وثيق لحلول الأعمال والتقنية</p>
+            </a>
+
+            <!-- User Account Profile Dropdown -->
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+
+                <!-- User Profile Dropdown -->
+                <div class="relative" data-header-dropdown>
+                    <button type="button" onclick="window.watheeqToggleHeaderMenu('userSwitchMenu', event)" class="flex items-center gap-2 bg-black/25 hover:bg-black/35 text-white px-3.5 py-1.5 rounded-lg border border-white/15 transition text-xs">
+                        <div class="text-right">
+                            <span class="block font-bold text-xs leading-none text-white">المدير العام</span>
+                            <span class="block text-[10px] text-[#CED4DA] leading-tight mt-0.5">مدير النظام (Super Admin)</span>
+                        </div>
+                        <span class="text-[9px] text-white/70">▼</span>
+                    </button>
+
+                    <!-- Dropdown Menu -->
+                    <div id="userSwitchMenu" data-header-menu class="hidden absolute end-0 mt-2 w-64 bg-white text-gray-800 rounded-xl shadow-2xl border border-gray-200 py-2 z-50 text-xs">
+                                                    <div class="px-3.5 py-2 border-b border-gray-100 flex justify-between items-center bg-gray-50/70">
+                                <span class="font-bold text-gray-700">تبديل الحساب (للمشرف فقط)</span>
+                                <span class="text-[10px] text-gray-400">تخصيص الواجهة</span>
+                            </div>
+                            <div class="max-h-60 overflow-y-auto divide-y divide-gray-50">
+                                                                    <a href="http://demo.local/users/switch/1" data-no-instant class="flex items-center justify-between px-3.5 py-2.5 hover:bg-gray-100 transition bg-blue-50 font-bold">
+                                        <div>
+                                            <div class="text-gray-900 font-bold">المدير العام</div>
+                                            <div class="text-[10px] text-gray-500">مدير النظام (Super Admin)</div>
+                                        </div>
+                                                                                    <span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.5 rounded">الحالي</span>
+                                                                            </a>
+                                                                    <a href="http://demo.local/users/switch/2" data-no-instant class="flex items-center justify-between px-3.5 py-2.5 hover:bg-gray-100 transition ">
+                                        <div>
+                                            <div class="text-gray-900 font-bold">محمود السعدي</div>
+                                            <div class="text-[10px] text-gray-500">محاسب مالي معتمد</div>
+                                        </div>
+                                                                            </a>
+                                                                    <a href="http://demo.local/users/switch/3" data-no-instant class="flex items-center justify-between px-3.5 py-2.5 hover:bg-gray-100 transition ">
+                                        <div>
+                                            <div class="text-gray-900 font-bold">طارق كاشير</div>
+                                            <div class="text-[10px] text-gray-500">كاشير مبيعات ونقاط بيع</div>
+                                        </div>
+                                                                            </a>
+                                                                    <a href="http://demo.local/users/switch/4" data-no-instant class="flex items-center justify-between px-3.5 py-2.5 hover:bg-gray-100 transition ">
+                                        <div>
+                                            <div class="text-gray-900 font-bold">رانية كمال</div>
+                                            <div class="text-[10px] text-gray-500">مسؤولة شؤون الموظفين (HR)</div>
+                                        </div>
+                                                                            </a>
+                                                                    <a href="http://demo.local/users/switch/5" data-no-instant class="flex items-center justify-between px-3.5 py-2.5 hover:bg-gray-100 transition ">
+                                        <div>
+                                            <div class="text-gray-900 font-bold">عمر الفندقي</div>
+                                            <div class="text-[10px] text-gray-500">موظف استقبال وضيافة</div>
+                                        </div>
+                                                                            </a>
+                                                            </div>
+                                                <div class="border-t border-gray-100 p-2 bg-gray-50 space-y-1.5">
+                                                        <a href="http://demo.local/security/2fa" class="block w-full py-1.5 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold rounded-lg text-xs transition text-center border border-emerald-200">
+                                🔐 التحقق الثنائي (2FA / MFA)
+                            </a>
+                                                            <a href="http://demo.local/company/backup" class="block w-full py-1.5 px-3 bg-sky-50 hover:bg-sky-100 text-sky-900 font-bold rounded-lg text-xs transition text-center border border-sky-200">
+                                    💾 نسختي الاحتياطية ونقل البيانات
+                                </a>
+                                <a href="http://demo.local/admin" class="block w-full py-1.5 px-3 bg-[#1F2E4A] hover:bg-[#343A40] text-white font-bold rounded-lg text-xs transition text-center shadow-sm">
+                                    لوحة الإدارة وتخصيص الحسابات
+                                </a>
+                                                        <form method="POST" action="http://demo.local/logout" class="m-0">
+                                <input type="hidden" name="_token" value="5ZlJR402BREKD0Oz5paRzvGgDg3B9QhzqubIZFsN" autocomplete="off">                                <button type="submit" class="block w-full py-1.5 px-3 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded-lg text-xs transition text-center border border-rose-200 cursor-pointer">
+                                    تسجيل الخروج من النظام
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Operational Notifications Bell -->
+                                <div class="relative" data-header-dropdown>
+                    <button type="button" onclick="window.watheeqToggleHeaderMenu('erpAlertsMenu', event)" class="relative flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-black/20 hover:bg-black/30 text-white font-bold text-xs border border-white/15 transition" title="التنبيهات التشغيلية المباشرة">
+                        <span>🔔</span>
+                                                    <span class="px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[10px] font-mono font-black animate-pulse">3</span>
+                                            </button>
+                    <div id="erpAlertsMenu" data-header-menu class="hidden absolute end-0 mt-2 w-72 bg-white text-gray-800 rounded-xl shadow-2xl border border-gray-200 py-2 z-50 text-xs">
+                        <div class="px-3.5 py-1.5 border-b font-black text-[#1F2E4A] bg-gray-50 text-[11px] flex items-center justify-between">
+                            <span>مركز التنبيهات المباشرة</span>
+                            <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[9px] font-bold">هام</span>
+                        </div>
+                                                <a href="./products.html" class="flex justify-between items-center px-3.5 py-2 hover:bg-gray-50">
+                            <span class="flex items-center gap-1.5">
+                                <span class="px-1.5 py-0.5 rounded bg-amber-500 text-white text-[9px] font-bold">هام</span>
+                                <span>أصناف وصلت حد الطلب</span>
+                            </span>
+                            <span class="px-2 py-0.5 rounded-full font-mono text-[10px] font-bold bg-gray-100 text-gray-500">0</span>
+                        </a>
+                        <a href="./cheques.html" class="flex justify-between items-center px-3.5 py-2 hover:bg-gray-50">
+                            <span class="flex items-center gap-1.5">
+                                <span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[9px] font-bold">هام</span>
+                                <span>شيكات مستحقة خلال 7 أيام</span>
+                            </span>
+                            <span class="px-2 py-0.5 rounded-full font-mono text-[10px] font-bold bg-rose-100 text-rose-800">3</span>
+                        </a>
+                        <a href="http://demo.local/reports/expiry" class="flex justify-between items-center px-3.5 py-2 hover:bg-gray-50">
+                            <span class="flex items-center gap-1.5">
+                                <span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[9px] font-bold">هام</span>
+                                <span>أصناف تقارب انتهاء الصلاحية</span>
+                            </span>
+                            <span class="px-2 py-0.5 rounded-full font-mono text-[10px] font-bold bg-gray-100 text-gray-500">0</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Language Switcher (AR / EN) — server-side locale (§16-02) -->
+                <a href="http://demo.local/language/en" id="langToggleBtn" data-no-instant class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-black/20 hover:bg-black/30 text-white font-bold text-xs border border-white/15 transition" title="تبديل اللغة / Switch Language" rel="nofollow">
+                    <span class="text-xs">🌐</span>
+                    <span id="langLabel">English</span>
+                </a>
+
+                <!-- Admin Panel Direct Shortcut -->
+                                    <a href="http://demo.local/admin" class="hidden md:flex items-center px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 transition">
+                        لوحة الإدارة
+                    </a>
+                
+                <!-- Logout Direct Button (POST CSRF Protected) -->
+                <form method="POST" action="http://demo.local/logout" class="m-0">
+                    <input type="hidden" name="_token" value="5ZlJR402BREKD0Oz5paRzvGgDg3B9QhzqubIZFsN" autocomplete="off">                    <button type="submit" class="flex items-center px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-rose-600 text-white font-bold text-xs border border-white/20 hover:border-rose-500 transition cursor-pointer" title="تسجيل الخروج">
+                        خروج
+                    </button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    
+    <!-- Master Navigation Mega-Menu (Strictly Separated by Department Role & RBAC Permissions) -->
+        <nav class="bg-white border-b border-[#E6E7E9] shadow-sm sticky top-[76px] z-20 no-print">
+        <div class="w-full px-4 sm:px-6">
+            <div class="flex flex-wrap items-center gap-0.5 py-1.5 font-semibold">
+                                    <div class="relative group">
+                        <a href="./index.html" class="inline-flex items-center gap-1 px-3 py-2 text-xs md:text-[13px] whitespace-nowrap rounded-lg transition text-gray-700 hover:bg-gray-100">
+                            الواجهة الرئيسية <span class="text-[10px]">▾</span>                        </a>
+                                                    <div class="hidden group-hover:block absolute start-0 top-full pt-1 w-48 z-50">
+                                <div class="bg-white border border-gray-200 rounded-lg shadow-lg py-1">
+                                    <a href="./index.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">الواجهة الرئيسية</a>
+                                    <a href="http://demo.local/insights" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">لوحة المؤشرات</a>
+                                </div>
+                            </div>
+                                            </div>
+                
+                                    <div class="relative group">
+                        <button type="button" class="inline-flex items-center gap-1 px-3 py-2 text-xs md:text-[13px] whitespace-nowrap rounded-lg transition text-gray-700 hover:bg-gray-100">
+                            المحاسبة والإقفال <span class="text-[10px]">▾</span>
+                        </button>
+                        <div class="hidden group-hover:block absolute start-0 top-full pt-1 w-56 z-50">
+                            <div class="bg-white border border-gray-200 rounded-lg shadow-lg py-1">
+                                                                    <a href="./accounts.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">شجرة الحسابات</a>
+                                    <a href="http://demo.local/journals/create-editor" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">سند قيد يومية</a>
+                                    <a href="./fiscal-calendar.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">الفترات المحاسبية وإقفال السنة</a>
+                                    <a href="http://demo.local/recurring-journals" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">القيود الدورية</a>
+                                    <a href="http://demo.local/amortisation" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">الاستحقاقات</a>
+                                    <a href="http://demo.local/budgets" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">الموازنات</a>
+                                    <a href="http://demo.local/write-offs" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">الديون المعدومة</a>
+                                    <a href="http://demo.local/consolidation" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">التوحيد</a>
+                                                                                                    <a href="./taxes.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">الضرائب والإقرار</a>
+                                    <a href="http://demo.local/tax-classification" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تصنيف الضريبة</a>
+                                                            </div>
+                        </div>
+                    </div>
+                
+                                    <div class="relative group">
+                        <a href="http://demo.local/pos/hub" class="inline-flex items-center gap-1 px-3 py-2 text-xs md:text-[13px] whitespace-nowrap rounded-lg transition text-gray-700 hover:bg-gray-100">
+                            نقاط البيع (POS) <span class="text-[10px]">▾</span>
+                        </a>
+                        <div class="hidden group-hover:block absolute start-0 top-full pt-1 w-52 z-50">
+                            <div class="bg-white border border-gray-200 rounded-lg shadow-lg py-1">
+                                <a href="./pos.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 font-bold text-[#1F2E4A]">شاشة الكاشير (POS)</a>
+                                <a href="http://demo.local/pos/reports" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 font-bold">سجل فواتير والمبيعات (POS)</a>
+                                <a href="./products.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">الأصناف والباركود</a>
+                                <a href="http://demo.local/pos/shifts" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">ورديات الكاشير</a>
+                                <a href="http://demo.local/pos/campaigns" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">الحملات والخصومات</a>
+                                <a href="http://demo.local/pos/tables" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">خريطة الطاولات والصالة</a>
+                                <a href="http://demo.local/pos/hub" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">مركز نقاط البيع</a>
+                            </div>
+                        </div>
+                    </div>
+                
+                                    <div class="relative group">
+                        <button type="button" class="inline-flex items-center gap-1 px-3 py-2 text-xs md:text-[13px] whitespace-nowrap rounded-lg transition bg-[#1F2E4A] text-white shadow">
+                            المبيعات والعملاء <span class="text-[10px]">▾</span>
+                        </button>
+                        <div class="hidden group-hover:block absolute start-0 top-full pt-1 w-52 z-50">
+                            <div class="bg-white border border-gray-200 rounded-lg shadow-lg py-1">
+                                                                    <a href="./invoicing-hub.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">الفواتير والسندات</a>
+                                    <a href="http://demo.local/invoices/create-editor?type=sale" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">فاتورة مبيعات</a>
+                                    <a href="http://demo.local/vouchers/create-editor?type=receipt" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">سند قبض مالي</a>
+                                                                                                    <a href="http://demo.local/crm" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">CRM</a>
+                                    <a href="http://demo.local/crm/pipeline" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">مسار المبيعات</a>
+                                    <a href="http://demo.local/commercial" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">الدورة التجارية</a>
+                                                                                                    <a href="./contacts.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">العملاء والموردين</a>
+                                    <a href="http://demo.local/customer-portal" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">بوابة العميل</a>
+                                                            </div>
+                        </div>
+                    </div>
+                
+                                    <div class="relative group">
+                        <button type="button" class="inline-flex items-center gap-1 px-3 py-2 text-xs md:text-[13px] whitespace-nowrap rounded-lg transition text-gray-700 hover:bg-gray-100">
+                            المشتريات والمخزون <span class="text-[10px]">▾</span>
+                        </button>
+                        <div class="hidden group-hover:block absolute start-0 top-full pt-1 w-52 z-50">
+                            <div class="bg-white border border-gray-200 rounded-lg shadow-lg py-1">
+                                                                    <a href="./products.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">سجل الأصناف</a>
+                                    <a href="http://demo.local/inventory/stocktake" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">مطابقة الجرد الفعلي</a>
+                                    <a href="http://demo.local/reports/expiry" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقارير الصلاحية والتشغيلات</a>
+                                    <a href="http://demo.local/serials" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">الأرقام التسلسلية</a>
+                                                                                                    <a href="http://demo.local/reports/stock-ledger" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">دفتر المخزون</a>
+                                                                                                    <a href="http://demo.local/landed-costs" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">الاستيراد</a>
+                                    <a href="http://demo.local/procurement/matching" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">المطابقة الثلاثية</a>
+                                                            </div>
+                        </div>
+                    </div>
+                
+                                    <div class="relative group">
+                        <button type="button" class="inline-flex items-center gap-1 px-3 py-2 text-xs md:text-[13px] whitespace-nowrap rounded-lg transition text-gray-700 hover:bg-gray-100">
+                            البنوك والتحصيل <span class="text-[10px]">▾</span>
+                        </button>
+                        <div class="hidden group-hover:block absolute start-0 top-full pt-1 w-52 z-50">
+                            <div class="bg-white border border-gray-200 rounded-lg shadow-lg py-1">
+                                                                    <a href="http://demo.local/banking/reconciliation" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تسوية البنوك</a>
+                                                                                                    <a href="./cheques.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">حافظة الشيكات</a>
+                                    <a href="http://demo.local/reports/cheques" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير الشيكات</a>
+                                                                                                    <a href="http://demo.local/collections" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">التحصيل والتنبيهات</a>
+                                                            </div>
+                        </div>
+                    </div>
+                
+                                    <div class="relative group">
+                        <a href="./hr.html" class="inline-flex items-center gap-1 px-3 py-2 text-xs md:text-[13px] whitespace-nowrap rounded-lg transition text-gray-700 hover:bg-gray-100">
+                            الموارد البشرية (HR) <span class="text-[10px]">▾</span>
+                        </a>
+                        <div class="hidden group-hover:block absolute start-0 top-full pt-1 w-52 z-50">
+                            <div class="bg-white border border-gray-200 rounded-lg shadow-lg py-1">
+                                <a href="./hr.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">سجل الموظفين والرواتب</a>
+                                <a href="http://demo.local/hr/leaves" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">إجازات الموظفين</a>
+                                                                    <a href="http://demo.local/hr/employee-editor" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">بطاقة موظف جديد</a>
+                                    <a href="./hr-payroll.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">مسير الرواتب والضمان</a>
+                                    <a href="http://demo.local/hr/settings" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">إعدادات الموارد البشرية</a>
+                                                            </div>
+                        </div>
+                    </div>
+                
+                
+                                    <div class="relative group">
+                        <button type="button" class="inline-flex items-center gap-1 px-3 py-2 text-xs md:text-[13px] whitespace-nowrap rounded-lg transition text-gray-700 hover:bg-gray-100">
+                            المشاريع والعمليات <span class="text-[10px]">▾</span>
+                        </button>
+                        <div class="hidden group-hover:block absolute start-0 top-full pt-1 w-56 z-50">
+                            <div class="bg-white border border-gray-200 rounded-lg shadow-lg py-1">
+                                                                    <a href="./hotels.html" class="block px-4 py-2 text-[#1F2E4A] font-bold hover:bg-blue-50">🏨 إدارة الفنادق والغرف</a>
+                                                                                                    <a href="./projects.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">المشاريع</a>
+                                                                                                    <a href="http://demo.local/field-service" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">الصيانة الميدانية</a>
+                                                                                                    <a href="http://demo.local/manufacturing" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">التصنيع والإنتاج</a>
+                                                                                                    <a href="http://demo.local/operations" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">العمليات التشغيلية</a>
+                                                            </div>
+                        </div>
+                    </div>
+                
+                                    <div class="relative group">
+                        <a href="./reports.html" class="inline-flex items-center gap-1 px-3 py-2 text-xs md:text-[13px] whitespace-nowrap rounded-lg transition text-gray-700 hover:bg-gray-100">
+                            التقارير المالية <span class="text-[10px]">▾</span>
+                        </a>
+                        <div class="hidden group-hover:block absolute start-0 top-full pt-1 w-52 z-50">
+                            <div class="bg-white border border-gray-200 rounded-lg shadow-lg py-1">
+                                <a href="./reports.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">التقارير المالية</a>
+                                <a href="http://demo.local/reports/trial-balance-6col" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">ميزان مراجعة شامل (6 أعمدة)</a>
+                                <a href="http://demo.local/reports/balance-sheet" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">الميزانية العمومية</a>
+                                <a href="http://demo.local/reports/income-statement" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">قائمة الدخل</a>
+                                <a href="http://demo.local/reports/cash-flow" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">التدفقات النقدية</a>
+                                <a href="http://demo.local/reports/sales-profit" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">أرباح المبيعات</a>
+                                <a href="http://demo.local/reports/cost-centers" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">مراكز التكلفة</a>
+                                <a href="http://demo.local/reports/aging?type=customer" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تقرير أعمار الديون والذمم</a>
+                                <a href="http://demo.local/reports/audit-log" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">سجل التدقيق (Audit Log)</a>
+                            </div>
+                        </div>
+                    </div>
+                
+                                    <div class="relative group">
+                        <button type="button" class="inline-flex items-center gap-1 px-3 py-2 text-xs md:text-[13px] whitespace-nowrap rounded-lg transition text-gray-700 hover:bg-gray-100">
+                            الإدارة <span class="text-[10px]">▾</span>
+                        </button>
+                        <div class="hidden group-hover:block absolute end-0 top-full pt-1 w-56 z-50">
+                            <div class="bg-white border border-gray-200 rounded-lg shadow-lg py-1">
+                                                                    <a href="./definitions.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تعريفات</a>
+                                                                                                    <a href="http://demo.local/companies" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">الشركات والفروع</a>
+                                    <a href="http://demo.local/import" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">استيراد البيانات</a>
+                                                                                                                                    <a href="http://demo.local/company/backup" class="block px-4 py-2 text-sky-900 font-bold hover:bg-sky-50">💾 نسختي الاحتياطية ونقل البيانات</a>
+                                                                                            </div>
+                        </div>
+                    </div>
+                            </div>
+        </div>
+    </nav>
+
+    <!-- Master Layout Body with Clean Minimalist Sidebar -->
+    <div class="w-full px-4 sm:px-8 py-5 flex-1 flex flex-col lg:flex-row gap-6">
+        <!-- Main Workspace Canvas -->
+        <main class="flex-1 min-w-0">
+            
+            
+            
+            
+            <div class="space-y-6">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-4 rounded-xl border border-gray-200 shadow-sm no-print">
+        <div>
+            <h2 class="text-xl font-bold text-[#1F2E4A]">فواتير المبيعات والمشتريات الرسمية</h2>
+            <p class="text-xs text-gray-500">إصدار الفواتير الضريبية، السداد، ودعم الطباعة المباشرة على A4 أو طابعات الرول الحرارية (80mm)</p>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+            <a href="./jofotara.html" class="px-4 py-2 bg-[#343A40] hover:bg-black text-white text-xs font-bold rounded-lg shadow transition">
+                الفوترة الوطنية (JoFotara)
+            </a>
+            <button onclick="document.getElementById('newInvoiceModal').classList.remove('hidden')" class="px-4 py-2 bg-[#1F2E4A] text-white text-xs font-bold rounded-lg shadow hover:bg-[#343A40]">
+                + تحرير فاتورة جديدة
+            </button>
+        </div>
+    </div>
+
+    <!-- Invoices List Table -->
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden no-print">
+        <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs">
+                <thead class="bg-[#1F2E4A] text-white font-bold">
+                    <tr>
+                        <th class="py-3.5 px-4">رقم الفاتورة</th>
+                        <th class="py-3.5 px-4">نوع المستند</th>
+                        <th class="py-3.5 px-4">الطرف الثاني</th>
+                        <th class="py-3.5 px-4">التاريخ</th>
+                        <th class="py-3.5 px-4">وسيلة الدفع</th>
+                        <th class="py-3.5 px-4">الإجمالي شامل الضريبة</th>
+                        <th class="py-3.5 px-4">الحالة</th>
+                        <th class="py-3.5 px-4 text-center">الفوترة الوطنية (ISTD)</th>
+                        <th class="py-3.5 px-4 text-center">طباعة ومعاينة</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 font-medium">
+                                        <tr class="hover:bg-gray-50 transition">
+                        <td class="py-3.5 px-4 font-mono font-bold text-[#1F2E4A]">BILL-2026-002</td>
+                        <td class="py-3.5 px-4">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800">
+                                فاتورة شراء
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 font-bold text-gray-800">شركة البشير لاستيراد وتوزيع الكوابل والشبكات</td>
+                        <td class="py-3.5 px-4 text-gray-500">2026-11-15</td>
+                        <td class="py-3.5 px-4">
+                            شيك / بطاقة
+                        </td>
+                        <td class="py-3.5 px-4 font-bold text-gray-900">2,038.000 JOD</td>
+                        <td class="py-3.5 px-4">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
+                                غير مدفوعة
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 text-center">
+                                                            <span class="text-gray-400 text-[10px]">-</span>
+                                                    </td>
+                        <td class="py-3.5 px-4 text-center">
+                            <div class="inline-flex items-center gap-1.5">
+                                <a
+                                    href="http://demo.local/invoices/5/print"
+                                    class="px-2.5 py-1 bg-[#1F2E4A] text-white hover:bg-[#343A40] rounded-lg text-[11px] font-bold transition"
+                                    title="طباعة الفاتورة الرسمية (A4) وفق خيارات الطباعة المخصصة"
+                                >
+                                    A4
+                                </a>
+                                <button 
+                                    type="button" 
+                                    onclick="openThermalPreview({&quot;id&quot;:5,&quot;tenant_id&quot;:1,&quot;invoice_no&quot;:&quot;BILL-2026-002&quot;,&quot;type&quot;:&quot;purchase&quot;,&quot;contact_id&quot;:5,&quot;contact_name&quot;:&quot;\u0634\u0631\u0643\u0629 \u0627\u0644\u0628\u0634\u064a\u0631 \u0644\u0627\u0633\u062a\u064a\u0631\u0627\u062f \u0648\u062a\u0648\u0632\u064a\u0639 \u0627\u0644\u0643\u0648\u0627\u0628\u0644 \u0648\u0627\u0644\u0634\u0628\u0643\u0627\u062a&quot;,&quot;date&quot;:&quot;2026-11-15&quot;,&quot;due_date&quot;:&quot;2026-12-15&quot;,&quot;status&quot;:&quot;partial&quot;,&quot;payment_method&quot;:&quot;cheque&quot;,&quot;subtotal&quot;:1800,&quot;tax_total&quot;:288,&quot;discount_total&quot;:50,&quot;grand_total&quot;:2038,&quot;notes&quot;:&quot;\u0634\u0631\u0627\u0621 \u0643\u0648\u0627\u0628\u0644 Cat6 \u0648\u0625\u0643\u0633\u0633\u0648\u0627\u0631\u0627\u062a \u062a\u0645\u062f\u064a\u062f&quot;,&quot;custom_data&quot;:null,&quot;created_at&quot;:&quot;2026-12-17 02:48:33&quot;,&quot;updated_at&quot;:&quot;2026-12-17 02:48:33&quot;,&quot;jofotara_uuid&quot;:null,&quot;jofotara_status&quot;:&quot;PENDING&quot;,&quot;jofotara_qr&quot;:null,&quot;jofotara_message&quot;:null,&quot;jofotara_submitted_at&quot;:null,&quot;is_tax_inclusive&quot;:0,&quot;warehouse_id&quot;:1,&quot;exchange_rate&quot;:1,&quot;currency_code&quot;:&quot;JOD&quot;,&quot;settlement_type&quot;:&quot;credit&quot;,&quot;reversed_at&quot;:null,&quot;reversal_reason&quot;:null,&quot;document_status&quot;:&quot;draft&quot;,&quot;uuid&quot;:null})"
+                                    class="px-2.5 py-1 bg-[#1F2E4A]/15 text-[#343A40] hover:bg-[#1F2E4A] hover:text-white rounded-lg text-[11px] font-bold transition"
+                                    title="طباعة إيصال رول حراري 80mm للمحلات والكاشير"
+                                >
+                                    حراري (80mm)
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="openJournalEntryModal('invoice', 5, 'BILL-2026-002')"
+                                    class="px-2.5 py-1 bg-emerald-50 text-emerald-800 hover:bg-emerald-700 hover:text-white border border-emerald-200 rounded-lg text-[11px] font-bold transition"
+                                    title="عرض القيد المحاسبي المرحّل لهذه الفاتورة"
+                                >
+                                    عرض القيد
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50 transition">
+                        <td class="py-3.5 px-4 font-mono font-bold text-[#1F2E4A]">BILL-2026-001</td>
+                        <td class="py-3.5 px-4">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800">
+                                فاتورة شراء
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 font-bold text-gray-800">مؤسسة الدلتا الدولية للأجهزة والتقنية</td>
+                        <td class="py-3.5 px-4 text-gray-500">2026-11-02</td>
+                        <td class="py-3.5 px-4">
+                            شيك / بطاقة
+                        </td>
+                        <td class="py-3.5 px-4 font-bold text-gray-900">3,712.000 JOD</td>
+                        <td class="py-3.5 px-4">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#1F2E4A]/10 text-[#1F2E4A]">
+                                مدفوعة
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 text-center">
+                                                            <span class="text-gray-400 text-[10px]">-</span>
+                                                    </td>
+                        <td class="py-3.5 px-4 text-center">
+                            <div class="inline-flex items-center gap-1.5">
+                                <a
+                                    href="http://demo.local/invoices/4/print"
+                                    class="px-2.5 py-1 bg-[#1F2E4A] text-white hover:bg-[#343A40] rounded-lg text-[11px] font-bold transition"
+                                    title="طباعة الفاتورة الرسمية (A4) وفق خيارات الطباعة المخصصة"
+                                >
+                                    A4
+                                </a>
+                                <button 
+                                    type="button" 
+                                    onclick="openThermalPreview({&quot;id&quot;:4,&quot;tenant_id&quot;:1,&quot;invoice_no&quot;:&quot;BILL-2026-001&quot;,&quot;type&quot;:&quot;purchase&quot;,&quot;contact_id&quot;:4,&quot;contact_name&quot;:&quot;\u0645\u0624\u0633\u0633\u0629 \u0627\u0644\u062f\u0644\u062a\u0627 \u0627\u0644\u062f\u0648\u0644\u064a\u0629 \u0644\u0644\u0623\u062c\u0647\u0632\u0629 \u0648\u0627\u0644\u062a\u0642\u0646\u064a\u0629&quot;,&quot;date&quot;:&quot;2026-11-02&quot;,&quot;due_date&quot;:&quot;2026-12-02&quot;,&quot;status&quot;:&quot;paid&quot;,&quot;payment_method&quot;:&quot;card&quot;,&quot;subtotal&quot;:3200,&quot;tax_total&quot;:512,&quot;discount_total&quot;:0,&quot;grand_total&quot;:3712,&quot;notes&quot;:&quot;\u0627\u0633\u062a\u064a\u0631\u0627\u062f \u0648\u0634\u0631\u0627\u0621 \u062f\u0641\u0639\u0629 \u062e\u0648\u0627\u062f\u0645 \u0648\u0623\u062c\u0647\u0632\u0629 \u0631\u0627\u0648\u062a\u0631\u0627\u062a&quot;,&quot;custom_data&quot;:null,&quot;created_at&quot;:&quot;2026-12-17 02:48:33&quot;,&quot;updated_at&quot;:&quot;2026-12-17 02:48:33&quot;,&quot;jofotara_uuid&quot;:null,&quot;jofotara_status&quot;:&quot;PENDING&quot;,&quot;jofotara_qr&quot;:null,&quot;jofotara_message&quot;:null,&quot;jofotara_submitted_at&quot;:null,&quot;is_tax_inclusive&quot;:0,&quot;warehouse_id&quot;:1,&quot;exchange_rate&quot;:1,&quot;currency_code&quot;:&quot;JOD&quot;,&quot;settlement_type&quot;:&quot;credit&quot;,&quot;reversed_at&quot;:null,&quot;reversal_reason&quot;:null,&quot;document_status&quot;:&quot;draft&quot;,&quot;uuid&quot;:null})"
+                                    class="px-2.5 py-1 bg-[#1F2E4A]/15 text-[#343A40] hover:bg-[#1F2E4A] hover:text-white rounded-lg text-[11px] font-bold transition"
+                                    title="طباعة إيصال رول حراري 80mm للمحلات والكاشير"
+                                >
+                                    حراري (80mm)
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="openJournalEntryModal('invoice', 4, 'BILL-2026-001')"
+                                    class="px-2.5 py-1 bg-emerald-50 text-emerald-800 hover:bg-emerald-700 hover:text-white border border-emerald-200 rounded-lg text-[11px] font-bold transition"
+                                    title="عرض القيد المحاسبي المرحّل لهذه الفاتورة"
+                                >
+                                    عرض القيد
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50 transition">
+                        <td class="py-3.5 px-4 font-mono font-bold text-[#1F2E4A]">INV-2026-003</td>
+                        <td class="py-3.5 px-4">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                                فاتورة بيع
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 font-bold text-gray-800">جامعة الشرق الحديثة للعلوم والتكنولوجيا</td>
+                        <td class="py-3.5 px-4 text-gray-500">2026-11-18</td>
+                        <td class="py-3.5 px-4">
+                            آجل على الحساب
+                        </td>
+                        <td class="py-3.5 px-4 font-bold text-gray-900">3,206.000 JOD</td>
+                        <td class="py-3.5 px-4">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
+                                غير مدفوعة
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 text-center">
+                                                                                                <form action="http://demo.local/invoices/3/jofotara-submit" method="POST" class="inline">
+                                        <input type="hidden" name="_token" value="5ZlJR402BREKD0Oz5paRzvGgDg3B9QhzqubIZFsN" autocomplete="off">                                        <button type="submit" class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#1F2E4A]/10 hover:bg-[#1F2E4A] text-[#1F2E4A] hover:text-white border border-[#1F2E4A]/30 transition" title="إرسال الفاتورة للاعتماد في نظام الفوترة الوطني الأردني">
+                                            اعتماد JoFotara
+                                        </button>
+                                    </form>
+                                                                                    </td>
+                        <td class="py-3.5 px-4 text-center">
+                            <div class="inline-flex items-center gap-1.5">
+                                <a
+                                    href="http://demo.local/invoices/3/print"
+                                    class="px-2.5 py-1 bg-[#1F2E4A] text-white hover:bg-[#343A40] rounded-lg text-[11px] font-bold transition"
+                                    title="طباعة الفاتورة الرسمية (A4) وفق خيارات الطباعة المخصصة"
+                                >
+                                    A4
+                                </a>
+                                <button 
+                                    type="button" 
+                                    onclick="openThermalPreview({&quot;id&quot;:3,&quot;tenant_id&quot;:1,&quot;invoice_no&quot;:&quot;INV-2026-003&quot;,&quot;type&quot;:&quot;sale&quot;,&quot;contact_id&quot;:3,&quot;contact_name&quot;:&quot;\u062c\u0627\u0645\u0639\u0629 \u0627\u0644\u0634\u0631\u0642 \u0627\u0644\u062d\u062f\u064a\u062b\u0629 \u0644\u0644\u0639\u0644\u0648\u0645 \u0648\u0627\u0644\u062a\u0643\u0646\u0648\u0644\u0648\u062c\u064a\u0627&quot;,&quot;date&quot;:&quot;2026-11-18&quot;,&quot;due_date&quot;:&quot;2026-12-18&quot;,&quot;status&quot;:&quot;unpaid&quot;,&quot;payment_method&quot;:&quot;credit&quot;,&quot;subtotal&quot;:2850,&quot;tax_total&quot;:456,&quot;discount_total&quot;:100,&quot;grand_total&quot;:3206,&quot;notes&quot;:&quot;\u0645\u0634\u0631\u0648\u0639 \u0631\u0628\u0637 \u0645\u062e\u062a\u0628\u0631\u0627\u062a \u0627\u0644\u062d\u0627\u0633\u0648\u0628 \u0628\u0627\u0644\u0645\u0628\u0646\u0649 \u0627\u0644\u0623\u0643\u0627\u062f\u064a\u0645\u064a&quot;,&quot;custom_data&quot;:null,&quot;created_at&quot;:&quot;2026-12-17 02:48:33&quot;,&quot;updated_at&quot;:&quot;2026-12-17 02:48:33&quot;,&quot;jofotara_uuid&quot;:null,&quot;jofotara_status&quot;:&quot;PENDING&quot;,&quot;jofotara_qr&quot;:null,&quot;jofotara_message&quot;:null,&quot;jofotara_submitted_at&quot;:null,&quot;is_tax_inclusive&quot;:0,&quot;warehouse_id&quot;:1,&quot;exchange_rate&quot;:1,&quot;currency_code&quot;:&quot;JOD&quot;,&quot;settlement_type&quot;:&quot;credit&quot;,&quot;reversed_at&quot;:null,&quot;reversal_reason&quot;:null,&quot;document_status&quot;:&quot;draft&quot;,&quot;uuid&quot;:null})"
+                                    class="px-2.5 py-1 bg-[#1F2E4A]/15 text-[#343A40] hover:bg-[#1F2E4A] hover:text-white rounded-lg text-[11px] font-bold transition"
+                                    title="طباعة إيصال رول حراري 80mm للمحلات والكاشير"
+                                >
+                                    حراري (80mm)
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="openJournalEntryModal('invoice', 3, 'INV-2026-003')"
+                                    class="px-2.5 py-1 bg-emerald-50 text-emerald-800 hover:bg-emerald-700 hover:text-white border border-emerald-200 rounded-lg text-[11px] font-bold transition"
+                                    title="عرض القيد المحاسبي المرحّل لهذه الفاتورة"
+                                >
+                                    عرض القيد
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50 transition">
+                        <td class="py-3.5 px-4 font-mono font-bold text-[#1F2E4A]">INV-2026-002</td>
+                        <td class="py-3.5 px-4">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                                فاتورة بيع
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 font-bold text-gray-800">مستشفى السلام الدولي التخصصي</td>
+                        <td class="py-3.5 px-4 text-gray-500">2026-11-12</td>
+                        <td class="py-3.5 px-4">
+                            شيك / بطاقة
+                        </td>
+                        <td class="py-3.5 px-4 font-bold text-gray-900">1,597.200 JOD</td>
+                        <td class="py-3.5 px-4">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
+                                غير مدفوعة
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 text-center">
+                                                                                                <form action="http://demo.local/invoices/2/jofotara-submit" method="POST" class="inline">
+                                        <input type="hidden" name="_token" value="5ZlJR402BREKD0Oz5paRzvGgDg3B9QhzqubIZFsN" autocomplete="off">                                        <button type="submit" class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#1F2E4A]/10 hover:bg-[#1F2E4A] text-[#1F2E4A] hover:text-white border border-[#1F2E4A]/30 transition" title="إرسال الفاتورة للاعتماد في نظام الفوترة الوطني الأردني">
+                                            اعتماد JoFotara
+                                        </button>
+                                    </form>
+                                                                                    </td>
+                        <td class="py-3.5 px-4 text-center">
+                            <div class="inline-flex items-center gap-1.5">
+                                <a
+                                    href="http://demo.local/invoices/2/print"
+                                    class="px-2.5 py-1 bg-[#1F2E4A] text-white hover:bg-[#343A40] rounded-lg text-[11px] font-bold transition"
+                                    title="طباعة الفاتورة الرسمية (A4) وفق خيارات الطباعة المخصصة"
+                                >
+                                    A4
+                                </a>
+                                <button 
+                                    type="button" 
+                                    onclick="openThermalPreview({&quot;id&quot;:2,&quot;tenant_id&quot;:1,&quot;invoice_no&quot;:&quot;INV-2026-002&quot;,&quot;type&quot;:&quot;sale&quot;,&quot;contact_id&quot;:2,&quot;contact_name&quot;:&quot;\u0645\u0633\u062a\u0634\u0641\u0649 \u0627\u0644\u0633\u0644\u0627\u0645 \u0627\u0644\u062f\u0648\u0644\u064a \u0627\u0644\u062a\u062e\u0635\u0635\u064a&quot;,&quot;date&quot;:&quot;2026-11-12&quot;,&quot;due_date&quot;:&quot;2026-12-12&quot;,&quot;status&quot;:&quot;partial&quot;,&quot;payment_method&quot;:&quot;mixed&quot;,&quot;subtotal&quot;:1420,&quot;tax_total&quot;:227.2,&quot;discount_total&quot;:50,&quot;grand_total&quot;:1597.2,&quot;notes&quot;:&quot;\u062a\u0648\u0631\u064a\u062f \u0634\u0627\u0634\u0627\u062a \u0648\u0623\u062c\u0647\u0632\u0629 UPS \u0644\u0642\u0633\u0645 \u0627\u0644\u0639\u0646\u0627\u064a\u0629 \u0627\u0644\u0645\u0631\u0643\u0632\u0629&quot;,&quot;custom_data&quot;:null,&quot;created_at&quot;:&quot;2026-12-17 02:48:33&quot;,&quot;updated_at&quot;:&quot;2026-12-17 02:48:33&quot;,&quot;jofotara_uuid&quot;:null,&quot;jofotara_status&quot;:&quot;PENDING&quot;,&quot;jofotara_qr&quot;:null,&quot;jofotara_message&quot;:null,&quot;jofotara_submitted_at&quot;:null,&quot;is_tax_inclusive&quot;:0,&quot;warehouse_id&quot;:1,&quot;exchange_rate&quot;:1,&quot;currency_code&quot;:&quot;JOD&quot;,&quot;settlement_type&quot;:&quot;credit&quot;,&quot;reversed_at&quot;:null,&quot;reversal_reason&quot;:null,&quot;document_status&quot;:&quot;draft&quot;,&quot;uuid&quot;:null})"
+                                    class="px-2.5 py-1 bg-[#1F2E4A]/15 text-[#343A40] hover:bg-[#1F2E4A] hover:text-white rounded-lg text-[11px] font-bold transition"
+                                    title="طباعة إيصال رول حراري 80mm للمحلات والكاشير"
+                                >
+                                    حراري (80mm)
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="openJournalEntryModal('invoice', 2, 'INV-2026-002')"
+                                    class="px-2.5 py-1 bg-emerald-50 text-emerald-800 hover:bg-emerald-700 hover:text-white border border-emerald-200 rounded-lg text-[11px] font-bold transition"
+                                    title="عرض القيد المحاسبي المرحّل لهذه الفاتورة"
+                                >
+                                    عرض القيد
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50 transition">
+                        <td class="py-3.5 px-4 font-mono font-bold text-[#1F2E4A]">INV-2026-001</td>
+                        <td class="py-3.5 px-4">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                                فاتورة بيع
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 font-bold text-gray-800">شركة الأفق للاستشارات الهندسية</td>
+                        <td class="py-3.5 px-4 text-gray-500">2026-11-05</td>
+                        <td class="py-3.5 px-4">
+                            نقداً (كاش)
+                        </td>
+                        <td class="py-3.5 px-4 font-bold text-gray-900">768.800 JOD</td>
+                        <td class="py-3.5 px-4">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#1F2E4A]/10 text-[#1F2E4A]">
+                                مدفوعة
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 text-center">
+                                                                                                <form action="http://demo.local/invoices/1/jofotara-submit" method="POST" class="inline">
+                                        <input type="hidden" name="_token" value="5ZlJR402BREKD0Oz5paRzvGgDg3B9QhzqubIZFsN" autocomplete="off">                                        <button type="submit" class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#1F2E4A]/10 hover:bg-[#1F2E4A] text-[#1F2E4A] hover:text-white border border-[#1F2E4A]/30 transition" title="إرسال الفاتورة للاعتماد في نظام الفوترة الوطني الأردني">
+                                            اعتماد JoFotara
+                                        </button>
+                                    </form>
+                                                                                    </td>
+                        <td class="py-3.5 px-4 text-center">
+                            <div class="inline-flex items-center gap-1.5">
+                                <a
+                                    href="http://demo.local/invoices/1/print"
+                                    class="px-2.5 py-1 bg-[#1F2E4A] text-white hover:bg-[#343A40] rounded-lg text-[11px] font-bold transition"
+                                    title="طباعة الفاتورة الرسمية (A4) وفق خيارات الطباعة المخصصة"
+                                >
+                                    A4
+                                </a>
+                                <button 
+                                    type="button" 
+                                    onclick="openThermalPreview({&quot;id&quot;:1,&quot;tenant_id&quot;:1,&quot;invoice_no&quot;:&quot;INV-2026-001&quot;,&quot;type&quot;:&quot;sale&quot;,&quot;contact_id&quot;:1,&quot;contact_name&quot;:&quot;\u0634\u0631\u0643\u0629 \u0627\u0644\u0623\u0641\u0642 \u0644\u0644\u0627\u0633\u062a\u0634\u0627\u0631\u0627\u062a \u0627\u0644\u0647\u0646\u062f\u0633\u064a\u0629&quot;,&quot;date&quot;:&quot;2026-11-05&quot;,&quot;due_date&quot;:&quot;2026-12-05&quot;,&quot;status&quot;:&quot;paid&quot;,&quot;payment_method&quot;:&quot;cash&quot;,&quot;subtotal&quot;:680,&quot;tax_total&quot;:108.8,&quot;discount_total&quot;:20,&quot;grand_total&quot;:768.8,&quot;notes&quot;:&quot;\u062a\u0648\u0631\u064a\u062f \u0623\u062c\u0647\u0632\u0629 \u0634\u0628\u0643\u0627\u062a \u0628\u0645\u0648\u062c\u0628 \u0623\u0645\u0631 \u0627\u0644\u0634\u0631\u0627\u0621 \u0627\u0644\u0645\u0628\u0627\u0634\u0631&quot;,&quot;custom_data&quot;:null,&quot;created_at&quot;:&quot;2026-12-17 02:48:33&quot;,&quot;updated_at&quot;:&quot;2026-12-17 02:48:33&quot;,&quot;jofotara_uuid&quot;:null,&quot;jofotara_status&quot;:&quot;PENDING&quot;,&quot;jofotara_qr&quot;:null,&quot;jofotara_message&quot;:null,&quot;jofotara_submitted_at&quot;:null,&quot;is_tax_inclusive&quot;:0,&quot;warehouse_id&quot;:1,&quot;exchange_rate&quot;:1,&quot;currency_code&quot;:&quot;JOD&quot;,&quot;settlement_type&quot;:&quot;credit&quot;,&quot;reversed_at&quot;:null,&quot;reversal_reason&quot;:null,&quot;document_status&quot;:&quot;draft&quot;,&quot;uuid&quot;:null})"
+                                    class="px-2.5 py-1 bg-[#1F2E4A]/15 text-[#343A40] hover:bg-[#1F2E4A] hover:text-white rounded-lg text-[11px] font-bold transition"
+                                    title="طباعة إيصال رول حراري 80mm للمحلات والكاشير"
+                                >
+                                    حراري (80mm)
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="openJournalEntryModal('invoice', 1, 'INV-2026-001')"
+                                    class="px-2.5 py-1 bg-emerald-50 text-emerald-800 hover:bg-emerald-700 hover:text-white border border-emerald-200 rounded-lg text-[11px] font-bold transition"
+                                    title="عرض القيد المحاسبي المرحّل لهذه الفاتورة"
+                                >
+                                    عرض القيد
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                                    </tbody>
+            </table>
+        </div>
+        <div class="px-4 py-3 border-t border-gray-100 no-print"></div>
+    </div>
+</div>
+
+<!-- MODAL 1: A4 CORPORATE INVOICE PRINT PREVIEW -->
+<div id="modalA4Invoice" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto no-print">
+    <div class="bg-white rounded-2xl max-w-4xl w-full p-8 shadow-2xl space-y-5 my-8">
+        <div id="printableA4Area" class="bg-white p-6 space-y-5">
+            <div class="flex justify-between items-start pb-4 border-b-2 border-[#1F2E4A]">
+                <div>
+                    <h2 class="text-xl font-black text-[#1F2E4A]">شركة وثيق لحلول الأعمال والتقنية</h2>
+                    <p class="text-xs text-gray-500 font-semibold">Watheeq Business &amp; Tech Solutions Ltd</p>
+                    <p class="text-xs text-gray-400 mt-0.5">المملكة الأردنية الهاشمية - عمان - شارع مكة - هاتف: +962 6 555 1234</p>
+                    <div class="flex gap-4 mt-1.5 text-xs font-bold text-[#1F2E4A]">
+                        <span>الرقم الضريبي: 1004829103</span>
+                        <span>السجل التجاري: 29381-CR</span>
+                    </div>
+                </div>
+                <div class="text-left font-mono">
+                    <span class="inline-block px-3 py-1 bg-[#1F2E4A] text-white text-xs font-bold rounded mb-1">فاتورة ضريبية رسمية (A4)</span>
+                    <p id="a4InvNo" class="text-base font-black text-gray-800"></p>
+                    <p id="a4InvDate" class="text-xs text-gray-400"></p>
+                </div>
+            </div>
+
+            <div class="bg-[#CED4DA] p-3.5 rounded-xl flex justify-between items-center text-xs">
+                <div>
+                    <span class="text-gray-500 block font-semibold">صادرة إلى السيد / الشركة:</span>
+                    <h4 id="a4ContactName" class="text-sm font-bold text-[#1F2E4A] mt-0.5"></h4>
+                </div>
+                <div class="text-left">
+                    <span class="text-gray-500 block font-semibold">طريقة السداد المعتمدة:</span>
+                    <p id="a4PayMethod" class="font-bold text-gray-800 text-sm"></p>
+                </div>
+            </div>
+
+            <table class="w-full text-right text-xs">
+                <thead class="bg-[#1F2E4A] text-white font-bold">
+                    <tr>
+                        <th class="py-2.5 px-3">#</th>
+                        <th class="py-2.5 px-3">البيان / الصنف</th>
+                        <th class="py-2.5 px-3 text-center">الوحدة</th>
+                        <th class="py-2.5 px-3 text-center">الكمية</th>
+                        <th class="py-2.5 px-3 text-center">سعر الوحدة</th>
+                        <th class="py-2.5 px-3 text-left">المجموع الصافي</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 font-medium">
+                    <tr>
+                        <td class="py-2.5 px-3">1</td>
+                        <td class="py-2.5 px-3 font-bold text-gray-800">إجمالي بنود الفاتورة (للتفاصيل استخدم الطباعة الرسمية)</td>
+                        <td class="py-2.5 px-3 text-center">قطعة</td>
+                        <td class="py-2.5 px-3 text-center font-bold">1</td>
+                        <td class="py-2.5 px-3 text-center font-mono" id="a4ItemUnitPrice"></td>
+                        <td class="py-2.5 px-3 text-left font-mono font-bold" id="a4ItemLineTotal"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="flex justify-between items-start pt-4 border-t border-gray-200 text-xs">
+                <div class="space-y-2 max-w-sm">
+                    <div class="text-[11px] text-gray-500 leading-relaxed">
+                        <span class="font-bold text-gray-700 block mb-0.5">الشروط وسياسة الضمان:</span>
+                        شكراً لتعاملكم مع منظومة وثيق. البضاعة المباعة ترد وتستبدل حسب الشروط.
+                    </div>
+                    <div class="p-2 border rounded-lg bg-gray-50 text-[10px] text-gray-600 font-mono">
+                        معاينة ملخصة — للطباعة الضريبية الرسمية ورمز JoFotara استخدم صفحة الطباعة الكاملة
+                    </div>
+                </div>
+
+                <div class="w-60 bg-gray-50 p-3 rounded-xl border text-left space-y-1.5">
+                    <div class="flex justify-between text-gray-600">
+                        <span>المجموع الصافي:</span>
+                        <span id="a4Subtotal" class="font-mono font-bold"></span>
+                    </div>
+                    <div class="flex justify-between text-gray-600">
+                        <span>ضريبة المبيعات (16%):</span>
+                        <span id="a4Tax" class="font-mono font-bold"></span>
+                    </div>
+                    <div class="flex justify-between text-base font-black text-[#1F2E4A] pt-2 border-t">
+                        <span>الصافي المطلوب:</span>
+                        <span id="a4Grand" class="font-mono"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-4 border-t no-print">
+            <button onclick="document.getElementById('modalA4Invoice').classList.add('hidden')" class="px-4 py-2 text-xs font-bold text-gray-500 bg-gray-100 rounded-lg">إغلاق</button>
+            <button onclick="printA4()" class="px-6 py-2 text-xs font-bold text-white bg-[#1F2E4A] rounded-lg shadow">
+                طباعة فورية على طابعة A4
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 2: THERMAL RECEIPT 80MM PRINT PREVIEW -->
+<div id="modalThermalInvoice" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4 my-8">
+        <div class="flex justify-between items-center pb-2 border-b no-print">
+            <h3 class="text-xs font-bold text-[#1F2E4A]">معاينة إيصال الرول الحراري (Thermal 80mm)</h3>
+            <button onclick="document.getElementById('modalThermalInvoice').classList.add('hidden')" class="text-gray-400 font-bold">&times;</button>
+        </div>
+
+        <div id="printableThermalArea" class="bg-white p-2 text-xs font-mono space-y-2 border border-dashed border-gray-400 rounded">
+            <div class="text-center pb-2 border-b border-dashed border-gray-400">
+                <h4 class="font-black text-sm text-gray-900">شركة وثيق لحلول الأعمال والتقنية</h4>
+                <p class="text-[10px] text-gray-500">المملكة الأردنية الهاشمية - عمان - شارع مكة</p>
+                <p class="text-[10px] text-gray-600 font-bold">رقم ضريبي: 1004829103</p>
+                <span class="inline-block px-2 py-0.5 bg-gray-100 text-[9px] font-bold rounded mt-1">فاتورة مبيعات كاشير مبسطة</span>
+            </div>
+
+            <div class="text-[10px] space-y-0.5 text-gray-700 pb-1 border-b border-dashed border-gray-300">
+                <div class="flex justify-between"><span>رقم الفاتورة:</span><span id="thInvNo" class="font-bold"></span></div>
+                <div class="flex justify-between"><span>التاريخ:</span><span id="thDate"></span></div>
+                <div class="flex justify-between"><span>العميل:</span><span id="thContact"></span></div>
+                <div class="flex justify-between"><span>وسيلة السداد:</span><span id="thPayMethod"></span></div>
+            </div>
+
+            <table class="w-full text-right text-[10px] py-1 border-b border-dashed border-gray-400">
+                <thead>
+                    <tr class="border-b border-gray-300">
+                        <th class="py-1">الصنف</th>
+                        <th class="py-1 text-center">الكمية</th>
+                        <th class="py-1 text-left">المبلغ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="py-1 font-bold">بند مبيعات رسمي</td>
+                        <td class="py-1 text-center">1</td>
+                        <td class="py-1 text-left font-bold" id="thItemTotal"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="space-y-1 text-[11px] pt-1">
+                <div class="flex justify-between"><span>الصافي:</span><span id="thSubtotal"></span></div>
+                <div class="flex justify-between"><span>الضريبة (16%):</span><span id="thTax"></span></div>
+                <div class="flex justify-between text-sm font-black pt-1 border-t border-gray-800">
+                    <span>الإجمالي المستحق:</span>
+                    <span id="thGrand"></span>
+                </div>
+            </div>
+
+            <div class="text-center text-[9px] text-gray-400 pt-2 border-t border-dashed border-gray-400">
+                شكراً لزيارتكم - البضاعة المباعة تخضع للشروط المعتمدة
+            </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 no-print">
+            <button onclick="document.getElementById('modalThermalInvoice').classList.add('hidden')" class="px-3 py-1.5 text-xs font-bold text-gray-500 bg-gray-100 rounded-lg">إلغاء</button>
+            <button onclick="printThermal()" class="px-5 py-1.5 text-xs font-bold text-white bg-[#1F2E4A] rounded-lg shadow">
+                طباعة على الطابعة الحرارية
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 3: NEW INVOICE CREATION -->
+<div id="newInvoiceModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto no-print">
+    <div class="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-2xl space-y-4 my-8">
+        <div class="flex justify-between items-center pb-3 border-b">
+            <h3 class="text-base font-bold text-[#1F2E4A]">تحرير فاتورة تجارية رسمية</h3>
+            <button onclick="document.getElementById('newInvoiceModal').classList.add('hidden')" class="text-gray-400 text-xl font-bold">&times;</button>
+        </div>
+
+        <form action="http://demo.local/invoices" method="POST" id="mainInvoiceForm" class="space-y-4">
+            <input type="hidden" name="_token" value="5ZlJR402BREKD0Oz5paRzvGgDg3B9QhzqubIZFsN" autocomplete="off">            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div>
+                    <label class="block font-semibold mb-1">الطرف الثاني (العميل / المورد)</label>
+                    <select name="contact_id" class="w-full p-2 border rounded-lg bg-gray-50" required>
+                                                <option value="1">شركة الأفق للاستشارات الهندسية (customer)</option>
+                                                <option value="2">مستشفى السلام الدولي التخصصي (customer)</option>
+                                                <option value="3">جامعة الشرق الحديثة للعلوم والتكنولوجيا (customer)</option>
+                                                <option value="4">مؤسسة الدلتا الدولية للأجهزة والتقنية (supplier)</option>
+                                                <option value="5">شركة البشير لاستيراد وتوزيع الكوابل والشبكات (supplier)</option>
+                                            </select>
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">نوع المستند</label>
+                    <select name="type" class="w-full p-2 border rounded-lg bg-gray-50">
+                        <option value="sale">فاتورة مبيعات (ضريبية)</option>
+                        <option value="purchase">فاتورة مشتريات (توريد)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">طريقة السداد</label>
+                    <select name="payment_method" class="w-full p-2 border rounded-lg bg-gray-50">
+                        <option value="cash">نقداً (الصندوق الرئيسي)</option>
+                        <option value="credit">آجل على الحساب</option>
+                        <option value="card">بطاقة بنكية إلكترونية</option>
+                        <option value="cheque">شيك بنكي</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="border rounded-xl p-3 bg-gray-50/50 space-y-3">
+                <div class="flex justify-between items-center">
+                    <h4 class="text-xs font-bold text-[#1F2E4A]">بنود وأصناف الفاتورة</h4>
+                    <button type="button" onclick="addInvoiceRow()" class="text-xs text-[#1F2E4A] font-bold hover:underline">
+                        + إضافة سطر صنف جديد
+                    </button>
+                </div>
+
+                <div id="invoiceRowsContainer" class="space-y-2"></div>
+
+                <div class="flex justify-end pt-2 text-xs">
+                    <div class="w-64 bg-white p-3 rounded-lg border space-y-1">
+                        <div class="flex justify-between text-gray-600">
+                            <span>المجموع الصافي:</span>
+                            <span id="invFormSubtotalDisplay" class="font-bold">0.00 JOD</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>ضريبة المبيعات (16%):</span>
+                            <span id="invFormTaxDisplay" class="font-bold">0.00 JOD</span>
+                        </div>
+                        <div class="flex justify-between text-sm font-black text-[#1F2E4A] pt-2 border-t">
+                            <span>المجموع النهائي:</span>
+                            <span id="invFormGrandDisplay">0.00 JOD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <input type="hidden" name="subtotal" id="invHiddenSubtotal" value="0">
+            <input type="hidden" name="tax_total" id="invHiddenTax" value="0">
+            <input type="hidden" name="grand_total" id="invHiddenGrand" value="0">
+
+            <div>
+                <label class="block text-xs font-semibold mb-1">ملاحظات وشروط الفاتورة</label>
+                <textarea name="notes" rows="2" class="w-full text-xs p-2 border rounded-lg bg-gray-50" placeholder="ملاحظات إضافية..."></textarea>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="document.getElementById('newInvoiceModal').classList.add('hidden')" class="px-4 py-2 text-xs font-bold text-gray-500 bg-gray-100 rounded-lg">إلغاء</button>
+                <button type="submit" class="px-6 py-2 text-xs font-bold text-white bg-[#1F2E4A] rounded-lg shadow">حفظ وترحيل الفاتورة</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const availableProducts = [{"id":1,"tenant_id":1,"code":"ITM-001","barcode":"625100293012","name":"\u0648\u062d\u062f\u0629 \u0637\u0627\u0642\u0629 \u0627\u062d\u062a\u064a\u0627\u0637\u064a\u0629 \u0630\u0643\u064a\u0629 Smart UPS 1500VA","category":"\u0623\u062c\u0647\u0632\u0629 \u0648\u0645\u0639\u062f\u0627\u062a \u0634\u0628\u0643\u0627\u062a","unit":"\u0642\u0637\u0639\u0629","cost_price":88,"sale_price":135,"quantity":45,"min_quantity":10,"warehouse":"\u0627\u0644\u0645\u0633\u062a\u0648\u062f\u0639 \u0627\u0644\u0631\u0626\u064a\u0633\u064a - \u0639\u0645\u0627\u0646","custom_data":null,"created_at":"2026-12-17 02:48:33","updated_at":"2026-12-17 02:48:33","name_en":null,"print_name":null,"has_serial":0,"min_price":0,"max_price":0,"wholesale_price":0,"unit_name":"\u0642\u0637\u0639\u0629","uuid":null,"batch_no":null,"expiry_date":null},{"id":2,"tenant_id":1,"code":"ITM-002","barcode":"625100293029","name":"\u0643\u064a\u0628\u0644 \u0634\u0628\u0643\u0627\u062a \u0645\u062c\u062f\u0648\u0644 Cat6 UTP \u0623\u0635\u0644\u064a \u0644\u0641\u0629 305 \u0645\u062a\u0631","category":"\u0643\u0648\u0627\u0628\u0644 \u0648\u062a\u0645\u062f\u064a\u062f\u0627\u062a","unit":"\u0644\u0641\u0629","cost_price":36,"sale_price":54,"quantity":150,"min_quantity":25,"warehouse":"\u0627\u0644\u0645\u0633\u062a\u0648\u062f\u0639 \u0627\u0644\u0631\u0626\u064a\u0633\u064a - \u0639\u0645\u0627\u0646","custom_data":null,"created_at":"2026-12-17 02:48:33","updated_at":"2026-12-17 02:48:33","name_en":null,"print_name":null,"has_serial":0,"min_price":0,"max_price":0,"wholesale_price":0,"unit_name":"\u0642\u0637\u0639\u0629","uuid":null,"batch_no":null,"expiry_date":null},{"id":3,"tenant_id":1,"code":"ITM-003","barcode":"625100293036","name":"\u0634\u0627\u0634\u0629 \u0644\u0645\u0633 \u062a\u0641\u0627\u0639\u0644\u064a\u0629 \u0644\u0646\u0642\u0627\u0637 \u0627\u0644\u0628\u064a\u0639 Touch POS Display 15.6\u0022","category":"\u0623\u062c\u0647\u0632\u0629 \u0648\u0645\u0639\u062f\u0627\u062a \u0646\u0642\u0627\u0637 \u0627\u0644\u0628\u064a\u0639","unit":"\u0634\u0627\u0634\u0629","cost_price":110,"sale_price":165,"quantity":24,"min_quantity":5,"warehouse":"\u0627\u0644\u0645\u0633\u062a\u0648\u062f\u0639 \u0627\u0644\u0631\u0626\u064a\u0633\u064a - \u0639\u0645\u0627\u0646","custom_data":null,"created_at":"2026-12-17 02:48:33","updated_at":"2026-12-17 02:48:33","name_en":null,"print_name":null,"has_serial":0,"min_price":0,"max_price":0,"wholesale_price":0,"unit_name":"\u0642\u0637\u0639\u0629","uuid":null,"batch_no":null,"expiry_date":null},{"id":4,"tenant_id":1,"code":"ITM-004","barcode":"625100293043","name":"\u0631\u0627\u0648\u062a\u0631 \u0627\u062d\u062a\u0631\u0627\u0641\u064a \u0645\u062a\u0639\u062f\u062f \u0627\u0644\u0645\u0646\u0627\u0641\u0630 Cisco Dual-WAN Gigabit","category":"\u0623\u062c\u0647\u0632\u0629 \u0648\u0645\u0639\u062f\u0627\u062a \u0634\u0628\u0643\u0627\u062a","unit":"\u062c\u0647\u0627\u0632","cost_price":195,"sale_price":280,"quantity":16,"min_quantity":4,"warehouse":"\u0627\u0644\u0645\u0633\u062a\u0648\u062f\u0639 \u0627\u0644\u0631\u0626\u064a\u0633\u064a - \u0639\u0645\u0627\u0646","custom_data":null,"created_at":"2026-12-17 02:48:33","updated_at":"2026-12-17 02:48:33","name_en":null,"print_name":null,"has_serial":0,"min_price":0,"max_price":0,"wholesale_price":0,"unit_name":"\u0642\u0637\u0639\u0629","uuid":null,"batch_no":null,"expiry_date":null},{"id":5,"tenant_id":1,"code":"ITM-005","barcode":"625100293050","name":"\u0637\u0627\u0628\u0639\u0629 \u0641\u0648\u0627\u062a\u064a\u0631 \u062d\u0631\u0627\u0631\u064a\u0629 \u0648\u0633\u0646\u062f\u0627\u062a \u062d\u0631\u0627\u0631\u064a\u0629 Thermal Receipt USB\/LAN","category":"\u0637\u0627\u0628\u0639\u0627\u062a \u0648\u0645\u0644\u062d\u0642\u0627\u062a \u0643\u0627\u0634\u064a\u0631","unit":"\u0637\u0627\u0628\u0639\u0629","cost_price":48,"sale_price":75,"quantity":38,"min_quantity":8,"warehouse":"\u0627\u0644\u0645\u0633\u062a\u0648\u062f\u0639 \u0627\u0644\u0631\u0626\u064a\u0633\u064a - \u0639\u0645\u0627\u0646","custom_data":null,"created_at":"2026-12-17 02:48:33","updated_at":"2026-12-17 02:48:33","name_en":null,"print_name":null,"has_serial":0,"min_price":0,"max_price":0,"wholesale_price":0,"unit_name":"\u0642\u0637\u0639\u0629","uuid":null,"batch_no":null,"expiry_date":null}];
+    const taxRate = 16;
+    const currency = 'JOD';
+    let rowIndex = 0;
+
+    function openA4Preview(inv) {
+        document.getElementById('a4InvNo').innerText = inv.invoice_no;
+        document.getElementById('a4InvDate').innerText = "\u0627\u0644\u062a\u0627\u0631\u064a\u062e:" + inv.date;
+        document.getElementById('a4ContactName').innerText = inv.contact_name;
+        document.getElementById('a4PayMethod').innerText = inv.payment_method === 'cash' ? "\u0646\u0642\u062f\u0627\u064b (\u0643\u0627\u0634)" : "\u0622\u062c\u0644 \u0639\u0644\u0649 \u0627\u0644\u062d\u0633\u0627\u0628";
+        document.getElementById('a4Subtotal').innerText = parseFloat(inv.subtotal).toFixed(3) + ' ' + currency;
+        document.getElementById('a4Tax').innerText = parseFloat(inv.tax_total).toFixed(3) + ' ' + currency;
+        document.getElementById('a4Grand').innerText = parseFloat(inv.grand_total).toFixed(3) + ' ' + currency;
+        document.getElementById('a4ItemUnitPrice').innerText = parseFloat(inv.subtotal).toFixed(3);
+        document.getElementById('a4ItemLineTotal').innerText = parseFloat(inv.subtotal).toFixed(3);
+
+        document.getElementById('modalA4Invoice').classList.remove('hidden');
+    }
+
+    function openThermalPreview(inv) {
+        document.getElementById('thInvNo').innerText = inv.invoice_no;
+        document.getElementById('thDate').innerText = inv.date;
+        document.getElementById('thContact').innerText = inv.contact_name;
+        document.getElementById('thPayMethod').innerText = inv.payment_method;
+        document.getElementById('thSubtotal').innerText = parseFloat(inv.subtotal).toFixed(3) + ' ' + currency;
+        document.getElementById('thTax').innerText = parseFloat(inv.tax_total).toFixed(3) + ' ' + currency;
+        document.getElementById('thGrand').innerText = parseFloat(inv.grand_total).toFixed(3) + ' ' + currency;
+        document.getElementById('thItemTotal').innerText = parseFloat(inv.subtotal).toFixed(3);
+
+        document.getElementById('modalThermalInvoice').classList.remove('hidden');
+    }
+
+    function printA4() {
+        watheeqPrint('printableA4Area', 'a4');
+    }
+
+    function printThermal() {
+        watheeqPrint('printableThermalArea', 'thermal');
+    }
+
+    function addInvoiceRow() {
+        const container = document.getElementById('invoiceRowsContainer');
+        const div = document.createElement('div');
+        div.className = 'grid grid-cols-12 gap-2 items-center bg-white p-2 rounded-lg border text-xs';
+        div.id = `invRow_${rowIndex}`;
+
+        let options = '';
+        availableProducts.forEach(p => {
+            options += `<option value="${p.id}" data-price="${p.sale_price}" data-unit="${p.unit}">${p.name} (${p.sale_price} ${currency})</option>`;
+        });
+
+        div.innerHTML = `
+            <div class="col-span-5">
+                <select name="items[${rowIndex}][product_id]" onchange="updateRowPrice(${rowIndex}, this)" class="w-full p-1.5 border rounded">
+                    ${options}
+                </select>
+                <input type="hidden" name="items[${rowIndex}][name]" id="rowName_${rowIndex}" value="${availableProducts[0]?.name || ''}">
+                <input type="hidden" name="items[${rowIndex}][unit]" id="rowUnit_${rowIndex}" value="${availableProducts[0]?.unit || 'قطعة'}">
+            </div>
+            <div class="col-span-2">
+                <input type="number" min="1" value="1" name="items[${rowIndex}][qty]" id="rowQty_${rowIndex}" oninput="calcInvoiceTotals()" class="w-full p-1.5 border rounded text-center font-mono">
+            </div>
+            <div class="col-span-2">
+                <input type="number" step="0.001" value="${availableProducts[0]?.sale_price || 0}" name="items[${rowIndex}][price]" id="rowPrice_${rowIndex}" oninput="calcInvoiceTotals()" class="w-full p-1.5 border rounded text-center font-mono">
+            </div>
+            <div class="col-span-2 text-center font-bold font-mono text-[#1F2E4A]" id="rowTotal_${rowIndex}">
+                ${availableProducts[0]?.sale_price || 0}
+            </div>
+            <div class="col-span-1 text-center">
+                <button type="button" onclick="removeInvoiceRow(${rowIndex})" class="text-red-500 font-bold hover:text-red-700">&times;</button>
+            </div>
+        `;
+
+        container.appendChild(div);
+        rowIndex++;
+        calcInvoiceTotals();
+    }
+
+    function removeInvoiceRow(idx) {
+        const row = document.getElementById(`invRow_${idx}`);
+        if (row) {
+            row.remove();
+            calcInvoiceTotals();
+        }
+    }
+
+    function updateRowPrice(idx, select) {
+        const option = select.options[select.selectedIndex];
+        const price = option.dataset.price;
+        const unit = option.dataset.unit;
+        document.getElementById(`rowPrice_${idx}`).value = price;
+        document.getElementById(`rowName_${idx}`).value = option.text;
+        document.getElementById(`rowUnit_${idx}`).value = unit;
+        calcInvoiceTotals();
+    }
+
+    function calcInvoiceTotals() {
+        let subtotal = 0;
+        for (let i = 0; i < rowIndex; i++) {
+            const row = document.getElementById(`invRow_${i}`);
+            if (row) {
+                const qty = parseFloat(document.getElementById(`rowQty_${i}`).value) || 0;
+                const price = parseFloat(document.getElementById(`rowPrice_${i}`).value) || 0;
+                const lineTot = qty * price;
+                document.getElementById(`rowTotal_${i}`).innerText = lineTot.toFixed(3);
+                subtotal += lineTot;
+            }
+        }
+
+        const tax = (subtotal * taxRate) / 100;
+        const grand = subtotal + tax;
+
+        document.getElementById('invFormSubtotalDisplay').innerText = subtotal.toFixed(3) + ' ' + currency;
+        document.getElementById('invFormTaxDisplay').innerText = tax.toFixed(3) + ' ' + currency;
+        document.getElementById('invFormGrandDisplay').innerText = grand.toFixed(3) + ' ' + currency;
+
+        document.getElementById('invHiddenSubtotal').value = subtotal.toFixed(3);
+        document.getElementById('invHiddenTax').value = tax.toFixed(3);
+        document.getElementById('invHiddenGrand').value = grand.toFixed(3);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        addInvoiceRow();
+    });
+</script>
+        </main>
+
+        <!-- Right Quick Actions & Tools Sidebar (Strictly Filtered by User Department Permissions) -->
+        <aside class="w-full lg:w-56 space-y-4 no-print flex-shrink-0">
+            <div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm space-y-3">
+                <div class="border-b pb-2 flex justify-between items-center">
+                    <span class="text-xs font-bold text-[#1F2E4A]">الأدوات السريعة</span>
+                    <span class="text-[10px] text-[#1F2E4A] font-bold">وثيق ERP</span>
+                </div>
+                <div class="space-y-1.5 text-xs text-gray-700 font-medium">
+                                            <a href="./pos.html" class="block p-1.5 rounded font-bold text-white bg-[#1F2E4A] hover:bg-[#343A40] transition flex justify-between items-center">
+                            <span>شاشة الكاشير (POS)</span>
+                            <span class="text-[9px] bg-white/20 px-1.5 py-0.2 rounded font-mono">POS</span>
+                        </a>
+                        <a href="http://demo.local/pos/shifts" class="block p-1.5 rounded hover:bg-[#CED4DA] hover:text-[#1F2E4A] transition">ورديات الكاشير</a>
+                        <a href="http://demo.local/pos/reports" class="block p-1.5 rounded hover:bg-[#CED4DA] hover:text-[#1F2E4A] transition font-bold">سجل فواتير والمبيعات (POS)</a>
+                        <a href="./products.html" class="block p-1.5 rounded hover:bg-[#CED4DA] hover:text-[#1F2E4A] transition">الأصناف والباركود</a>
+                                                                                    <a href="./jofotara.html" class="block p-1.5 rounded font-bold text-[#1F2E4A] bg-[#1F2E4A]/5 hover:bg-[#CED4DA] transition flex justify-between items-center">
+                            <span>الفوترة الوطنية (JoFotara)</span>
+                            <span class="text-[9px] bg-[#1F2E4A] text-white px-1.5 py-0.2 rounded font-mono">ISTD</span>
+                        </a>
+                                                                <a href="./taxes.html" class="block p-1.5 rounded font-bold text-[#1F2E4A] hover:bg-[#CED4DA] transition flex justify-between items-center">
+                            <span>الضرائب والإقرار</span>
+                            <span class="text-[9px] bg-emerald-700 text-white px-1.5 py-0.2 rounded font-mono">16%</span>
+                        </a>
+                                                                <a href="http://demo.local/invoices/create-editor?type=sale" class="block p-1.5 rounded hover:bg-[#CED4DA] hover:text-[#1F2E4A] transition">فاتورة مبيعات</a>
+                                                    <a href="http://demo.local/invoices/create-editor?type=purchase" class="block p-1.5 rounded hover:bg-[#CED4DA] hover:text-[#1F2E4A] transition">فاتورة مشتريات</a>
+                                                <a href="http://demo.local/vouchers/create-editor?type=receipt" class="block p-1.5 rounded hover:bg-[#CED4DA] hover:text-[#1F2E4A] transition">سند قبض مالي</a>
+                                                                <a href="http://demo.local/vouchers/payment-editor" class="block p-1.5 rounded hover:bg-[#CED4DA] hover:text-[#1F2E4A] transition">سند صرف ودفع</a>
+                        <a href="http://demo.local/journals/create-editor" class="block p-1.5 rounded hover:bg-[#CED4DA] hover:text-[#1F2E4A] transition">سند قيد يومية</a>
+                                                                <a href="./expenses.html" class="block p-1.5 rounded hover:bg-[#CED4DA] hover:text-[#1F2E4A] transition">سند صرف مصروف</a>
+                                                                <a href="./cheques.html" class="block p-1.5 rounded hover:bg-[#CED4DA] hover:text-[#1F2E4A] transition">حافظة الشيكات</a>
+                    
+                                            <div class="pt-2 mt-2 border-t border-gray-100 text-[10px] font-bold text-gray-400 px-1.5">العمليات المتخصصة</div>
+                                                    <a href="./hotels.html" class="block p-1.5 rounded font-bold text-[#1F2E4A] bg-blue-50/70 hover:bg-blue-100 transition">🏨 إدارة الفنادق</a>
+                                                                            <a href="http://demo.local/procurement/matching" class="block p-1.5 rounded hover:bg-[#CED4DA] hover:text-[#1F2E4A] transition">المطابقة الثلاثية</a>
+                                                                            <a href="http://demo.local/assets" class="block p-1.5 rounded hover:bg-[#CED4DA] hover:text-[#1F2E4A] transition">الأصول الثابتة</a>
+                                                                            <a href="http://demo.local/vouchers/installments" class="block p-1.5 rounded hover:bg-[#CED4DA] hover:text-[#1F2E4A] transition">سند الأقساط</a>
+                                            
+                                            <div class="pt-2 mt-2 border-t border-gray-100 text-[10px] font-bold text-gray-400 px-1.5">الإعدادات والأدوات</div>
+                                                    <a href="./fiscal-calendar.html" class="block p-1.5 rounded hover:bg-[#CED4DA] hover:text-[#1F2E4A] transition">الفترات المحاسبية وإقفال السنة</a>
+                                                                            <a href="http://demo.local/settings/print-options" class="block p-1.5 rounded hover:bg-amber-50 text-amber-800 transition">خيارات الطباعة</a>
+                            <a href="http://demo.local/settings/preferences" class="block p-1.5 rounded hover:bg-[#CED4DA] hover:text-[#1F2E4A] transition">خصائص البرنامج</a>
+                            <a href="http://demo.local/webhooks" class="block p-1.5 rounded hover:bg-[#CED4DA] hover:text-[#1F2E4A] transition">الويبهوك الموقّع (Webhooks)</a>
+                                                                            <a href="http://demo.local/ai/assistant" class="block p-1.5 rounded hover:bg-indigo-50 text-indigo-800 transition font-bold">المساعد الذكي (AI)</a>
+                                                                            <a href="http://demo.local/company/backup" class="block p-1.5 rounded hover:bg-sky-50 text-sky-900 transition font-bold">💾 نسختي الاحتياطية ونقل البيانات</a>
+                            <a href="http://demo.local/admin" class="block p-1.5 rounded hover:bg-[#CED4DA] hover:text-[#1F2E4A] transition font-bold text-[#1F2E4A]">تخصيص الواجهة</a>
+                                                            </div>
+            </div>
+
+            <div class="bg-[#1F2E4A] text-white p-4 rounded-xl shadow-sm space-y-2 border border-[#1F2E4A]/40">
+                <span class="text-xs font-bold text-[#CED4DA] block">منظومة وثيق لإدارة الأعمال</span>
+                <p class="text-[11px] text-gray-200 leading-relaxed">
+                    حلول سحابية ومحاسبية متكاملة معتمدة للامتثال الضريبي والفوترة الإلكترونية (ISTD).
+                </p>
+                <div class="pt-2 border-t border-white/10 text-[10px] text-[#CED4DA] font-mono">
+                    Watheeq ERP
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer in Corporate Palette -->
+    <footer class="bg-[#1F2E4A] text-white/80 py-5 border-t-4 border-[#1F2E4A] mt-auto no-print">
+        <div class="w-full px-4 sm:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs">
+            <div>
+                <p class="font-semibold text-white">منظومة وثيق لإدارة الأعمال (Watheeq ERP) © 2026</p>
+                <p class="text-[11px] text-[#CED4DA]">نظام محاسبي وإداري متكامل معتمد للامتثال الضريبي والفوترة الوطنية الأردنية</p>
+            </div>
+            <div class="flex items-center gap-4 text-xs font-medium">
+                <span>طباعة مزدوجة (A4 و Thermal 80mm)</span>
+                <span>•</span>
+                <span>ربط فوري بنظام الفوترة الوطني JoFotara</span>
+                <span>•</span>
+                <span>ربط تكاملي كامل للوحدات المالية</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Dedicated Host for Isolated Document / Receipt / Voucher Printing -->
+    <div id="watheeqPrintHost" class="hidden"></div>
+
+    <script>
+        /**
+         * Header Dropdown Mutual Exclusion + Outside Click & Escape Dismissal
+         */
+        window.watheeqCloseHeaderMenus = function(exceptId) {
+            document.querySelectorAll('[data-header-menu]').forEach(function(menu) {
+                if (!exceptId || menu.id !== exceptId) {
+                    menu.classList.add('hidden');
+                }
+            });
+        };
+        window.watheeqToggleHeaderMenu = function(menuId, evt) {
+            if (evt) evt.stopPropagation();
+            var target = document.getElementById(menuId);
+            if (!target) return;
+            var wasHidden = target.classList.contains('hidden');
+            window.watheeqCloseHeaderMenus(menuId);
+            if (wasHidden) {
+                target.classList.remove('hidden');
+            } else {
+                target.classList.add('hidden');
+            }
+        };
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('[data-header-dropdown]')) {
+                window.watheeqCloseHeaderMenus(null);
+            }
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                window.watheeqCloseHeaderMenus(null);
+            }
+        });
+
+        /**
+         * Watheeq Universal Enterprise Print Function
+         * Clones any target element (modal, invoice, receipt, voucher) into an isolated
+         * top-level host before printing, avoiding any modal backdrop or overflow issues.
+         */
+        window.watheeqPrint = function(target, mode = 'a4') {
+            var el = typeof target === 'string' ? document.getElementById(target) : target;
+            if (!el) {
+                window.print();
+                return;
+            }
+
+            var printHost = document.getElementById('watheeqPrintHost');
+            if (!printHost) {
+                printHost = document.createElement('div');
+                printHost.id = 'watheeqPrintHost';
+                document.body.appendChild(printHost);
+            }
+
+            // Clone target node cleanly and unhide
+            printHost.innerHTML = '';
+            var clone = el.cloneNode(true);
+            clone.classList.remove('hidden');
+            clone.style.display = 'block';
+            printHost.appendChild(clone);
+            printHost.classList.remove('hidden');
+
+            // Apply mode classes to body
+            document.body.classList.remove('watheeq-print-thermal', 'watheeq-print-label', 'watheeq-print-a4');
+            document.body.classList.add('watheeq-printing-active');
+            if (mode === 'thermal') {
+                document.body.classList.add('watheeq-print-thermal');
+            } else if (mode === 'label') {
+                document.body.classList.add('watheeq-print-label');
+            } else {
+                document.body.classList.add('watheeq-print-a4');
+            }
+
+            // Cleanup handler - fires strictly when print dialog closes or completes
+            var cleanup = function() {
+                document.body.classList.remove('watheeq-printing-active', 'watheeq-print-thermal', 'watheeq-print-label', 'watheeq-print-a4');
+                if (printHost) {
+                    printHost.classList.add('hidden');
+                    printHost.innerHTML = '';
+                }
+                window.removeEventListener('afterprint', cleanup);
+            };
+            window.addEventListener('afterprint', cleanup, { once: true });
+
+            // Reflow frame check before triggering print dialog
+            requestAnimationFrame(function() {
+                requestAnimationFrame(function() {
+                    window.print();
+                });
+            });
+        };
+
+        window.openJournalEntryModal = async function(sourceType, sourceId, docLabel) {
+            var modal = document.getElementById('watheeqJournalEntryModal');
+            var titleEl = document.getElementById('watheeqJeModalTitle');
+            var bodyEl = document.getElementById('watheeqJeModalBody');
+            if (!modal || !bodyEl) return;
+            titleEl.textContent = "\u0627\u0644\u0642\u064a\u062f \u0627\u0644\u0645\u062d\u0627\u0633\u0628\u064a \u0627\u0644\u0645\u0631\u062d\u0651\u0644" + (docLabel ? (' — ' + docLabel) : '');
+            bodyEl.innerHTML = '<div class="p-6 text-center text-xs text-gray-500">' + "\u062c\u0627\u0631\u064a \u062a\u062d\u0645\u064a\u0644 \u0633\u0637\u0648\u0631 \u0627\u0644\u0642\u064a\u062f \u0627\u0644\u0645\u062d\u0627\u0633\u0628\u064a..." + '</div>';
+            modal.classList.remove('hidden');
+            try {
+                var res = await fetch('/accounting/source-entry/' + encodeURIComponent(sourceType) + '/' + encodeURIComponent(sourceId), {
+                    headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }
+                });
+                var data = await res.json();
+                if (!data.found || !data.entries || !data.entries.length) {
+                    bodyEl.innerHTML = '<div class="p-5 text-center text-xs text-amber-700 bg-amber-50 rounded-xl border border-amber-200 font-bold">' + (data.message || "\u0644\u0627 \u064a\u0648\u062c\u062f \u0642\u064a\u062f \u0645\u062d\u0627\u0633\u0628\u064a \u0645\u0631\u062a\u0628\u0637 \u0628\u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062a\u0646\u062f \u062d\u062a\u0649 \u0627\u0644\u0622\u0646.") + '</div>';
+                    return;
+                }
+                bodyEl.innerHTML = data.entries.map(function(e) {
+                    var rows = (e.lines || []).map(function(l) {
+                        return '<tr class="border-t">' +
+                            '<td class="p-2 font-mono font-bold text-[#1F2E4A]">' + l.account_code + '</td>' +
+                            '<td class="p-2 font-bold text-gray-800">' + l.account_name + '</td>' +
+                            '<td class="p-2 text-gray-500">' + (l.description || '') + '</td>' +
+                            '<td class="p-2 font-mono text-center font-bold text-emerald-700">' + l.debit + '</td>' +
+                            '<td class="p-2 font-mono text-center font-bold text-rose-700">' + l.credit + '</td>' +
+                        '</tr>';
+                    }).join('');
+                    return '<div class="border rounded-xl overflow-hidden mb-3">' +
+                        '<div class="bg-[#1F2E4A] text-white px-3.5 py-2 flex flex-wrap justify-between items-center text-xs font-bold gap-2">' +
+                            '<span>' + e.entry_no + ' · ' + e.date + '</span>' +
+                            '<span class="px-2 py-0.5 rounded bg-white/15 font-mono text-[10px]">' + (e.balanced ? "\u0645\u062a\u0648\u0627\u0632\u0646" : "\u063a\u064a\u0631 \u0645\u062a\u0648\u0627\u0632\u0646") + ' (' + e.status + ')</span>' +
+                        '</div>' +
+                        '<div class="px-3.5 py-2 bg-gray-50 text-[11px] text-gray-700 font-semibold border-b">' + (e.narration || '') + '</div>' +
+                        '<table class="w-full text-xs"><thead><tr class="bg-gray-100 text-gray-600 font-bold">' +
+                            '<th class="p-2">' + "\u0627\u0644\u0643\u0648\u062f" + '</th>' +
+                            '<th class="p-2">' + "\u0627\u0644\u062d\u0633\u0627\u0628" + '</th>' +
+                            '<th class="p-2">' + "\u0627\u0644\u0628\u064a\u0627\u0646" + '</th>' +
+                            '<th class="p-2 text-center">' + "\u0645\u062f\u064a\u0646" + '</th>' +
+                            '<th class="p-2 text-center">' + "\u062f\u0627\u0626\u0646" + '</th>' +
+                        '</tr></thead><tbody>' + rows + '</tbody>' +
+                        '<tfoot class="bg-gray-100 font-black border-t-2"><tr>' +
+                            '<td colspan="3" class="p-2">' + "\u0627\u0644\u0645\u062c\u0645\u0648\u0639" + '</td>' +
+                            '<td class="p-2 font-mono text-center text-emerald-800">' + e.sum_debit + '</td>' +
+                            '<td class="p-2 font-mono text-center text-rose-800">' + e.sum_credit + '</td>' +
+                        '</tr></tfoot></table></div>';
+                }).join('');
+            } catch (err) {
+                bodyEl.innerHTML = '<div class="p-4 text-center text-xs text-rose-700 bg-rose-50 rounded-xl">' + "\u062a\u0639\u0630\u0631 \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0642\u064a\u062f \u0627\u0644\u0645\u062d\u0627\u0633\u0628\u064a." + '</div>';
+            }
+        };
+    </script>
+
+    <!-- Global 1-Click Accounting Journal Entry Viewer Modal (Hesabate manage/3x.php parity) -->
+    <div id="watheeqJournalEntryModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-3xl w-full p-5 shadow-2xl space-y-3 border border-gray-200 max-h-[85vh] overflow-y-auto" dir="rtl">
+            <div class="flex justify-between items-center border-b pb-2.5">
+                <h3 id="watheeqJeModalTitle" class="font-black text-sm text-[#1F2E4A]">القيد المحاسبي المرحّل</h3>
+                <button type="button" onclick="document.getElementById('watheeqJournalEntryModal').classList.add('hidden')" class="text-gray-400 hover:text-gray-700 text-xl font-bold">&times;</button>
+            </div>
+            <div id="watheeqJeModalBody"></div>
+        </div>
+    </div>
+<style>
+  #aa-demo-bar { position: fixed; bottom: 14px; left: 14px; z-index: 99999; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #141413; color: #FAF9F6; padding: 8px 14px; border-radius: 999px; font-family: system-ui, -apple-system, sans-serif; font-size: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.28); direction: ltr; }
+  #aa-demo-bar a { color: #FAF9F6; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+  #aa-demo-toast { position: fixed; bottom: 58px; left: 14px; z-index: 99999; background: #141413; color: #FAF9F6; padding: 10px 14px; border-radius: 10px; font-size: 12px; display: none; font-family: system-ui, sans-serif; direction: ltr; }
+</style>
+<div id="aa-demo-bar">
+  <a href="../../projects/watheeq-erp-financial-core">← Portfolio</a>
+  <span style="opacity:.5">·</span>
+  <a href="./index.html">Dashboard</a>
+  <span style="opacity:.5">·</span>
+  <a href="./accounts.html">Accounts</a>
+  <span style="opacity:.5">·</span>
+  <a href="./invoices.html">Invoices</a>
+  <span style="opacity:.5">·</span>
+  <a href="./pos.html">POS</a>
+  <span style="opacity:.5">·</span>
+  <a href="./jofotara.html">JoFotara</a>
+  <span style="opacity:.5">·</span>
+  <span style="opacity:.8">© 2026 Ammar Al-Saadi</span>
+</div>
+<div id="aa-demo-toast"></div>
+<script>
+document.addEventListener('submit', function(e) {
+  var form = e.target;
+  if (!form || (form.method && form.method.toLowerCase() === 'get')) return;
+  e.preventDefault();
+  var t = document.getElementById('aa-demo-toast');
+  if (t) {
+    t.textContent = 'Interactive Frontend Preview — Full multi-tenant ERP backend & JoFotara UBL engine at github.com/AmmarAl-saadi/WATHEEQ.';
+    t.style.display = 'block';
+    clearTimeout(window.__aaT);
+    window.__aaT = setTimeout(function(){ t.style.display = 'none'; }, 3500);
+  }
+});
+</script>
+<script>if(location.search.indexOf('shot=1')!==-1){var _b=document.getElementById('aa-demo-bar');if(_b)_b.style.display='none';}</script>
+</body>
+</html>

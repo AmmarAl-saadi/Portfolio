@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سند #11001 – سنداتي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f4f6fb;
+            color: #1e2a4a;
+            min-height: 100vh;
+        }
+
+        /* ── NAV ── */
+        nav {
+            background: #182235;
+            padding: 0 32px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 12px rgba(0,0,20,.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .nav-links { display: flex; align-items: center; gap: 16px; }
+
+        .nav-links a {
+            color: #93a5c4;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 8px;
+            transition: background .2s, color .2s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+        .nav-links a.active {
+            color: #fff !important;
+            background: rgba(255,255,255,0.12) !important;
+        }
+
+        .nav-user { display: flex; align-items: center; gap: 12px; }
+        .nav-user span { color: #c7d2e7; font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
+
+        .btn-logout {
+            background: rgba(239,68,68,.15);
+            color: #fca5a5;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background .2s;
+        }
+        .btn-logout:hover { background: rgba(239,68,68,.28); }
+
+        /* ── MAIN ── */
+        .main {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 16px;
+        }
+
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #4f6ef7;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .back-link:hover { text-decoration: underline; }
+
+        /* ── VOUCHER HEADER CARD ── */
+        .voucher-header {
+            background: linear-gradient(135deg, #4f6ef7 0%, #8b5cf6 100%);
+            border-radius: 18px;
+            padding: 28px 32px;
+            color: #fff;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .voucher-header h2 {
+            font-size: 1.7rem;
+            font-weight: 800;
+        }
+
+        .voucher-header .num {
+            font-size: 2rem;
+            font-weight: 800;
+            opacity: 0.9;
+        }
+
+        .badge-type {
+            display: inline-block;
+            background: rgba(255,255,255,.25);
+            border-radius: 20px;
+            padding: 4px 16px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .btn-reprint {
+            background: rgba(255,255,255,.2);
+            color: #fff;
+            border: 2px solid rgba(255,255,255,.5);
+            border-radius: 12px;
+            padding: 10px 20px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background .2s;
+        }
+
+        .btn-reprint:hover { background: rgba(255,255,255,.35); }
+
+        /* ── SECTION CARDS ── */
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(60,80,180,.07);
+            padding: 24px 28px;
+            margin-bottom: 18px;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #4f6ef7;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1.5px solid #e8ecf5;
+        }
+
+        /* ── INFO GRID ── */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px 24px;
+        }
+
+        .info-item label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .info-item value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e2a4a;
+            display: block;
+        }
+
+        /* ── ITEMS TABLE ── */
+        table { width: 100%; border-collapse: collapse; }
+
+        thead th {
+            background: #f8f9ff;
+            color: #4f6ef7;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 10px 14px;
+            text-align: right;
+            border-bottom: 2px solid #e8ecf5;
+        }
+
+        tbody tr { border-bottom: 1px solid #f0f2f8; }
+        tbody tr:last-child { border-bottom: none; }
+
+        tbody td {
+            padding: 10px 14px;
+            font-size: 0.9rem;
+            color: #374151;
+        }
+
+        /* ── IMAGES ── */
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 14px;
+        }
+
+        .image-item {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #e8ecf5;
+            position: relative;
+            aspect-ratio: 1;
+            cursor: pointer;
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .2s;
+        }
+
+        .image-item:hover img { transform: scale(1.04); }
+
+        /* ── LIGHTBOX ── */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.88);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.active { display: flex; }
+
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 88vh;
+            border-radius: 12px;
+            box-shadow: 0 0 60px rgba(0,0,0,.5);
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,.2);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-images {
+            text-align: center;
+            padding: 32px;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                height: auto;
+                padding: 14px;
+                gap: 12px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+        @media (max-width: 680px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .voucher-header { flex-direction: column; text-align: center; }
+            .btn-reprint { margin-top: 8px; width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+            <div class="nav-brand" style="font-size: 1.4rem; font-weight: 800; color: #fff;">سنداتي | <span style="background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">لوحة المدير</span></div>
+        <div class="nav-links">
+                    <a href="./index.html">سند جديد</a>
+            <a href="./history.html">سنداتي</a>
+            <a href="./tasks.html">المهام</a>
+            <a href="./admin-vouchers.html">السندات العامة</a>
+            <a href="./admin.html">المستخدمين</a>
+            </div>
+    <div class="nav-user">
+        <span>Ammar Al-Saadi</span>
+        <form method="POST" action="http://demo.local/logout" style="display:inline;">
+            <input type="hidden" name="_token" value="7OlRSJVsIcjBX22el6tnjvnVhBfdUD0BNIt7ZeLa" autocomplete="off">            <button type="submit" class="btn-logout">خروج</button>
+        </form>
+    </div>
+</nav>
+
+<div class="main">
+
+    <a href="./history.html" class="back-link">← العودة لسنداتي</a>
+
+    
+    <div class="voucher-header">
+        <div>
+            <h2>سند تسليم</h2>
+            <div class="badge-type">شركة الأفق التجارية</div>
+        </div>
+        <div style="text-align:center;">
+            <div class="num">#11001</div>
+            <div style="font-size:.85rem;opacity:.8;">15/12/2026</div>
+                            <div style="font-size:.78rem;opacity:.7;margin-top:2px;">02:39</div>
+                    </div>
+        <a href="http://demo.local/voucher/1/reprint" class="btn-reprint" target="_blank">
+            طباعة PDF
+        </a>
+    </div>
+
+    
+    <div class="card">
+        <div class="card-title">بيانات السند</div>
+        <div class="info-grid">
+            <div class="info-item">
+                <label>العميل / السيد السادة</label>
+                <value>شركة الأفق التجارية</value>
+            </div>
+                        <div class="info-item">
+                <label>التاريخ / الوقت</label>
+                <value>15/12/2026 02:39</value>
+            </div>
+            <div class="info-item">
+                <label>نوع السند</label>
+                <value>سند تسليم</value>
+            </div>
+            <div class="info-item">
+                <label>رقم السند</label>
+                <value>#11001</value>
+            </div>
+                        <div class="info-item">
+                <label>اسم المستلم</label>
+                <value>أحمد الحسن</value>
+            </div>
+                                    <div class="info-item">
+                <label>الاسم (المسلّم)</label>
+                <value>Ammar Al-Saadi</value>
+            </div>
+                                    <div class="info-item" style="grid-column: 1 / -1;">
+                <label>الوصف</label>
+                <value>توريد وتركيب أجهزة شبكة وكاميرات مراقبة للمقر الرئيسي</value>
+            </div>
+                    </div>
+    </div>
+
+    
+        <div class="card">
+        <div class="card-title">تفاصيل القطع / الأصناف</div>
+        <div style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
+            <table style="min-width: 500px;">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>الصنف</th>
+                        <th>الكمية</th>
+                        <th>الوصف</th>
+                    </tr>
+                </thead>
+                <tbody>
+                                        <tr>
+                        <td>1</td>
+                        <td>سويتش شبكة 24 منفذ PoE</td>
+                        <td>2</td>
+                        <td>مع التركيب والبرمجة</td>
+                    </tr>
+                                        <tr>
+                        <td>2</td>
+                        <td>جهاز بصمة حضور وانصراف ZKTeco</td>
+                        <td>1</td>
+                        <td>مربوط بالشبكة الداخلية</td>
+                    </tr>
+                                    </tbody>
+            </table>
+        </div>
+    </div>
+    
+    
+    <div class="card">
+        <div class="card-title">
+            الصور المرفقة
+                    </div>
+
+                    <div class="empty-images">لا توجد صور مرفقة مع هذا السند.</div>
+            </div>
+
+</div>
+
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightboxImg" src="" alt="صورة مكبرة">
+</div>
+
+<script>
+function openLightbox(src) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').classList.add('active');
+}
+
+function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.getElementById('lightboxImg').src = '';
+}
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+});
+</script>
+
+<style>
+  #aa-demo-bar { position: fixed; bottom: 14px; left: 14px; z-index: 99999; display: flex; align-items: center; gap: 10px; background: #141413; color: #FAF9F6; padding: 8px 14px; border-radius: 999px; font-family: system-ui, -apple-system, sans-serif; font-size: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.22); direction: ltr; }
+  #aa-demo-bar a { color: #FAF9F6; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+  #aa-demo-toast { position: fixed; bottom: 58px; left: 14px; z-index: 99999; background: #141413; color: #FAF9F6; padding: 10px 14px; border-radius: 10px; font-size: 12px; display: none; font-family: system-ui, sans-serif; direction: ltr; }
+</style>
+<div id="aa-demo-bar">
+  <a href="../../projects/sanadat-arabic-voucher-task-platform">← Portfolio</a>
+  <span style="opacity:.6">·</span>
+  <span>Sanadat Real UI Preview (Sample Data)</span>
+  <span style="opacity:.6">·</span>
+  <span style="opacity:.8">© 2026 Ammar Al-Saadi</span>
+</div>
+<div id="aa-demo-toast"></div>
+<script>
+document.addEventListener('submit', function(e) {
+  var form = e.target;
+  if (!form || (form.method && form.method.toLowerCase() === 'get')) return;
+  e.preventDefault();
+  var t = document.getElementById('aa-demo-toast');
+  if (t) {
+    t.textContent = 'Interactive Frontend Preview — PDF generation & DB writes run on the full Laravel 13 backend (github.com/AmmarAl-saadi/Sanadat).';
+    t.style.display = 'block';
+    clearTimeout(window.__aaT);
+    window.__aaT = setTimeout(function(){ t.style.display = 'none'; }, 3500);
+  }
+});
+</script>
+<script>if(location.search.indexOf('shot=1')!==-1){var _b=document.getElementById('aa-demo-bar');if(_b)_b.style.display='none';}</script>
+</body>
+</html>

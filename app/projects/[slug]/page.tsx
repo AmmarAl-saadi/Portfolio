@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import ArchitectureDiagram from "@/components/ArchitectureDiagram";
-import { getProjectBySlug, projects } from "@/lib/projects";
+import { getProjectBySlug, projects, withBasePath } from "@/lib/projects";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -25,6 +25,11 @@ export default function ProjectDetailPage({ params }: { params: { slug: string }
   const currentIdx = projects.findIndex((p) => p.slug === project.slug);
   const prevProject = currentIdx > 0 ? projects[currentIdx - 1] : null;
   const nextProject = currentIdx < projects.length - 1 ? projects[currentIdx + 1] : null;
+  const previewHref = project.liveUrl
+    ? project.liveUrl
+    : project.liveDemoUrl
+      ? withBasePath(project.liveDemoUrl)
+      : undefined;
 
   return (
     <div className="py-12 sm:py-16">
@@ -43,7 +48,7 @@ export default function ProjectDetailPage({ params }: { params: { slug: string }
             <span>·</span>
             <span>{project.year}</span>
             <span>·</span>
-            <span>{project.headlineMetric}</span>
+            <span>{project.demoBadge || project.headlineMetric}</span>
           </div>
 
           <h1 className="mt-3 font-serif text-4xl font-normal tracking-tight text-ink sm:text-5xl">
@@ -60,15 +65,15 @@ export default function ProjectDetailPage({ params }: { params: { slug: string }
                 rel="noreferrer"
                 className="btn-ink text-xs"
               >
-                Open Live Site
+                Open Live Production Site
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             )}
-            {project.demoPath && (
-              <Link href={project.demoPath} className="btn-ink text-xs">
-                Open Zero-Login Demo
+            {project.liveDemoUrl && (
+              <a href={withBasePath(project.liveDemoUrl)} className="btn-ink text-xs">
+                Open Live Frontend UI (No Login)
                 <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
+              </a>
             )}
             {project.githubUrl && (
               <a
@@ -83,6 +88,51 @@ export default function ProjectDetailPage({ params }: { params: { slug: string }
             )}
           </div>
         </header>
+
+        {/* Real Built Interface Showcase */}
+        <section className="mt-10 border-b border-rule pb-10">
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+            <p className="section-label">Real Application Interface</p>
+            {previewHref && (
+              <a
+                href={previewHref}
+                target={project.liveUrl ? "_blank" : undefined}
+                rel={project.liveUrl ? "noreferrer" : undefined}
+                className="link-editorial inline-flex items-center gap-1 font-mono text-xs text-ink"
+              >
+                Launch full multi-page UI
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            )}
+          </div>
+
+          <div className="overflow-hidden border border-rule bg-paper-subtle">
+            <div className="flex items-center justify-between border-b border-rule bg-paper px-3.5 py-2 font-mono text-[11px] text-ink-muted">
+              <span>{project.title}</span>
+              <span>{project.demoBadge || project.headlineMetric}</span>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={withBasePath(project.screenshot)}
+              alt={`${project.title} real production user interface`}
+              className="w-full object-cover object-top"
+            />
+          </div>
+
+          {project.secondaryScreenshot && (
+            <div className="mt-5 overflow-hidden border border-rule bg-paper-subtle">
+              <div className="border-b border-rule bg-paper px-3.5 py-2 font-mono text-[11px] text-ink-muted">
+                {project.secondaryScreenshot.caption}
+              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={withBasePath(project.secondaryScreenshot.src)}
+                alt={project.secondaryScreenshot.caption}
+                className="w-full object-cover object-top"
+              />
+            </div>
+          )}
+        </section>
 
         {/* System Architecture */}
         <section className="mt-10">

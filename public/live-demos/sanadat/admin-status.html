@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحالة – لوحة المدير</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f4f6fb;
+            color: #1e2a4a;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: #182235;
+            padding: 0 32px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 12px rgba(0,0,20,.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand { font-size: 1.4rem; font-weight: 800; color: #fff; }
+        .nav-brand span {
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links { display: flex; align-items: center; gap: 16px; }
+        .nav-links a {
+            color: #93a5c4;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 8px;
+            transition: background .2s, color .2s;
+        }
+        .nav-links a:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+        .nav-user { display: flex; align-items: center; gap: 12px; }
+        .nav-user span { color: #c7d2e7; font-weight: 600; font-size: 0.9rem; }
+
+        .btn-logout {
+            background: rgba(239,68,68,.15);
+            color: #fca5a5;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: background .2s;
+        }
+
+        .btn-logout:hover { background: rgba(239,68,68,.28); }
+
+        .main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #4f6ef7;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .back-link:hover { text-decoration: underline; }
+
+        .page-title { font-size: 1.9rem; font-weight: 800; margin-bottom: 6px; }
+        .page-subtitle { color: #6b7280; font-size: 0.9rem; margin-bottom: 32px; }
+
+        /* ── STATS ── */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 16px rgba(60,80,180,.05);
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #4f6ef7, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
+            color: #6b7280;
+            font-weight: 600;
+        }
+
+        /* ── FILTERS ── */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .filter-btn {
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.87rem;
+            color: #4f6ef7;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(60,80,180,.07);
+            transition: background .2s, color .2s;
+        }
+
+        .filter-btn:hover { background: #eef2ff; }
+        .filter-btn.active { background: #4f6ef7; color: #fff; }
+
+        /* ── TABLE CARD ── */
+        .table-card {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 2px 16px rgba(60,80,180,.08);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 36px;
+        }
+
+        table { width: 100%; border-collapse: collapse; min-width: 900px; }
+
+        thead th {
+            background: #f8f9ff;
+            color: #4f6ef7;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 14px 20px;
+            text-align: right;
+            border-bottom: 2px solid #e8ecf5;
+        }
+
+        tbody tr { border-bottom: 1px solid #f0f2f8; transition: background .15s; }
+        tbody tr:last-child { border-bottom: none; }
+        tbody tr:hover { background: #f8f9ff; }
+
+        tbody td {
+            padding: 14px 20px;
+            font-size: 0.92rem;
+            color: #374151;
+            vertical-align: middle;
+        }
+
+        .type-cell {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #374151;
+        }
+
+        .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+
+        .dot-visit      { background: #d97706; }
+        .dot-delivery   { background: #059669; }
+        .dot-receive    { background: #2563eb; }
+        .dot-inspection { background: #7c3aed; }
+
+        .status-cell {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.87rem;
+            color: #6b7280;
+        }
+
+        .status-cell .dot { background: #cbd5e1; }
+        .status-cell.is-done { color: #374151; }
+        .status-cell.is-done .dot { background: #10b981; }
+
+        .actions { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
+
+        .action-link, .action-btn {
+            background: none;
+            border: none;
+            padding: 6px 9px;
+            border-radius: 7px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #5b6478;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background .15s, color .15s;
+        }
+
+        .action-link:hover, .action-btn:hover { background: #f1f3f9; color: #1e2a4a; }
+
+        .alert-success {
+            background: #d1fae5;
+            border: 1px solid #6ee7b7;
+            color: #065f46;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .empty-state {
+            padding: 40px;
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        @media (max-width: 880px) {
+            .stats-row { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                height: auto;
+                padding: 14px;
+                gap: 12px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .stats-row { grid-template-columns: 1fr; gap: 10px; }
+            .main { padding: 0 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-brand">سنداتي | <span>لوحة المدير</span></div>
+    <div class="nav-links">
+        <a href="./index.html">سند جديد</a>
+        <a href="./history.html">سنداتي</a>
+        <a href="./admin-vouchers.html">السندات العامة</a>
+        <a href="./admin-status.html" style="color:#fff; background:rgba(255,255,255,.12);">الحالة</a>
+        <a href="./admin.html">المستخدمين</a>
+    </div>
+    <div class="nav-user">
+        <span>Ammar Al-Saadi</span>
+        <form method="POST" action="http://demo.local/logout" style="display:inline;">
+            <input type="hidden" name="_token" value="EeHCwoz6keq5WfDLv99IRIlMchpu4pt3BygY4x3D" autocomplete="off">            <button type="submit" class="btn-logout">خروج</button>
+        </form>
+    </div>
+</nav>
+
+<div class="main">
+
+    <a href="./admin.html" class="back-link">← العودة للوحة التحكم</a>
+
+    
+    <div class="page-title">الحالة</div>
+    <div class="page-subtitle">تابع السندات التي تم العمل عليها وتلك التي لم يتم العمل عليها بعد</div>
+
+    
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-num">3</div>
+            <div class="stat-label">إجمالي السندات</div>
+        </div>
+        <div class="stat-card done-card">
+            <div class="stat-num">0</div>
+            <div class="stat-label">تم العمل عليها</div>
+        </div>
+        <div class="stat-card pending-card">
+            <div class="stat-num">3</div>
+            <div class="stat-label">لم يتم العمل عليها</div>
+        </div>
+    </div>
+
+    
+    <div class="filters">
+        <a href="http://demo.local/admin/status?filter=all"
+           class="filter-btn active">الكل</a>
+        <a href="http://demo.local/admin/status?filter=done"
+           class="filter-btn ">تم العمل عليها</a>
+        <a href="http://demo.local/admin/status?filter=pending"
+           class="filter-btn ">لم يتم العمل عليها</a>
+    </div>
+
+    <div class="table-card">
+                    <table>
+                <thead>
+                    <tr>
+                        <th>رقم السند</th>
+                        <th>العميل</th>
+                        <th>نوع السند</th>
+                        <th>أنشئ بواسطة</th>
+                        <th>التاريخ</th>
+                        <th>الحالة</th>
+                        <th>إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                                                                    <tr>
+                            <td><strong style="color:#1e2a4a;font-weight:700;">#11003</strong></td>
+                            <td>مستودعات الشرق اللوجستية</td>
+                            <td><span class="type-cell"><span class="dot dot-receive"></span>سند استلام</span></td>
+                            <td>
+                                <div>Ammar Al-Saadi</div>
+                                <div style="font-size:0.75rem; color:#6b7280;">demo@sanadat.local</div>
+                            </td>
+                            <td>
+                                                                    <div>17/12/2026</div>
+                                    <div style="font-size:0.75rem; color:#6b7280;">02:39</div>
+                                                            </td>
+                            <td>
+                                <span class="status-cell ">
+                                    <span class="dot"></span>
+                                    قيد الانتظار
+                                </span>
+                            </td>
+                            <td>
+                                <div class="actions">
+                                    <form method="POST" action="http://demo.local/admin/voucher/3/status">
+                                        <input type="hidden" name="_token" value="EeHCwoz6keq5WfDLv99IRIlMchpu4pt3BygY4x3D" autocomplete="off">                                        <input type="hidden" name="status" value="done">
+                                        <button type="submit" class="action-btn">تم العمل عليها</button>
+                                    </form>
+                                    <a href="./voucher-1.html" class="action-link">عرض</a>
+                                </div>
+                            </td>
+                        </tr>
+                                                                    <tr>
+                            <td><strong style="color:#1e2a4a;font-weight:700;">#11002</strong></td>
+                            <td>مجمع الأعمال الحديث</td>
+                            <td><span class="type-cell"><span class="dot dot-visit"></span>سند صيانة</span></td>
+                            <td>
+                                <div>طارق المنصور</div>
+                                <div style="font-size:0.75rem; color:#6b7280;">engineer@sanadat.local</div>
+                            </td>
+                            <td>
+                                                                    <div>16/12/2026</div>
+                                    <div style="font-size:0.75rem; color:#6b7280;">02:39</div>
+                                                            </td>
+                            <td>
+                                <span class="status-cell ">
+                                    <span class="dot"></span>
+                                    قيد الانتظار
+                                </span>
+                            </td>
+                            <td>
+                                <div class="actions">
+                                    <form method="POST" action="http://demo.local/admin/voucher/2/status">
+                                        <input type="hidden" name="_token" value="EeHCwoz6keq5WfDLv99IRIlMchpu4pt3BygY4x3D" autocomplete="off">                                        <input type="hidden" name="status" value="done">
+                                        <button type="submit" class="action-btn">تم العمل عليها</button>
+                                    </form>
+                                    <a href="./voucher-1.html" class="action-link">عرض</a>
+                                </div>
+                            </td>
+                        </tr>
+                                                                    <tr>
+                            <td><strong style="color:#1e2a4a;font-weight:700;">#11001</strong></td>
+                            <td>شركة الأفق التجارية</td>
+                            <td><span class="type-cell"><span class="dot dot-delivery"></span>سند تسليم</span></td>
+                            <td>
+                                <div>Ammar Al-Saadi</div>
+                                <div style="font-size:0.75rem; color:#6b7280;">demo@sanadat.local</div>
+                            </td>
+                            <td>
+                                                                    <div>15/12/2026</div>
+                                    <div style="font-size:0.75rem; color:#6b7280;">02:39</div>
+                                                            </td>
+                            <td>
+                                <span class="status-cell ">
+                                    <span class="dot"></span>
+                                    قيد الانتظار
+                                </span>
+                            </td>
+                            <td>
+                                <div class="actions">
+                                    <form method="POST" action="http://demo.local/admin/voucher/1/status">
+                                        <input type="hidden" name="_token" value="EeHCwoz6keq5WfDLv99IRIlMchpu4pt3BygY4x3D" autocomplete="off">                                        <input type="hidden" name="status" value="done">
+                                        <button type="submit" class="action-btn">تم العمل عليها</button>
+                                    </form>
+                                    <a href="./voucher-1.html" class="action-link">عرض</a>
+                                </div>
+                            </td>
+                        </tr>
+                                    </tbody>
+            </table>
+            </div>
+</div>
+
+<style>
+  #aa-demo-bar { position: fixed; bottom: 14px; left: 14px; z-index: 99999; display: flex; align-items: center; gap: 10px; background: #141413; color: #FAF9F6; padding: 8px 14px; border-radius: 999px; font-family: system-ui, -apple-system, sans-serif; font-size: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.22); direction: ltr; }
+  #aa-demo-bar a { color: #FAF9F6; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+  #aa-demo-toast { position: fixed; bottom: 58px; left: 14px; z-index: 99999; background: #141413; color: #FAF9F6; padding: 10px 14px; border-radius: 10px; font-size: 12px; display: none; font-family: system-ui, sans-serif; direction: ltr; }
+</style>
+<div id="aa-demo-bar">
+  <a href="../../projects/sanadat-arabic-voucher-task-platform">← Portfolio</a>
+  <span style="opacity:.6">·</span>
+  <span>Sanadat Real UI Preview (Sample Data)</span>
+  <span style="opacity:.6">·</span>
+  <span style="opacity:.8">© 2026 Ammar Al-Saadi</span>
+</div>
+<div id="aa-demo-toast"></div>
+<script>
+document.addEventListener('submit', function(e) {
+  var form = e.target;
+  if (!form || (form.method && form.method.toLowerCase() === 'get')) return;
+  e.preventDefault();
+  var t = document.getElementById('aa-demo-toast');
+  if (t) {
+    t.textContent = 'Interactive Frontend Preview — PDF generation & DB writes run on the full Laravel 13 backend (github.com/AmmarAl-saadi/Sanadat).';
+    t.style.display = 'block';
+    clearTimeout(window.__aaT);
+    window.__aaT = setTimeout(function(){ t.style.display = 'none'; }, 3500);
+  }
+});
+</script>
+<script>if(location.search.indexOf('shot=1')!==-1){var _b=document.getElementById('aa-demo-bar');if(_b)_b.style.display='none';}</script>
+</body>
+</html>
