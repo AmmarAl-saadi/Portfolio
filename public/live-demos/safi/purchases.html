@@ -167,7 +167,7 @@
                     </div>
                 </a>
 
-                <form method="POST" action="http://demo.local/logout" style="margin:0;display:flex">
+                <form method="POST" action="#demo-preview" style="margin:0;display:flex">
                     <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                    <button type="submit" class="btn-logout" title="تسجيل الخروج" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#ffffff;cursor:pointer;padding:7px;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:all 0.2s ease" onmouseover="this.style.background='rgba(239,68,68,0.85)';this.style.borderColor='transparent'" onmouseout="this.style.background='rgba(255,255,255,0.12)';this.style.borderColor='rgba(255,255,255,0.2)'">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                     </button>
@@ -199,10 +199,10 @@
                 <div class="flex items-center gap-2 md:gap-4">
                     <!-- Language switcher -->
                     <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200 text-xs font-semibold">
-                        <a href="http://demo.local/locale/ar" class="px-2.5 md:px-3 py-1 rounded-lg transition bg-[#0b5497] text-white shadow-sm font-bold">
+                        <a href="#demo-preview" data-demo-preview="/locale/ar" class="px-2.5 md:px-3 py-1 rounded-lg transition bg-[#0b5497] text-white shadow-sm font-bold">
                             عربي
                         </a>
-                        <a href="http://demo.local/locale/en" class="px-2.5 md:px-3 py-1 rounded-lg transition text-slate-600 hover:text-slate-900">
+                        <a href="#demo-preview" data-demo-preview="/locale/en" class="px-2.5 md:px-3 py-1 rounded-lg transition text-slate-600 hover:text-slate-900">
                             English
                         </a>
                     </div>
@@ -287,7 +287,7 @@
 
         <!-- Exact ERP Invoice Form Card -->
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 text-slate-800">
-            <form id="purchase-invoice-form" method="POST" action="http://demo.local/purchases/bulk-store" class="space-y-6">
+            <form id="purchase-invoice-form" method="POST" action="#demo-preview" class="space-y-6">
                 <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">
                 <!-- Bill To & Representative Section -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl">
@@ -295,7 +295,7 @@
                     <div class="space-y-3.5">
                         <div class="flex items-center gap-3">
                             <span class="text-sm font-bold text-slate-700">بيانات المورد (فاتورة الشراء)</span>
-                            <a href="http://demo.local/parties/create" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold text-white bg-[#00bcd4] hover:bg-[#00acc1] transition shadow-xs">
+                            <a href="#demo-preview" data-demo-preview="/parties/create" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold text-white bg-[#00bcd4] hover:bg-[#00acc1] transition shadow-xs">
                                 <span>+</span>
                                 <span>إضافة مورد / عميل</span>
                             </a>
@@ -522,7 +522,7 @@
             </div>
         </div>
 
-        <form method="GET" action="http://demo.local/purchases" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-7 gap-3 items-end">
+        <form method="GET" action="#demo-preview" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-7 gap-3 items-end">
             <div class="relative" x-data="{ filterSearchQuery: '', filterOpen: false }" @click.away="filterOpen = false">
                 <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">بحث...</label>
                 <input type="text" name="search" x-model="filterSearchQuery" @focus="filterOpen = true" @input="filterOpen = true" placeholder="اسم القطعة / الصنف..." autocomplete="off" class="w-full text-xs rounded-xl border-slate-300 bg-white focus:border-[#0b5497] focus:ring-[#0b5497]" />
@@ -629,12 +629,12 @@
                                 
                                                             </td>
                             <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
-                                                                    <a href="http://demo.local/parties/1" class="hover:text-[#0b5497] hover:underline">
+                                                                    <a href="#demo-preview" data-demo-preview="/parties/1" class="hover:text-[#0b5497] hover:underline">
                                         شركة الأفق للاستيراد (أحمد التميمي)
                                     </a>
                                                                                             </td>
                             <td class="px-2.5 py-3 text-xs whitespace-nowrap">
-                                                                                                                                                <a href="http://demo.local/parties/5" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
+                                                                                                                                                <a href="#demo-preview" data-demo-preview="/parties/5" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
                                             محمود العبداللات
                                         </a>
                                                                                                                                     </td>
@@ -672,18 +672,18 @@
                             </td>
                             <td class="px-2.5 py-3 text-center whitespace-nowrap">
                                 <div class="flex flex-col items-center justify-center gap-1 py-0.5">
-                                    <a href="http://demo.local/purchases/1" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                    <a href="#demo-preview" data-demo-preview="/purchases/1" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
                                         عرض الفاتورة
                                     </a>
 
                                     
                                     
                                     <div class="flex items-center justify-center gap-1.5 mt-0.5">
-                                                                                    <a href="http://demo.local/purchases/1/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                                                    <a href="#demo-preview" data-demo-preview="/purchases/1/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                             </a>
                                         
-                                        <form method="POST" action="http://demo.local/purchases/1/invoice" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
+                                        <form method="POST" action="#demo-preview" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
                                             <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                             </button>
@@ -707,7 +707,7 @@
                                 
                                                             </td>
                             <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
-                                                                    <a href="http://demo.local/parties/3" class="hover:text-[#0b5497] hover:underline">
+                                                                    <a href="#demo-preview" data-demo-preview="/parties/3" class="hover:text-[#0b5497] hover:underline">
                                         شركة الرؤية الحديثة (طارق القواسمي)
                                     </a>
                                                                                             </td>
@@ -745,7 +745,7 @@
                             </td>
                             <td class="px-2.5 py-3 text-center whitespace-nowrap">
                                 <div class="flex flex-col items-center justify-center gap-1 py-0.5">
-                                    <a href="http://demo.local/purchases/43" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                    <a href="#demo-preview" data-demo-preview="/purchases/43" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
                                         عرض الفاتورة
                                     </a>
 
@@ -753,18 +753,18 @@
                                             بيع هذه القطعة
                                         </a>
                                     
-                                                                            <form method="POST" action="http://demo.local/purchases/43/done" class="w-full max-w-[115px]">
+                                                                            <form method="POST" action="#demo-preview" class="w-full max-w-[115px]">
                                             <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="PATCH">                                            <button type="submit" class="w-full text-center px-2 py-1 border border-emerald-600 text-emerald-700 hover:bg-emerald-50 rounded-lg text-[10.5px] font-bold transition whitespace-nowrap" title="تحديد كمكتمل">
                                                 تحديد كمكتمل
                                             </button>
                                         </form>
                                     
                                     <div class="flex items-center justify-center gap-1.5 mt-0.5">
-                                                                                    <a href="http://demo.local/purchases/43/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                                                    <a href="#demo-preview" data-demo-preview="/purchases/43/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                             </a>
                                         
-                                        <form method="POST" action="http://demo.local/purchases/43/invoice" onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذا السجل؟ لا يمكن التراجع عن هذا الإجراء.')" class="inline-block">
+                                        <form method="POST" action="#demo-preview" onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذا السجل؟ لا يمكن التراجع عن هذا الإجراء.')" class="inline-block">
                                             <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                             </button>
@@ -788,12 +788,12 @@
                                 
                                                             </td>
                             <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
-                                                                    <a href="http://demo.local/parties/1" class="hover:text-[#0b5497] hover:underline">
+                                                                    <a href="#demo-preview" data-demo-preview="/parties/1" class="hover:text-[#0b5497] hover:underline">
                                         شركة الأفق للاستيراد (أحمد التميمي)
                                     </a>
                                                                                             </td>
                             <td class="px-2.5 py-3 text-xs whitespace-nowrap">
-                                                                                                                                                <a href="http://demo.local/parties/9" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
+                                                                                                                                                <a href="#demo-preview" data-demo-preview="/parties/9" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
                                             رائد الزعبي
                                         </a>
                                                                                                                                     </td>
@@ -831,23 +831,23 @@
                             </td>
                             <td class="px-2.5 py-3 text-center whitespace-nowrap">
                                 <div class="flex flex-col items-center justify-center gap-1 py-0.5">
-                                    <a href="http://demo.local/purchases/29" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                    <a href="#demo-preview" data-demo-preview="/purchases/29" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
                                         عرض الفاتورة
                                     </a>
 
                                     
-                                                                            <form method="POST" action="http://demo.local/purchases/29/done" class="w-full max-w-[115px]">
+                                                                            <form method="POST" action="#demo-preview" class="w-full max-w-[115px]">
                                             <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="PATCH">                                            <button type="submit" class="w-full text-center px-2 py-1 border border-emerald-600 text-emerald-700 hover:bg-emerald-50 rounded-lg text-[10.5px] font-bold transition whitespace-nowrap" title="تحديد كمكتمل">
                                                 تحديد كمكتمل
                                             </button>
                                         </form>
                                     
                                     <div class="flex items-center justify-center gap-1.5 mt-0.5">
-                                                                                    <a href="http://demo.local/purchases/29/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                                                    <a href="#demo-preview" data-demo-preview="/purchases/29/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                             </a>
                                         
-                                        <form method="POST" action="http://demo.local/purchases/29/invoice" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
+                                        <form method="POST" action="#demo-preview" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
                                             <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                             </button>
@@ -871,12 +871,12 @@
                                 
                                                             </td>
                             <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
-                                                                    <a href="http://demo.local/parties/3" class="hover:text-[#0b5497] hover:underline">
+                                                                    <a href="#demo-preview" data-demo-preview="/parties/3" class="hover:text-[#0b5497] hover:underline">
                                         شركة الرؤية الحديثة (طارق القواسمي)
                                     </a>
                                                                                             </td>
                             <td class="px-2.5 py-3 text-xs whitespace-nowrap">
-                                                                                                                                                <a href="http://demo.local/parties/7" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
+                                                                                                                                                <a href="#demo-preview" data-demo-preview="/parties/7" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
                                             يزن الحنيطي
                                         </a>
                                                                                                                                     </td>
@@ -914,23 +914,23 @@
                             </td>
                             <td class="px-2.5 py-3 text-center whitespace-nowrap">
                                 <div class="flex flex-col items-center justify-center gap-1 py-0.5">
-                                    <a href="http://demo.local/purchases/15" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                    <a href="#demo-preview" data-demo-preview="/purchases/15" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
                                         عرض الفاتورة
                                     </a>
 
                                     
-                                                                            <form method="POST" action="http://demo.local/purchases/15/done" class="w-full max-w-[115px]">
+                                                                            <form method="POST" action="#demo-preview" class="w-full max-w-[115px]">
                                             <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="PATCH">                                            <button type="submit" class="w-full text-center px-2 py-1 border border-emerald-600 text-emerald-700 hover:bg-emerald-50 rounded-lg text-[10.5px] font-bold transition whitespace-nowrap" title="تحديد كمكتمل">
                                                 تحديد كمكتمل
                                             </button>
                                         </form>
                                     
                                     <div class="flex items-center justify-center gap-1.5 mt-0.5">
-                                                                                    <a href="http://demo.local/purchases/15/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                                                    <a href="#demo-preview" data-demo-preview="/purchases/15/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                             </a>
                                         
-                                        <form method="POST" action="http://demo.local/purchases/15/invoice" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
+                                        <form method="POST" action="#demo-preview" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
                                             <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                             </button>
@@ -954,12 +954,12 @@
                                 
                                                             </td>
                             <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
-                                                                    <a href="http://demo.local/parties/4" class="hover:text-[#0b5497] hover:underline">
+                                                                    <a href="#demo-preview" data-demo-preview="/parties/4" class="hover:text-[#0b5497] hover:underline">
                                         مؤسسة النجم الفضي (عمر النجار)
                                     </a>
                                                                                             </td>
                             <td class="px-2.5 py-3 text-xs whitespace-nowrap">
-                                                                                                                                                <a href="http://demo.local/parties/6" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
+                                                                                                                                                <a href="#demo-preview" data-demo-preview="/parties/6" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
                                             سامر الخطيب
                                         </a>
                                                                                                                                     </td>
@@ -997,18 +997,18 @@
                             </td>
                             <td class="px-2.5 py-3 text-center whitespace-nowrap">
                                 <div class="flex flex-col items-center justify-center gap-1 py-0.5">
-                                    <a href="http://demo.local/purchases/44" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                    <a href="#demo-preview" data-demo-preview="/purchases/44" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
                                         عرض الفاتورة
                                     </a>
 
                                     
                                     
                                     <div class="flex items-center justify-center gap-1.5 mt-0.5">
-                                                                                    <a href="http://demo.local/purchases/44/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                                                    <a href="#demo-preview" data-demo-preview="/purchases/44/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                             </a>
                                         
-                                        <form method="POST" action="http://demo.local/purchases/44/invoice" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
+                                        <form method="POST" action="#demo-preview" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
                                             <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                             </button>
@@ -1032,12 +1032,12 @@
                                 
                                                             </td>
                             <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
-                                                                    <a href="http://demo.local/parties/2" class="hover:text-[#0b5497] hover:underline">
+                                                                    <a href="#demo-preview" data-demo-preview="/parties/2" class="hover:text-[#0b5497] hover:underline">
                                         مؤسسة الشروق للتجارة (خالد المصري)
                                     </a>
                                                                                             </td>
                             <td class="px-2.5 py-3 text-xs whitespace-nowrap">
-                                                                                                                                                <a href="http://demo.local/parties/10" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
+                                                                                                                                                <a href="#demo-preview" data-demo-preview="/parties/10" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
                                             معاذ الكردي
                                         </a>
                                                                                                                                     </td>
@@ -1075,18 +1075,18 @@
                             </td>
                             <td class="px-2.5 py-3 text-center whitespace-nowrap">
                                 <div class="flex flex-col items-center justify-center gap-1 py-0.5">
-                                    <a href="http://demo.local/purchases/30" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                    <a href="#demo-preview" data-demo-preview="/purchases/30" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
                                         عرض الفاتورة
                                     </a>
 
                                     
                                     
                                     <div class="flex items-center justify-center gap-1.5 mt-0.5">
-                                                                                    <a href="http://demo.local/purchases/30/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                                                    <a href="#demo-preview" data-demo-preview="/purchases/30/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                             </a>
                                         
-                                        <form method="POST" action="http://demo.local/purchases/30/invoice" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
+                                        <form method="POST" action="#demo-preview" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
                                             <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                             </button>
@@ -1110,7 +1110,7 @@
                                 
                                                             </td>
                             <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
-                                                                    <a href="http://demo.local/parties/4" class="hover:text-[#0b5497] hover:underline">
+                                                                    <a href="#demo-preview" data-demo-preview="/parties/4" class="hover:text-[#0b5497] hover:underline">
                                         مؤسسة النجم الفضي (عمر النجار)
                                     </a>
                                                                                             </td>
@@ -1148,7 +1148,7 @@
                             </td>
                             <td class="px-2.5 py-3 text-center whitespace-nowrap">
                                 <div class="flex flex-col items-center justify-center gap-1 py-0.5">
-                                    <a href="http://demo.local/purchases/16" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                    <a href="#demo-preview" data-demo-preview="/purchases/16" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
                                         عرض الفاتورة
                                     </a>
 
@@ -1158,11 +1158,11 @@
                                     
                                     
                                     <div class="flex items-center justify-center gap-1.5 mt-0.5">
-                                                                                    <a href="http://demo.local/purchases/16/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                                                    <a href="#demo-preview" data-demo-preview="/purchases/16/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                             </a>
                                         
-                                        <form method="POST" action="http://demo.local/purchases/16/invoice" onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذا السجل؟ لا يمكن التراجع عن هذا الإجراء.')" class="inline-block">
+                                        <form method="POST" action="#demo-preview" onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذا السجل؟ لا يمكن التراجع عن هذا الإجراء.')" class="inline-block">
                                             <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                             </button>
@@ -1186,12 +1186,12 @@
                                 
                                                             </td>
                             <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
-                                                                    <a href="http://demo.local/parties/2" class="hover:text-[#0b5497] hover:underline">
+                                                                    <a href="#demo-preview" data-demo-preview="/parties/2" class="hover:text-[#0b5497] hover:underline">
                                         مؤسسة الشروق للتجارة (خالد المصري)
                                     </a>
                                                                                             </td>
                             <td class="px-2.5 py-3 text-xs whitespace-nowrap">
-                                                                                                                                                <a href="http://demo.local/parties/6" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
+                                                                                                                                                <a href="#demo-preview" data-demo-preview="/parties/6" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
                                             سامر الخطيب
                                         </a>
                                                                                                                                     </td>
@@ -1229,18 +1229,18 @@
                             </td>
                             <td class="px-2.5 py-3 text-center whitespace-nowrap">
                                 <div class="flex flex-col items-center justify-center gap-1 py-0.5">
-                                    <a href="http://demo.local/purchases/2" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                    <a href="#demo-preview" data-demo-preview="/purchases/2" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
                                         عرض الفاتورة
                                     </a>
 
                                     
                                     
                                     <div class="flex items-center justify-center gap-1.5 mt-0.5">
-                                                                                    <a href="http://demo.local/purchases/2/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                                                    <a href="#demo-preview" data-demo-preview="/purchases/2/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                             </a>
                                         
-                                        <form method="POST" action="http://demo.local/purchases/2/invoice" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
+                                        <form method="POST" action="#demo-preview" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
                                             <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                             </button>
@@ -1264,12 +1264,12 @@
                                 
                                                             </td>
                             <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
-                                                                    <a href="http://demo.local/parties/1" class="hover:text-[#0b5497] hover:underline">
+                                                                    <a href="#demo-preview" data-demo-preview="/parties/1" class="hover:text-[#0b5497] hover:underline">
                                         شركة الأفق للاستيراد (أحمد التميمي)
                                     </a>
                                                                                             </td>
                             <td class="px-2.5 py-3 text-xs whitespace-nowrap">
-                                                                                                                                                <a href="http://demo.local/parties/7" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
+                                                                                                                                                <a href="#demo-preview" data-demo-preview="/parties/7" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
                                             يزن الحنيطي
                                         </a>
                                                                                                                                     </td>
@@ -1307,18 +1307,18 @@
                             </td>
                             <td class="px-2.5 py-3 text-center whitespace-nowrap">
                                 <div class="flex flex-col items-center justify-center gap-1 py-0.5">
-                                    <a href="http://demo.local/purchases/45" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                    <a href="#demo-preview" data-demo-preview="/purchases/45" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
                                         عرض الفاتورة
                                     </a>
 
                                     
                                     
                                     <div class="flex items-center justify-center gap-1.5 mt-0.5">
-                                                                                    <a href="http://demo.local/purchases/45/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                                                    <a href="#demo-preview" data-demo-preview="/purchases/45/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                             </a>
                                         
-                                        <form method="POST" action="http://demo.local/purchases/45/invoice" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
+                                        <form method="POST" action="#demo-preview" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
                                             <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                             </button>
@@ -1342,7 +1342,7 @@
                                 
                                                             </td>
                             <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
-                                                                    <a href="http://demo.local/parties/3" class="hover:text-[#0b5497] hover:underline">
+                                                                    <a href="#demo-preview" data-demo-preview="/parties/3" class="hover:text-[#0b5497] hover:underline">
                                         شركة الرؤية الحديثة (طارق القواسمي)
                                     </a>
                                                                                             </td>
@@ -1380,7 +1380,7 @@
                             </td>
                             <td class="px-2.5 py-3 text-center whitespace-nowrap">
                                 <div class="flex flex-col items-center justify-center gap-1 py-0.5">
-                                    <a href="http://demo.local/purchases/31" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                    <a href="#demo-preview" data-demo-preview="/purchases/31" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
                                         عرض الفاتورة
                                     </a>
 
@@ -1390,11 +1390,11 @@
                                     
                                     
                                     <div class="flex items-center justify-center gap-1.5 mt-0.5">
-                                                                                    <a href="http://demo.local/purchases/31/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                                                    <a href="#demo-preview" data-demo-preview="/purchases/31/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                             </a>
                                         
-                                        <form method="POST" action="http://demo.local/purchases/31/invoice" onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذا السجل؟ لا يمكن التراجع عن هذا الإجراء.')" class="inline-block">
+                                        <form method="POST" action="#demo-preview" onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذا السجل؟ لا يمكن التراجع عن هذا الإجراء.')" class="inline-block">
                                             <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                             </button>
@@ -1418,12 +1418,12 @@
                                 
                                                             </td>
                             <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
-                                                                    <a href="http://demo.local/parties/1" class="hover:text-[#0b5497] hover:underline">
+                                                                    <a href="#demo-preview" data-demo-preview="/parties/1" class="hover:text-[#0b5497] hover:underline">
                                         شركة الأفق للاستيراد (أحمد التميمي)
                                     </a>
                                                                                             </td>
                             <td class="px-2.5 py-3 text-xs whitespace-nowrap">
-                                                                                                                                                <a href="http://demo.local/parties/9" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
+                                                                                                                                                <a href="#demo-preview" data-demo-preview="/parties/9" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
                                             رائد الزعبي
                                         </a>
                                                                                                                                     </td>
@@ -1461,18 +1461,18 @@
                             </td>
                             <td class="px-2.5 py-3 text-center whitespace-nowrap">
                                 <div class="flex flex-col items-center justify-center gap-1 py-0.5">
-                                    <a href="http://demo.local/purchases/17" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                    <a href="#demo-preview" data-demo-preview="/purchases/17" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
                                         عرض الفاتورة
                                     </a>
 
                                     
                                     
                                     <div class="flex items-center justify-center gap-1.5 mt-0.5">
-                                                                                    <a href="http://demo.local/purchases/17/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                                                    <a href="#demo-preview" data-demo-preview="/purchases/17/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                             </a>
                                         
-                                        <form method="POST" action="http://demo.local/purchases/17/invoice" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
+                                        <form method="POST" action="#demo-preview" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
                                             <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                             </button>
@@ -1496,12 +1496,12 @@
                                 
                                                             </td>
                             <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
-                                                                    <a href="http://demo.local/parties/3" class="hover:text-[#0b5497] hover:underline">
+                                                                    <a href="#demo-preview" data-demo-preview="/parties/3" class="hover:text-[#0b5497] hover:underline">
                                         شركة الرؤية الحديثة (طارق القواسمي)
                                     </a>
                                                                                             </td>
                             <td class="px-2.5 py-3 text-xs whitespace-nowrap">
-                                                                                                                                                <a href="http://demo.local/parties/7" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
+                                                                                                                                                <a href="#demo-preview" data-demo-preview="/parties/7" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
                                             يزن الحنيطي
                                         </a>
                                                                                                                                     </td>
@@ -1539,18 +1539,18 @@
                             </td>
                             <td class="px-2.5 py-3 text-center whitespace-nowrap">
                                 <div class="flex flex-col items-center justify-center gap-1 py-0.5">
-                                    <a href="http://demo.local/purchases/3" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                    <a href="#demo-preview" data-demo-preview="/purchases/3" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
                                         عرض الفاتورة
                                     </a>
 
                                     
                                     
                                     <div class="flex items-center justify-center gap-1.5 mt-0.5">
-                                                                                    <a href="http://demo.local/purchases/3/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                                                    <a href="#demo-preview" data-demo-preview="/purchases/3/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                             </a>
                                         
-                                        <form method="POST" action="http://demo.local/purchases/3/invoice" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
+                                        <form method="POST" action="#demo-preview" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
                                             <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                             </button>
@@ -1574,7 +1574,7 @@
                                 
                                                             </td>
                             <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
-                                                                    <a href="http://demo.local/parties/2" class="hover:text-[#0b5497] hover:underline">
+                                                                    <a href="#demo-preview" data-demo-preview="/parties/2" class="hover:text-[#0b5497] hover:underline">
                                         مؤسسة الشروق للتجارة (خالد المصري)
                                     </a>
                                                                                             </td>
@@ -1612,7 +1612,7 @@
                             </td>
                             <td class="px-2.5 py-3 text-center whitespace-nowrap">
                                 <div class="flex flex-col items-center justify-center gap-1 py-0.5">
-                                    <a href="http://demo.local/purchases/46" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                    <a href="#demo-preview" data-demo-preview="/purchases/46" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
                                         عرض الفاتورة
                                     </a>
 
@@ -1622,11 +1622,11 @@
                                     
                                     
                                     <div class="flex items-center justify-center gap-1.5 mt-0.5">
-                                                                                    <a href="http://demo.local/purchases/46/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                                                    <a href="#demo-preview" data-demo-preview="/purchases/46/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                             </a>
                                         
-                                        <form method="POST" action="http://demo.local/purchases/46/invoice" onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذا السجل؟ لا يمكن التراجع عن هذا الإجراء.')" class="inline-block">
+                                        <form method="POST" action="#demo-preview" onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذا السجل؟ لا يمكن التراجع عن هذا الإجراء.')" class="inline-block">
                                             <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                             </button>
@@ -1650,12 +1650,12 @@
                                 
                                                             </td>
                             <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
-                                                                    <a href="http://demo.local/parties/4" class="hover:text-[#0b5497] hover:underline">
+                                                                    <a href="#demo-preview" data-demo-preview="/parties/4" class="hover:text-[#0b5497] hover:underline">
                                         مؤسسة النجم الفضي (عمر النجار)
                                     </a>
                                                                                             </td>
                             <td class="px-2.5 py-3 text-xs whitespace-nowrap">
-                                                                                                                                                <a href="http://demo.local/parties/6" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
+                                                                                                                                                <a href="#demo-preview" data-demo-preview="/parties/6" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
                                             سامر الخطيب
                                         </a>
                                                                                                                                     </td>
@@ -1693,18 +1693,18 @@
                             </td>
                             <td class="px-2.5 py-3 text-center whitespace-nowrap">
                                 <div class="flex flex-col items-center justify-center gap-1 py-0.5">
-                                    <a href="http://demo.local/purchases/32" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                    <a href="#demo-preview" data-demo-preview="/purchases/32" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
                                         عرض الفاتورة
                                     </a>
 
                                     
                                     
                                     <div class="flex items-center justify-center gap-1.5 mt-0.5">
-                                                                                    <a href="http://demo.local/purchases/32/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                                                    <a href="#demo-preview" data-demo-preview="/purchases/32/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                             </a>
                                         
-                                        <form method="POST" action="http://demo.local/purchases/32/invoice" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
+                                        <form method="POST" action="#demo-preview" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
                                             <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                             </button>
@@ -1728,12 +1728,12 @@
                                 
                                                             </td>
                             <td class="px-2.5 py-3 text-xs font-semibold text-slate-800">
-                                                                    <a href="http://demo.local/parties/2" class="hover:text-[#0b5497] hover:underline">
+                                                                    <a href="#demo-preview" data-demo-preview="/parties/2" class="hover:text-[#0b5497] hover:underline">
                                         مؤسسة الشروق للتجارة (خالد المصري)
                                     </a>
                                                                                             </td>
                             <td class="px-2.5 py-3 text-xs whitespace-nowrap">
-                                                                                                                                                <a href="http://demo.local/parties/10" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
+                                                                                                                                                <a href="#demo-preview" data-demo-preview="/parties/10" class="font-semibold text-slate-800 hover:text-[#0b5497] hover:underline">
                                             معاذ الكردي
                                         </a>
                                                                                                                                     </td>
@@ -1771,18 +1771,18 @@
                             </td>
                             <td class="px-2.5 py-3 text-center whitespace-nowrap">
                                 <div class="flex flex-col items-center justify-center gap-1 py-0.5">
-                                    <a href="http://demo.local/purchases/18" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
+                                    <a href="#demo-preview" data-demo-preview="/purchases/18" class="w-full max-w-[115px] text-center px-2 py-1 bg-[#0b5497] hover:bg-[#073b6b] text-white rounded-lg text-[10.5px] font-bold shadow-sm transition whitespace-nowrap">
                                         عرض الفاتورة
                                     </a>
 
                                     
                                     
                                     <div class="flex items-center justify-center gap-1.5 mt-0.5">
-                                                                                    <a href="http://demo.local/purchases/18/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
+                                                                                    <a href="#demo-preview" data-demo-preview="/purchases/18/edit" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="تعديل">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                             </a>
                                         
-                                        <form method="POST" action="http://demo.local/purchases/18/invoice" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
+                                        <form method="POST" action="#demo-preview" onsubmit="return confirm('تنبيه: هذه القطعة تم بيعها، حذفها سيؤدي أيضاً إلى حذف سجل البيع المرتبط بها تلقائياً. هل أنت متأكد؟')" class="inline-block">
                                             <input type="hidden" name="_token" value="d1yWO2cjlBMg3cBpSayQaPy9KxgdHkmHNajXj1mM" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1 text-slate-400 hover:text-rose-700 rounded hover:bg-slate-100 transition" title="حذف">
                                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                             </button>
@@ -1915,6 +1915,40 @@ document.addEventListener('submit', function(e) {
 });
 </script>
 <script>if(location.search.indexOf('shot=1')!==-1){var _b=document.getElementById('aa-demo-bar');if(_b)_b.style.display='none';}</script>
+<script>
+(function(){
+  function showDemoNotice(msg){
+    var t = document.getElementById('aa-demo-toast');
+    if(!t){
+      t = document.createElement('div');
+      t.id = 'aa-demo-toast';
+      t.style.cssText = 'position:fixed;bottom:58px;left:14px;z-index:999999;background:#141413;color:#FAF9F6;padding:10px 14px;border-radius:10px;font-size:12px;font-family:system-ui,-apple-system,sans-serif;direction:ltr;max-width:420px;box-shadow:0 8px 24px rgba(0,0,0,.3);';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.display = 'block';
+    clearTimeout(window.__aaDemoTimer);
+    window.__aaDemoTimer = setTimeout(function(){ t.style.display = 'none'; }, 3500);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[data-demo-preview]') : null;
+    if(!a) return;
+    e.preventDefault();
+    var act = a.getAttribute('data-demo-preview') || 'This action';
+    showDemoNotice('Live Frontend Preview — "' + act + '" runs on the full backend server (github.com/AmmarAl-saadi/Safi).');
+  }, true);
+  document.addEventListener('submit', function(e){
+    var form = e.target;
+    if(!form) return;
+    var action = (form.getAttribute('action') || '');
+    var method = (form.getAttribute('method') || 'get').toLowerCase();
+    if(method !== 'get' || action.indexOf('demo.local') !== -1 || action.indexOf('localhost') !== -1 || action.startsWith('/')){
+      e.preventDefault();
+      showDemoNotice('Live Frontend Preview — Form submissions & database writes run on the full backend server (github.com/AmmarAl-saadi/Safi).');
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
 

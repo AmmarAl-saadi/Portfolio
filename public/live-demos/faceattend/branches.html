@@ -87,7 +87,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
                 Reception Gallery
             </a>
-            <a href="./employees.html" class="nav-item ">
+            <a href="./unknown-faces.html" class="nav-item ">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/><line x1="18" y1="3" x2="18" y2="9"/><line x1="15" y1="6" x2="21" y2="6"/></svg>
                 Unknown Faces
             </a>
@@ -96,7 +96,7 @@
         
         <div class="nav-section">
             <span class="nav-label">Administration</span>
-            <a href="./settings.html" class="nav-item ">
+            <a href="./users.html" class="nav-item ">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 Staff Accounts
             </a>
@@ -139,7 +139,7 @@
                     <span class="user-name-text">Ammar Al-Saadi</span>
                     <span class="user-role-text">Administrator</span>
                 </div>
-                <form method="POST" action="/logout" style="margin-left:4px">
+                <form method="POST" action="#demo-preview" style="margin-left:4px">
                     <button type="submit" class="btn-logout" title="Logout">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                     </button>
@@ -185,7 +185,7 @@
                     <td><span class="badge badge-checkin">5 Assigned</span></td>
                     <td><span class="badge" style="background:rgba(16,185,129,0.15);color:#10b981">Active</span></td>
                     <td>
-                        <form method="POST" action="/branches/1/delete" onsubmit="return confirm('Delete this branch?')">
+                        <form method="POST" action="#demo-preview" onsubmit="return confirm('Delete this branch?')">
                             <button type="submit" class="btn btn-danger btn-sm">Delete</button>
                         </form>
                     </td>
@@ -203,7 +203,7 @@
             <h3 style="font-size:1.1rem;font-weight:700;color:var(--text-primary)">Add New Branch</h3>
             <button type="button" onclick="document.getElementById('newBranchModal').style.display='none'" style="background:none;border:none;color:var(--text-muted);font-size:1.2rem;cursor:pointer">✕</button>
         </div>
-        <form method="POST" action="/branches">
+        <form method="POST" action="#demo-preview">
             <div class="form-group" style="margin-bottom:14px">
                 <label class="form-label">Branch / Company Name</label>
                 <input type="text" name="name" class="form-control" placeholder="e.g. Headquarters" required>
@@ -297,5 +297,39 @@
 </div>
 
 <script>if(location.search.indexOf('shot=1')!==-1){var _b=document.getElementById('aa-demo-bar');if(_b)_b.style.display='none';}</script>
+<script>
+(function(){
+  function showDemoNotice(msg){
+    var t = document.getElementById('aa-demo-toast');
+    if(!t){
+      t = document.createElement('div');
+      t.id = 'aa-demo-toast';
+      t.style.cssText = 'position:fixed;bottom:58px;left:14px;z-index:999999;background:#141413;color:#FAF9F6;padding:10px 14px;border-radius:10px;font-size:12px;font-family:system-ui,-apple-system,sans-serif;direction:ltr;max-width:420px;box-shadow:0 8px 24px rgba(0,0,0,.3);';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.display = 'block';
+    clearTimeout(window.__aaDemoTimer);
+    window.__aaDemoTimer = setTimeout(function(){ t.style.display = 'none'; }, 3500);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[data-demo-preview]') : null;
+    if(!a) return;
+    e.preventDefault();
+    var act = a.getAttribute('data-demo-preview') || 'This action';
+    showDemoNotice('Live Frontend Preview — "' + act + '" runs on the full backend server (github.com/AmmarAl-saadi/FaceAttend-AI).');
+  }, true);
+  document.addEventListener('submit', function(e){
+    var form = e.target;
+    if(!form) return;
+    var action = (form.getAttribute('action') || '');
+    var method = (form.getAttribute('method') || 'get').toLowerCase();
+    if(method !== 'get' || action.indexOf('demo.local') !== -1 || action.indexOf('localhost') !== -1 || action.startsWith('/')){
+      e.preventDefault();
+      showDemoNotice('Live Frontend Preview — Form submissions & database writes run on the full backend server (github.com/AmmarAl-saadi/FaceAttend-AI).');
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

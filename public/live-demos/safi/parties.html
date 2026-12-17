@@ -167,7 +167,7 @@
                     </div>
                 </a>
 
-                <form method="POST" action="http://demo.local/logout" style="margin:0;display:flex">
+                <form method="POST" action="#demo-preview" style="margin:0;display:flex">
                     <input type="hidden" name="_token" value="zN3jonipOfY8P1z3UmdT7eBbSgepVFFDQagClnHN" autocomplete="off">                    <button type="submit" class="btn-logout" title="تسجيل الخروج" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#ffffff;cursor:pointer;padding:7px;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:all 0.2s ease" onmouseover="this.style.background='rgba(239,68,68,0.85)';this.style.borderColor='transparent'" onmouseout="this.style.background='rgba(255,255,255,0.12)';this.style.borderColor='rgba(255,255,255,0.2)'">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                     </button>
@@ -199,10 +199,10 @@
                 <div class="flex items-center gap-2 md:gap-4">
                     <!-- Language switcher -->
                     <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200 text-xs font-semibold">
-                        <a href="http://demo.local/locale/ar" class="px-2.5 md:px-3 py-1 rounded-lg transition bg-[#0b5497] text-white shadow-sm font-bold">
+                        <a href="#demo-preview" data-demo-preview="/locale/ar" class="px-2.5 md:px-3 py-1 rounded-lg transition bg-[#0b5497] text-white shadow-sm font-bold">
                             عربي
                         </a>
-                        <a href="http://demo.local/locale/en" class="px-2.5 md:px-3 py-1 rounded-lg transition text-slate-600 hover:text-slate-900">
+                        <a href="#demo-preview" data-demo-preview="/locale/en" class="px-2.5 md:px-3 py-1 rounded-lg transition text-slate-600 hover:text-slate-900">
                             English
                         </a>
                     </div>
@@ -220,14 +220,14 @@
                 <!-- Top Action & Filter Bar -->
     <div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <!-- Search -->
-        <form method="GET" action="http://demo.local/parties" class="flex items-center gap-2 max-w-md w-full">
+        <form method="GET" action="#demo-preview" class="flex items-center gap-2 max-w-md w-full">
             <input type="text" name="search" value="" placeholder="بحث..." class="w-full text-sm rounded-xl border-slate-300 shadow-sm focus:border-[#0b5497] focus:ring-[#0b5497]" />
             <button type="submit" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-xl shadow-sm">
                 تصفية
             </button>
                     </form>
 
-        <a href="http://demo.local/parties/create" class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#0b5497] hover:bg-[#073b6b] text-white text-xs font-bold rounded-xl shadow-sm transition">
+        <a href="#demo-preview" data-demo-preview="/parties/create" class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#0b5497] hover:bg-[#073b6b] text-white text-xs font-bold rounded-xl shadow-sm transition">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
             إضافة طرف جديد
         </a>
@@ -251,7 +251,7 @@
                                             <tr class="hover:bg-slate-50/60 transition">
                             <td class="px-6 py-4 text-xs text-slate-400">1</td>
                             <td class="px-6 py-4 font-bold text-slate-900">
-                                <a href="http://demo.local/parties/9" class="text-[#0b5497] hover:underline">
+                                <a href="#demo-preview" data-demo-preview="/parties/9" class="text-[#0b5497] hover:underline">
                                     رائد الزعبي
                                 </a>
                             </td>
@@ -268,10 +268,10 @@
                             </td>
                             <td class="px-6 py-4 text-end">
                                 <div class="inline-flex items-center gap-2">
-                                    <a href="http://demo.local/parties/9" class="p-1.5 text-slate-500 hover:text-emerald-700 rounded-lg hover:bg-slate-100" title="التفاصيل">
+                                    <a href="#demo-preview" data-demo-preview="/parties/9" class="p-1.5 text-slate-500 hover:text-emerald-700 rounded-lg hover:bg-slate-100" title="التفاصيل">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                     </a>
-                                    <a href="http://demo.local/parties/9/edit" class="p-1.5 text-slate-500 hover:text-blue-700 rounded-lg hover:bg-slate-100" title="تعديل">
+                                    <a href="#demo-preview" data-demo-preview="/parties/9/edit" class="p-1.5 text-slate-500 hover:text-blue-700 rounded-lg hover:bg-slate-100" title="تعديل">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                     </a>
                                                                     </div>
@@ -280,7 +280,7 @@
                                             <tr class="hover:bg-slate-50/60 transition">
                             <td class="px-6 py-4 text-xs text-slate-400">2</td>
                             <td class="px-6 py-4 font-bold text-slate-900">
-                                <a href="http://demo.local/parties/6" class="text-[#0b5497] hover:underline">
+                                <a href="#demo-preview" data-demo-preview="/parties/6" class="text-[#0b5497] hover:underline">
                                     سامر الخطيب
                                 </a>
                             </td>
@@ -297,10 +297,10 @@
                             </td>
                             <td class="px-6 py-4 text-end">
                                 <div class="inline-flex items-center gap-2">
-                                    <a href="http://demo.local/parties/6" class="p-1.5 text-slate-500 hover:text-emerald-700 rounded-lg hover:bg-slate-100" title="التفاصيل">
+                                    <a href="#demo-preview" data-demo-preview="/parties/6" class="p-1.5 text-slate-500 hover:text-emerald-700 rounded-lg hover:bg-slate-100" title="التفاصيل">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                     </a>
-                                    <a href="http://demo.local/parties/6/edit" class="p-1.5 text-slate-500 hover:text-blue-700 rounded-lg hover:bg-slate-100" title="تعديل">
+                                    <a href="#demo-preview" data-demo-preview="/parties/6/edit" class="p-1.5 text-slate-500 hover:text-blue-700 rounded-lg hover:bg-slate-100" title="تعديل">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                     </a>
                                                                     </div>
@@ -309,7 +309,7 @@
                                             <tr class="hover:bg-slate-50/60 transition">
                             <td class="px-6 py-4 text-xs text-slate-400">3</td>
                             <td class="px-6 py-4 font-bold text-slate-900">
-                                <a href="http://demo.local/parties/1" class="text-[#0b5497] hover:underline">
+                                <a href="#demo-preview" data-demo-preview="/parties/1" class="text-[#0b5497] hover:underline">
                                     شركة الأفق للاستيراد (أحمد التميمي)
                                 </a>
                             </td>
@@ -326,10 +326,10 @@
                             </td>
                             <td class="px-6 py-4 text-end">
                                 <div class="inline-flex items-center gap-2">
-                                    <a href="http://demo.local/parties/1" class="p-1.5 text-slate-500 hover:text-emerald-700 rounded-lg hover:bg-slate-100" title="التفاصيل">
+                                    <a href="#demo-preview" data-demo-preview="/parties/1" class="p-1.5 text-slate-500 hover:text-emerald-700 rounded-lg hover:bg-slate-100" title="التفاصيل">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                     </a>
-                                    <a href="http://demo.local/parties/1/edit" class="p-1.5 text-slate-500 hover:text-blue-700 rounded-lg hover:bg-slate-100" title="تعديل">
+                                    <a href="#demo-preview" data-demo-preview="/parties/1/edit" class="p-1.5 text-slate-500 hover:text-blue-700 rounded-lg hover:bg-slate-100" title="تعديل">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                     </a>
                                                                     </div>
@@ -338,7 +338,7 @@
                                             <tr class="hover:bg-slate-50/60 transition">
                             <td class="px-6 py-4 text-xs text-slate-400">4</td>
                             <td class="px-6 py-4 font-bold text-slate-900">
-                                <a href="http://demo.local/parties/3" class="text-[#0b5497] hover:underline">
+                                <a href="#demo-preview" data-demo-preview="/parties/3" class="text-[#0b5497] hover:underline">
                                     شركة الرؤية الحديثة (طارق القواسمي)
                                 </a>
                             </td>
@@ -355,10 +355,10 @@
                             </td>
                             <td class="px-6 py-4 text-end">
                                 <div class="inline-flex items-center gap-2">
-                                    <a href="http://demo.local/parties/3" class="p-1.5 text-slate-500 hover:text-emerald-700 rounded-lg hover:bg-slate-100" title="التفاصيل">
+                                    <a href="#demo-preview" data-demo-preview="/parties/3" class="p-1.5 text-slate-500 hover:text-emerald-700 rounded-lg hover:bg-slate-100" title="التفاصيل">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                     </a>
-                                    <a href="http://demo.local/parties/3/edit" class="p-1.5 text-slate-500 hover:text-blue-700 rounded-lg hover:bg-slate-100" title="تعديل">
+                                    <a href="#demo-preview" data-demo-preview="/parties/3/edit" class="p-1.5 text-slate-500 hover:text-blue-700 rounded-lg hover:bg-slate-100" title="تعديل">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                     </a>
                                                                     </div>
@@ -367,7 +367,7 @@
                                             <tr class="hover:bg-slate-50/60 transition">
                             <td class="px-6 py-4 text-xs text-slate-400">5</td>
                             <td class="px-6 py-4 font-bold text-slate-900">
-                                <a href="http://demo.local/parties/8" class="text-[#0b5497] hover:underline">
+                                <a href="#demo-preview" data-demo-preview="/parties/8" class="text-[#0b5497] hover:underline">
                                     فادي الشوابكة
                                 </a>
                             </td>
@@ -384,13 +384,13 @@
                             </td>
                             <td class="px-6 py-4 text-end">
                                 <div class="inline-flex items-center gap-2">
-                                    <a href="http://demo.local/parties/8" class="p-1.5 text-slate-500 hover:text-emerald-700 rounded-lg hover:bg-slate-100" title="التفاصيل">
+                                    <a href="#demo-preview" data-demo-preview="/parties/8" class="p-1.5 text-slate-500 hover:text-emerald-700 rounded-lg hover:bg-slate-100" title="التفاصيل">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                     </a>
-                                    <a href="http://demo.local/parties/8/edit" class="p-1.5 text-slate-500 hover:text-blue-700 rounded-lg hover:bg-slate-100" title="تعديل">
+                                    <a href="#demo-preview" data-demo-preview="/parties/8/edit" class="p-1.5 text-slate-500 hover:text-blue-700 rounded-lg hover:bg-slate-100" title="تعديل">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                     </a>
-                                                                            <form method="POST" action="http://demo.local/parties/8" onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذا السجل؟ لا يمكن التراجع عن هذا الإجراء.')">
+                                                                            <form method="POST" action="#demo-preview" onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذا السجل؟ لا يمكن التراجع عن هذا الإجراء.')">
                                             <input type="hidden" name="_token" value="zN3jonipOfY8P1z3UmdT7eBbSgepVFFDQagClnHN" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="p-1.5 text-slate-500 hover:text-rose-700 rounded-lg hover:bg-slate-100" title="حذف">
                                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                             </button>
@@ -401,7 +401,7 @@
                                             <tr class="hover:bg-slate-50/60 transition">
                             <td class="px-6 py-4 text-xs text-slate-400">6</td>
                             <td class="px-6 py-4 font-bold text-slate-900">
-                                <a href="http://demo.local/parties/2" class="text-[#0b5497] hover:underline">
+                                <a href="#demo-preview" data-demo-preview="/parties/2" class="text-[#0b5497] hover:underline">
                                     مؤسسة الشروق للتجارة (خالد المصري)
                                 </a>
                             </td>
@@ -418,10 +418,10 @@
                             </td>
                             <td class="px-6 py-4 text-end">
                                 <div class="inline-flex items-center gap-2">
-                                    <a href="http://demo.local/parties/2" class="p-1.5 text-slate-500 hover:text-emerald-700 rounded-lg hover:bg-slate-100" title="التفاصيل">
+                                    <a href="#demo-preview" data-demo-preview="/parties/2" class="p-1.5 text-slate-500 hover:text-emerald-700 rounded-lg hover:bg-slate-100" title="التفاصيل">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                     </a>
-                                    <a href="http://demo.local/parties/2/edit" class="p-1.5 text-slate-500 hover:text-blue-700 rounded-lg hover:bg-slate-100" title="تعديل">
+                                    <a href="#demo-preview" data-demo-preview="/parties/2/edit" class="p-1.5 text-slate-500 hover:text-blue-700 rounded-lg hover:bg-slate-100" title="تعديل">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                     </a>
                                                                     </div>
@@ -430,7 +430,7 @@
                                             <tr class="hover:bg-slate-50/60 transition">
                             <td class="px-6 py-4 text-xs text-slate-400">7</td>
                             <td class="px-6 py-4 font-bold text-slate-900">
-                                <a href="http://demo.local/parties/4" class="text-[#0b5497] hover:underline">
+                                <a href="#demo-preview" data-demo-preview="/parties/4" class="text-[#0b5497] hover:underline">
                                     مؤسسة النجم الفضي (عمر النجار)
                                 </a>
                             </td>
@@ -447,10 +447,10 @@
                             </td>
                             <td class="px-6 py-4 text-end">
                                 <div class="inline-flex items-center gap-2">
-                                    <a href="http://demo.local/parties/4" class="p-1.5 text-slate-500 hover:text-emerald-700 rounded-lg hover:bg-slate-100" title="التفاصيل">
+                                    <a href="#demo-preview" data-demo-preview="/parties/4" class="p-1.5 text-slate-500 hover:text-emerald-700 rounded-lg hover:bg-slate-100" title="التفاصيل">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                     </a>
-                                    <a href="http://demo.local/parties/4/edit" class="p-1.5 text-slate-500 hover:text-blue-700 rounded-lg hover:bg-slate-100" title="تعديل">
+                                    <a href="#demo-preview" data-demo-preview="/parties/4/edit" class="p-1.5 text-slate-500 hover:text-blue-700 rounded-lg hover:bg-slate-100" title="تعديل">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                     </a>
                                                                     </div>
@@ -459,7 +459,7 @@
                                             <tr class="hover:bg-slate-50/60 transition">
                             <td class="px-6 py-4 text-xs text-slate-400">8</td>
                             <td class="px-6 py-4 font-bold text-slate-900">
-                                <a href="http://demo.local/parties/5" class="text-[#0b5497] hover:underline">
+                                <a href="#demo-preview" data-demo-preview="/parties/5" class="text-[#0b5497] hover:underline">
                                     محمود العبداللات
                                 </a>
                             </td>
@@ -476,10 +476,10 @@
                             </td>
                             <td class="px-6 py-4 text-end">
                                 <div class="inline-flex items-center gap-2">
-                                    <a href="http://demo.local/parties/5" class="p-1.5 text-slate-500 hover:text-emerald-700 rounded-lg hover:bg-slate-100" title="التفاصيل">
+                                    <a href="#demo-preview" data-demo-preview="/parties/5" class="p-1.5 text-slate-500 hover:text-emerald-700 rounded-lg hover:bg-slate-100" title="التفاصيل">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                     </a>
-                                    <a href="http://demo.local/parties/5/edit" class="p-1.5 text-slate-500 hover:text-blue-700 rounded-lg hover:bg-slate-100" title="تعديل">
+                                    <a href="#demo-preview" data-demo-preview="/parties/5/edit" class="p-1.5 text-slate-500 hover:text-blue-700 rounded-lg hover:bg-slate-100" title="تعديل">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                     </a>
                                                                     </div>
@@ -488,7 +488,7 @@
                                             <tr class="hover:bg-slate-50/60 transition">
                             <td class="px-6 py-4 text-xs text-slate-400">9</td>
                             <td class="px-6 py-4 font-bold text-slate-900">
-                                <a href="http://demo.local/parties/10" class="text-[#0b5497] hover:underline">
+                                <a href="#demo-preview" data-demo-preview="/parties/10" class="text-[#0b5497] hover:underline">
                                     معاذ الكردي
                                 </a>
                             </td>
@@ -505,10 +505,10 @@
                             </td>
                             <td class="px-6 py-4 text-end">
                                 <div class="inline-flex items-center gap-2">
-                                    <a href="http://demo.local/parties/10" class="p-1.5 text-slate-500 hover:text-emerald-700 rounded-lg hover:bg-slate-100" title="التفاصيل">
+                                    <a href="#demo-preview" data-demo-preview="/parties/10" class="p-1.5 text-slate-500 hover:text-emerald-700 rounded-lg hover:bg-slate-100" title="التفاصيل">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                     </a>
-                                    <a href="http://demo.local/parties/10/edit" class="p-1.5 text-slate-500 hover:text-blue-700 rounded-lg hover:bg-slate-100" title="تعديل">
+                                    <a href="#demo-preview" data-demo-preview="/parties/10/edit" class="p-1.5 text-slate-500 hover:text-blue-700 rounded-lg hover:bg-slate-100" title="تعديل">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                     </a>
                                                                     </div>
@@ -517,7 +517,7 @@
                                             <tr class="hover:bg-slate-50/60 transition">
                             <td class="px-6 py-4 text-xs text-slate-400">10</td>
                             <td class="px-6 py-4 font-bold text-slate-900">
-                                <a href="http://demo.local/parties/7" class="text-[#0b5497] hover:underline">
+                                <a href="#demo-preview" data-demo-preview="/parties/7" class="text-[#0b5497] hover:underline">
                                     يزن الحنيطي
                                 </a>
                             </td>
@@ -534,10 +534,10 @@
                             </td>
                             <td class="px-6 py-4 text-end">
                                 <div class="inline-flex items-center gap-2">
-                                    <a href="http://demo.local/parties/7" class="p-1.5 text-slate-500 hover:text-emerald-700 rounded-lg hover:bg-slate-100" title="التفاصيل">
+                                    <a href="#demo-preview" data-demo-preview="/parties/7" class="p-1.5 text-slate-500 hover:text-emerald-700 rounded-lg hover:bg-slate-100" title="التفاصيل">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                     </a>
-                                    <a href="http://demo.local/parties/7/edit" class="p-1.5 text-slate-500 hover:text-blue-700 rounded-lg hover:bg-slate-100" title="تعديل">
+                                    <a href="#demo-preview" data-demo-preview="/parties/7/edit" class="p-1.5 text-slate-500 hover:text-blue-700 rounded-lg hover:bg-slate-100" title="تعديل">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                     </a>
                                                                     </div>
@@ -579,6 +579,40 @@ document.addEventListener('submit', function(e) {
 });
 </script>
 <script>if(location.search.indexOf('shot=1')!==-1){var _b=document.getElementById('aa-demo-bar');if(_b)_b.style.display='none';}</script>
+<script>
+(function(){
+  function showDemoNotice(msg){
+    var t = document.getElementById('aa-demo-toast');
+    if(!t){
+      t = document.createElement('div');
+      t.id = 'aa-demo-toast';
+      t.style.cssText = 'position:fixed;bottom:58px;left:14px;z-index:999999;background:#141413;color:#FAF9F6;padding:10px 14px;border-radius:10px;font-size:12px;font-family:system-ui,-apple-system,sans-serif;direction:ltr;max-width:420px;box-shadow:0 8px 24px rgba(0,0,0,.3);';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.display = 'block';
+    clearTimeout(window.__aaDemoTimer);
+    window.__aaDemoTimer = setTimeout(function(){ t.style.display = 'none'; }, 3500);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[data-demo-preview]') : null;
+    if(!a) return;
+    e.preventDefault();
+    var act = a.getAttribute('data-demo-preview') || 'This action';
+    showDemoNotice('Live Frontend Preview — "' + act + '" runs on the full backend server (github.com/AmmarAl-saadi/Safi).');
+  }, true);
+  document.addEventListener('submit', function(e){
+    var form = e.target;
+    if(!form) return;
+    var action = (form.getAttribute('action') || '');
+    var method = (form.getAttribute('method') || 'get').toLowerCase();
+    if(method !== 'get' || action.indexOf('demo.local') !== -1 || action.indexOf('localhost') !== -1 || action.startsWith('/')){
+      e.preventDefault();
+      showDemoNotice('Live Frontend Preview — Form submissions & database writes run on the full backend server (github.com/AmmarAl-saadi/Safi).');
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
 

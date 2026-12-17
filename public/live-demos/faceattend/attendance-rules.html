@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FaceAttend AI — Enterprise AI Biometric & VIP Reception Appliance">
+    <title>Corporate Attendance & Policy Rules — FaceAttend AI</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./static/img/favicon.png?v=9.2.0">
+    <link rel="shortcut icon" href="./static/favicon.ico?v=9.2.0">
+
+    <!-- Main stylesheet with cache-buster -->
+    <link rel="stylesheet" href="./static/css/app.css?v=9.2.0">
+    <script>
+        document.documentElement.setAttribute('data-theme', 'ocean');
+        localStorage.removeItem('faceattend_theme');
+    </script>
+    
+<style>#connectionLostBanner{display:none!important;}</style>
+<script>
+(function(){
+  var _fetch = window.fetch;
+  window.fetch = function(url, opts) {
+    var u = typeof url === 'string' ? url : (url && url.url ? url.url : '');
+    if (u.indexOf('/api/health') !== -1) {
+      return Promise.resolve(new Response(JSON.stringify({status:'healthy',app:'FaceAttend AI',database:'connected'}), {status:200, headers:{'Content-Type':'application/json'}}));
+    }
+    if (u.indexOf('/api/') !== -1) {
+      return Promise.resolve(new Response(JSON.stringify({status:'ok',events:[],guests:[],data:[]}), {status:200, headers:{'Content-Type':'application/json'}}));
+    }
+    return _fetch.apply(this, arguments);
+  };
+  var _ES = window.EventSource;
+  window.EventSource = function(url) {
+    if (typeof url === 'string' && url.indexOf('/api/') !== -1) {
+      return {
+        addEventListener: function(ev, fn){ if (ev === 'connected') setTimeout(function(){ try{fn({data:'{}'});}catch(e){} }, 50); },
+        close: function(){},
+        readyState: 1
+      };
+    }
+    return new _ES(url);
+  };
+})();
+</script>
+</head>
+<body>
+<div id="connectionLostBanner" style="display:none;position:fixed;top:0;left:0;right:0;background:#dc2626;color:#ffffff;font-weight:700;font-size:.82rem;padding:9px 16px;text-align:center;z-index:999999;box-shadow:0 4px 14px rgba(0,0,0,0.35);letter-spacing:.04em;text-transform:uppercase">
+    <span style="display:inline-block;width:8px;height:8px;background:#fff;border-radius:50%;margin-right:8px"></span>
+    Connection Lost to Biometric Appliance Engine &mdash; Reconnecting...
+</div>
+
+<!-- ── Sidebar ──────────────────────────────────────────────── -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <div class="brand-icon" style="width:44px;height:44px;min-width:44px;background:#ffffff;padding:3px;overflow:hidden;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,0.18)">
+            <img src="./static/img/logo.png?v=9.4.0" alt="Logo" style="width:94%;height:94%;object-fit:contain;border-radius:50%">
+        </div>
+        <div class="brand-text" style="flex:1">
+            <span class="brand-name">FaceAttend AI</span>
+            <span class="brand-sub">VIP Reception System</span>
+        </div>
+        <button type="button" id="sidebarCloseBtn" class="mobile-close-btn" style="display:none;background:rgba(255,255,255,0.15);border:none;color:#fff;width:34px;height:34px;border-radius:8px;align-items:center;justify-content:center;cursor:pointer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:18px;height:18px"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+    </div>
+
+    <nav class="sidebar-nav">
+        <div class="nav-section">
+            <span class="nav-label">Reception & VIP</span>
+            <a href="./hospitality-live.html" class="nav-item ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/><circle cx="12" cy="7" r="1" fill="currentColor"/></svg>
+                Reception Live
+                <span id="guest-seen-dot" style="display:none;width:8px;height:8px;background:#f59e0b;border-radius:50%;margin-left:auto;animation:pulse 1.5s infinite"></span>
+            </a>
+            <a href="./hospitality-guests.html" class="nav-item ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M16 3.13a4 4 0 010 7.75" stroke-dasharray="2 2"/></svg>
+                Guest Profiles
+            </a>
+            <a href="./hospitality-gallery.html" class="nav-item ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                Reception Gallery
+            </a>
+            <a href="./unknown-faces.html" class="nav-item ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/><line x1="18" y1="3" x2="18" y2="9"/><line x1="15" y1="6" x2="21" y2="6"/></svg>
+                Unknown Faces
+            </a>
+        </div>
+
+        
+        <div class="nav-section">
+            <span class="nav-label">Administration</span>
+            <a href="./users.html" class="nav-item ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                Staff Accounts
+            </a>
+            <a href="./settings.html" class="nav-item ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                Camera Setup
+            </a>
+            <a href="./terminal.html" class="nav-item ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                Live AI Terminal
+            </a>
+        </div>
+        
+    </nav>
+</aside>
+
+<!-- ── Main Layout ──────────────────────────────────────────── -->
+<div class="main-content">
+    <!-- Topbar -->
+    <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1">
+            <button class="topbar-btn" id="sidebarToggle" type="button" aria-label="Toggle Navigation Menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:22px;height:22px"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <h1 class="topbar-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Attendance & Payroll Policy Rules</h1>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
+            <!-- Appliance Online & Port Pill -->
+            <div id="applianceStatusPill" style="display:inline-flex;align-items:center;background:rgba(16, 185, 129, 0.08);border:1px solid rgba(16, 185, 129, 0.25);color:#10b981;font-size:0.75rem;font-weight:700;padding:5px 12px;border-radius:99px" title="Local Biometric Engine Operational">
+                <span style="display:inline-block;width:7px;height:7px;background:#10b981;border-radius:50%;margin-right:6px"></span><span id="appliancePortLabel">Online : 8080</span>
+            </div>
+
+            <!-- User Menu -->
+            <div class="topbar-user-badge">
+                <div class="user-avatar-circle">
+                    A
+                </div>
+                <div class="user-text-info">
+                    <span class="user-name-text">Ammar Al-Saadi</span>
+                    <span class="user-role-text">Administrator</span>
+                </div>
+                <form method="POST" action="#demo-preview" style="margin-left:4px">
+                    <button type="submit" class="btn-logout" title="Logout">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="page-content">
+        
+
+        
+<div style="max-width:920px;margin:0 auto">
+    <div class="card">
+        <div class="card-header" style="border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:24px">
+            <h2 class="card-title" style="display:flex;align-items:center;gap:10px;font-size:1.25rem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;color:var(--accent)"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+                Corporate Work Schedule & Salary Audit Policy Rules
+            </h2>
+            <p style="font-size:.85rem;color:var(--text-muted);margin-top:6px;line-height:1.5">
+                Define your company's global attendance rules. All payroll calculations, working hours targets, overtime pay rates, grace periods, and absence deductions are dynamically computed based on these rules.
+            </p>
+        </div>
+
+        <form method="POST" action="#demo-preview">
+
+            <!-- Module 1: Work Schedule & Weekend Rules -->
+            <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:24px">
+                <h3 style="font-size:1rem;font-weight:700;color:var(--accent);margin-bottom:18px;display:flex;align-items:center;gap:8px">
+                    Standard Work Schedule & Weekend Policy
+                </h3>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:18px;margin-bottom:16px">
+                    <div class="form-group">
+                        <label style="font-weight:600;font-size:.82rem;margin-bottom:6px;display:block">Working Days / Month *</label>
+                        <input type="number" name="monthly_working_days" value="26" class="form-control" style="width:100%" min="1" max="31" required>
+                        <span style="font-size:.73rem;color:var(--text-muted);margin-top:4px;display:block">Monthly shift days (e.g. 26 days)</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="font-weight:600;font-size:.82rem;margin-bottom:6px;display:block">Daily Shift Hours *</label>
+                        <input type="number" step="0.5" name="standard_daily_hours" value="8.0" class="form-control" style="width:100%" min="1" max="24" required>
+                        <span style="font-size:.73rem;color:var(--text-muted);margin-top:4px;display:block">Required daily hours (e.g. 8.0 hrs)</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="font-weight:600;font-size:.82rem;margin-bottom:6px;display:block">Shift Start Time *</label>
+                        <input type="time" name="shift_start_time" value="09:00" class="form-control" style="width:100%" required>
+                        <span style="font-size:.73rem;color:var(--text-muted);margin-top:4px;display:block">e.g. 09:00 AM or 10:00 AM</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="font-weight:600;font-size:.82rem;margin-bottom:6px;display:block">Shift End Time *</label>
+                        <input type="time" name="shift_end_time" value="17:00" class="form-control" style="width:100%" required>
+                        <span style="font-size:.73rem;color:var(--text-muted);margin-top:4px;display:block">e.g. 05:00 PM or 06:00 PM</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="font-weight:600;font-size:.85rem;margin-bottom:8px;display:block">Select Official Non-Working Weekend Days:</label>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap">
+                        
+                        
+                        <label style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.04);border:1px solid var(--border);padding:8px 14px;border-radius:8px;cursor:pointer">
+                            <input type="checkbox" name="weekend_days" value="monday"  style="width:16px;height:16px;accent-color:var(--accent)">
+                            <span style="font-size:.85rem;font-weight:600;color:var(--text-primary)">Monday</span>
+                        </label>
+                        
+                        <label style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.04);border:1px solid var(--border);padding:8px 14px;border-radius:8px;cursor:pointer">
+                            <input type="checkbox" name="weekend_days" value="tuesday"  style="width:16px;height:16px;accent-color:var(--accent)">
+                            <span style="font-size:.85rem;font-weight:600;color:var(--text-primary)">Tuesday</span>
+                        </label>
+                        
+                        <label style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.04);border:1px solid var(--border);padding:8px 14px;border-radius:8px;cursor:pointer">
+                            <input type="checkbox" name="weekend_days" value="wednesday"  style="width:16px;height:16px;accent-color:var(--accent)">
+                            <span style="font-size:.85rem;font-weight:600;color:var(--text-primary)">Wednesday</span>
+                        </label>
+                        
+                        <label style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.04);border:1px solid var(--border);padding:8px 14px;border-radius:8px;cursor:pointer">
+                            <input type="checkbox" name="weekend_days" value="thursday"  style="width:16px;height:16px;accent-color:var(--accent)">
+                            <span style="font-size:.85rem;font-weight:600;color:var(--text-primary)">Thursday</span>
+                        </label>
+                        
+                        <label style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.04);border:1px solid var(--border);padding:8px 14px;border-radius:8px;cursor:pointer">
+                            <input type="checkbox" name="weekend_days" value="friday" checked style="width:16px;height:16px;accent-color:var(--accent)">
+                            <span style="font-size:.85rem;font-weight:600;color:var(--text-primary)">Friday</span>
+                        </label>
+                        
+                        <label style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.04);border:1px solid var(--border);padding:8px 14px;border-radius:8px;cursor:pointer">
+                            <input type="checkbox" name="weekend_days" value="saturday" checked style="width:16px;height:16px;accent-color:var(--accent)">
+                            <span style="font-size:.85rem;font-weight:600;color:var(--text-primary)">Saturday</span>
+                        </label>
+                        
+                        <label style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.04);border:1px solid var(--border);padding:8px 14px;border-radius:8px;cursor:pointer">
+                            <input type="checkbox" name="weekend_days" value="sunday"  style="width:16px;height:16px;accent-color:var(--accent)">
+                            <span style="font-size:.85rem;font-weight:600;color:var(--text-primary)">Sunday</span>
+                        </label>
+                        
+                    </div>
+                    <span style="font-size:.73rem;color:var(--text-muted);margin-top:6px;display:block">Checked days will be flagged as official non-working weekend days for overtime multipliers.</span>
+                </div>
+            </div>
+
+            <!-- Module 2: Punctuality & Grace Period Thresholds -->
+            <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:24px">
+                <h3 style="font-size:1rem;font-weight:700;color:#f59e0b;margin-bottom:18px;display:flex;align-items:center;gap:8px">
+                    ⏰ Punctuality & Absence Thresholds
+                </h3>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:16px">
+                    <div class="form-group">
+                        <label style="font-weight:600;font-size:.82rem;margin-bottom:6px;display:block">Late Arrival Grace Period (Minutes) *</label>
+                        <input type="number" name="late_grace_minutes" value="15" class="form-control" style="width:100%" min="0" max="120" required>
+                        <span style="font-size:.73rem;color:var(--text-muted);margin-top:4px;display:block">Don't mark late if employee arrives within X minutes</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="font-weight:600;font-size:.82rem;margin-bottom:6px;display:block">Early Exit Grace Period (Minutes) *</label>
+                        <input type="number" name="early_exit_grace_minutes" value="15" class="form-control" style="width:100%" min="0" max="120" required>
+                        <span style="font-size:.73rem;color:var(--text-muted);margin-top:4px;display:block">Allow leaving X minutes before shift end without penalty</span>
+                    </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+                    <div class="form-group">
+                        <label style="font-weight:600;font-size:.82rem;margin-bottom:6px;display:block">Half-Day Absence Threshold (Hours) *</label>
+                        <input type="number" step="0.5" name="half_day_threshold_hours" value="4.0" class="form-control" style="width:100%" min="1" max="12" required>
+                        <span style="font-size:.73rem;color:var(--text-muted);margin-top:4px;display:block">Hours below this will trigger a half-day deduction</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="font-weight:600;font-size:.82rem;margin-bottom:6px;display:block">Unexcused Absence Salary Deduction (Days) *</label>
+                        <input type="number" step="0.5" name="unexcused_absence_penalty_days" value="1.0" class="form-control" style="width:100%" min="0" max="5" required>
+                        <span style="font-size:.73rem;color:var(--text-muted);margin-top:4px;display:block">Days of daily salary deducted per unexcused missing day</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 3: Overtime & Multipliers -->
+            <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:24px">
+                <h3 style="font-size:1rem;font-weight:700;color:var(--success);margin-bottom:18px;display:flex;align-items:center;gap:8px">
+                    Overtime Multipliers & Rates
+                </h3>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+                    <div class="form-group">
+                        <label style="font-weight:600;font-size:.82rem;margin-bottom:6px;display:block">Regular Overtime Multiplier (1.0 - 3.0x) *</label>
+                        <input type="number" step="0.1" name="overtime_multiplier" value="1.5" class="form-control" style="width:100%" min="1.0" max="3.0" required>
+                        <span style="font-size:.73rem;color:var(--text-muted);margin-top:4px;display:block">Default 1.5x (150% hourly rate for workday overtime)</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="font-weight:600;font-size:.82rem;margin-bottom:6px;display:block">Weekend Overtime Multiplier (1.0 - 4.0x) *</label>
+                        <input type="number" step="0.1" name="weekend_overtime_multiplier" value="2.0" class="form-control" style="width:100%" min="1.0" max="4.0" required>
+                        <span style="font-size:.73rem;color:var(--text-muted);margin-top:4px;display:block">Default 2.0x (200% hourly rate for weekend shifts)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div style="display:flex;justify-content:flex-end">
+                <button type="submit" class="btn btn-primary" style="padding:12px 28px;font-size:1rem;font-weight:600">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                    Save Attendance Policy Rules
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+    </main>
+</div>
+
+<script src="./static/js/html2pdf.bundle.min.js"></script>
+<script src="./static/js/app.js"></script>
+<script>
+(function() {
+    const curPort = window.location.port || (window.location.protocol === 'https:' ? '443' : '80');
+    const portLabel = document.getElementById('appliancePortLabel');
+    if (portLabel) portLabel.textContent = 'Online : ' + curPort;
+
+    let isDown = false;
+    function checkApplianceHeartbeat() {
+        fetch('/api/health', { cache: 'no-store' })
+            .then(function(res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.json();
+            })
+            .then(function() {
+                if (isDown) {
+                    isDown = false;
+                    const banner = document.getElementById('connectionLostBanner');
+                    if (banner) banner.style.display = 'none';
+                    const pill = document.getElementById('applianceStatusPill');
+                    if (pill) {
+                        pill.style.borderColor = 'rgba(16, 185, 129, 0.25)';
+                        pill.style.background = 'rgba(16, 185, 129, 0.08)';
+                        pill.style.color = '#10b981';
+                        pill.innerHTML = '<span style="display:inline-block;width:7px;height:7px;background:#10b981;border-radius:50%;margin-right:6px"></span><span id="appliancePortLabel">Online : ' + curPort + '</span>';
+                    }
+                }
+            })
+            .catch(function() {
+                if (!isDown) {
+                    isDown = true;
+                    const banner = document.getElementById('connectionLostBanner');
+                    if (banner) banner.style.display = 'block';
+                    const pill = document.getElementById('applianceStatusPill');
+                    if (pill) {
+                        pill.style.borderColor = 'rgba(239, 68, 68, 0.4)';
+                        pill.style.background = 'rgba(239, 68, 68, 0.12)';
+                        pill.style.color = '#ef4444';
+                        pill.innerHTML = '<span style="display:inline-block;width:7px;height:7px;background:#ef4444;border-radius:50%;margin-right:6px"></span>Connection Lost';
+                    }
+                }
+            });
+    }
+    setInterval(checkApplianceHeartbeat, 3000);
+})();
+</script>
+
+
+<style>
+  #aa-demo-bar { position: fixed; bottom: 14px; left: 14px; z-index: 99999; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #141413; color: #FAF9F6; padding: 8px 14px; border-radius: 999px; font-family: system-ui, -apple-system, sans-serif; font-size: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.28); direction: ltr; }
+  #aa-demo-bar a { color: #FAF9F6; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+</style>
+<div id="aa-demo-bar">
+  <a href="../../projects/faceattend-ai-biometric-appliance">← Portfolio</a>
+  <span style="opacity:.5">·</span>
+  <a href="./index.html">VIP Hospitality Live</a>
+  <span style="opacity:.5">·</span>
+  <a href="./attendance.html">HR Attendance</a>
+  <span style="opacity:.5">·</span>
+  <a href="./employees.html">Employees</a>
+  <span style="opacity:.5">·</span>
+  <a href="./payroll.html">Payroll</a>
+  <span style="opacity:.5">·</span>
+  <a href="./terminal.html">Kiosk Terminal</a>
+  <span style="opacity:.5">·</span>
+  <span style="opacity:.8">© 2026 Ammar Al-Saadi</span>
+</div>
+
+<script>if(location.search.indexOf('shot=1')!==-1){var _b=document.getElementById('aa-demo-bar');if(_b)_b.style.display='none';}</script>
+<script>
+(function(){
+  function showDemoNotice(msg){
+    var t = document.getElementById('aa-demo-toast');
+    if(!t){
+      t = document.createElement('div');
+      t.id = 'aa-demo-toast';
+      t.style.cssText = 'position:fixed;bottom:58px;left:14px;z-index:999999;background:#141413;color:#FAF9F6;padding:10px 14px;border-radius:10px;font-size:12px;font-family:system-ui,-apple-system,sans-serif;direction:ltr;max-width:420px;box-shadow:0 8px 24px rgba(0,0,0,.3);';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.display = 'block';
+    clearTimeout(window.__aaDemoTimer);
+    window.__aaDemoTimer = setTimeout(function(){ t.style.display = 'none'; }, 3500);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[data-demo-preview]') : null;
+    if(!a) return;
+    e.preventDefault();
+    var act = a.getAttribute('data-demo-preview') || 'This action';
+    showDemoNotice('Live Frontend Preview — "' + act + '" runs on the full backend server (github.com/AmmarAl-saadi/FaceAttend-AI).');
+  }, true);
+  document.addEventListener('submit', function(e){
+    var form = e.target;
+    if(!form) return;
+    var action = (form.getAttribute('action') || '');
+    var method = (form.getAttribute('method') || 'get').toLowerCase();
+    if(method !== 'get' || action.indexOf('demo.local') !== -1 || action.indexOf('localhost') !== -1 || action.startsWith('/')){
+      e.preventDefault();
+      showDemoNotice('Live Frontend Preview — Form submissions & database writes run on the full backend server (github.com/AmmarAl-saadi/FaceAttend-AI).');
+    }
+  }, true);
+})();
+</script>
+</body>
+</html>

@@ -443,7 +443,7 @@
             </div>
     <div class="nav-user">
         <span>Ammar Al-Saadi</span>
-        <form method="POST" action="http://demo.local/logout" style="display:inline;">
+        <form method="POST" action="#demo-preview" style="display:inline;">
             <input type="hidden" name="_token" value="E5l7EYfibHOuGnzrxb3YP7CCfsBt721NReqd9Qwk" autocomplete="off">            <button type="submit" class="btn-logout">خروج</button>
         </form>
     </div>
@@ -537,14 +537,14 @@
                                        style="background:#f0fdf4;color:#065f46;">
                                         عرض
                                     </a>
-                                    <a href="http://demo.local/voucher/3/edit" class="btn-reprint"
+                                    <a href="#demo-preview" data-demo-preview="/voucher/3/edit" class="btn-reprint"
                                        style="background:#eff6ff;color:#1d4ed8;">
                                         تعديل
                                     </a>
-                                    <a href="http://demo.local/voucher/3/reprint" class="btn-reprint">
+                                    <a href="./voucher-1.html" class="btn-reprint">
                                         PDF
                                     </a>
-                                    <form action="http://demo.local/voucher/3" method="POST" onsubmit="return confirm('هل أنت متأكد من حذف هذا السند؟')" style="display:inline;">
+                                    <form action="#demo-preview" method="POST" onsubmit="return confirm('هل أنت متأكد من حذف هذا السند؟')" style="display:inline;">
                                         <input type="hidden" name="_token" value="E5l7EYfibHOuGnzrxb3YP7CCfsBt721NReqd9Qwk" autocomplete="off">                                        <input type="hidden" name="_method" value="DELETE">                                        <button type="submit" class="btn-reprint" style="background:#fef2f2;color:#b91c1c;border:none;cursor:pointer;">
                                             حذف
                                         </button>
@@ -569,14 +569,14 @@
                                        style="background:#f0fdf4;color:#065f46;">
                                         عرض
                                     </a>
-                                    <a href="http://demo.local/voucher/1/edit" class="btn-reprint"
+                                    <a href="#demo-preview" data-demo-preview="/voucher/1/edit" class="btn-reprint"
                                        style="background:#eff6ff;color:#1d4ed8;">
                                         تعديل
                                     </a>
-                                    <a href="http://demo.local/voucher/1/reprint" class="btn-reprint">
+                                    <a href="./voucher-1.html" class="btn-reprint">
                                         PDF
                                     </a>
-                                    <form action="http://demo.local/voucher/1" method="POST" onsubmit="return confirm('هل أنت متأكد من حذف هذا السند؟')" style="display:inline;">
+                                    <form action="#demo-preview" method="POST" onsubmit="return confirm('هل أنت متأكد من حذف هذا السند؟')" style="display:inline;">
                                         <input type="hidden" name="_token" value="E5l7EYfibHOuGnzrxb3YP7CCfsBt721NReqd9Qwk" autocomplete="off">                                        <input type="hidden" name="_method" value="DELETE">                                        <button type="submit" class="btn-reprint" style="background:#fef2f2;color:#b91c1c;border:none;cursor:pointer;">
                                             حذف
                                         </button>
@@ -752,5 +752,39 @@ document.addEventListener('submit', function(e) {
 });
 </script>
 <script>if(location.search.indexOf('shot=1')!==-1){var _b=document.getElementById('aa-demo-bar');if(_b)_b.style.display='none';}</script>
+<script>
+(function(){
+  function showDemoNotice(msg){
+    var t = document.getElementById('aa-demo-toast');
+    if(!t){
+      t = document.createElement('div');
+      t.id = 'aa-demo-toast';
+      t.style.cssText = 'position:fixed;bottom:58px;left:14px;z-index:999999;background:#141413;color:#FAF9F6;padding:10px 14px;border-radius:10px;font-size:12px;font-family:system-ui,-apple-system,sans-serif;direction:ltr;max-width:420px;box-shadow:0 8px 24px rgba(0,0,0,.3);';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.display = 'block';
+    clearTimeout(window.__aaDemoTimer);
+    window.__aaDemoTimer = setTimeout(function(){ t.style.display = 'none'; }, 3500);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[data-demo-preview]') : null;
+    if(!a) return;
+    e.preventDefault();
+    var act = a.getAttribute('data-demo-preview') || 'This action';
+    showDemoNotice('Live Frontend Preview — "' + act + '" runs on the full backend server (github.com/AmmarAl-saadi/Sanadat).');
+  }, true);
+  document.addEventListener('submit', function(e){
+    var form = e.target;
+    if(!form) return;
+    var action = (form.getAttribute('action') || '');
+    var method = (form.getAttribute('method') || 'get').toLowerCase();
+    if(method !== 'get' || action.indexOf('demo.local') !== -1 || action.indexOf('localhost') !== -1 || action.startsWith('/')){
+      e.preventDefault();
+      showDemoNotice('Live Frontend Preview — Form submissions & database writes run on the full backend server (github.com/AmmarAl-saadi/Sanadat).');
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

@@ -246,7 +246,7 @@ export const projects: Project[] = [
     },
     demoPath: "/demos/faceattend",
     liveDemoUrl: "/live-demos/faceattend/index.html",
-    demoBadge: "15 Real Pages · VIP & Corporate HR",
+    demoBadge: "33 Real Pages · VIP & Corporate HR",
     screenshot: "/screenshots/faceattend.png",
     secondaryScreenshot: {
       src: "/screenshots/faceattend-hr.png",
@@ -305,7 +305,7 @@ export const projects: Project[] = [
     },
     demoPath: "/demos/watheeq",
     liveDemoUrl: "/live-demos/watheeq/index.html",
-    demoBadge: "20 Real ERP Modules · Arabic RTL",
+    demoBadge: "98 Real ERP Modules · Arabic RTL",
     screenshot: "/screenshots/watheeq.png",
     githubUrl: "https://github.com/AmmarAl-saadi/WATHEEQ",
   },
@@ -588,7 +588,7 @@ export function getProjectBySlug(slug: string): Project | undefined {
 
 export const experience: ExperienceItem[] = [
   {
-    role: "Software Engineer — Full-Stack Developer & Enterprise IT Systems",
+    role: "Full-Stack Software Engineer",
     company: "DCTech (Digital Creativity Tech)",
     location: "Amman, Jordan",
     period: "April 2026 – Present",

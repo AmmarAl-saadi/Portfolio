@@ -111,7 +111,7 @@
             </div>
     <div class="nav-user">
         <span>Ammar Al-Saadi</span>
-        <form method="POST" action="http://demo.local/logout" style="display:inline;">
+        <form method="POST" action="#demo-preview" style="display:inline;">
             <input type="hidden" name="_token" value="rS17c7SfwIgX6vN33auN3ctNn1h5DzGoJMHPZb07" autocomplete="off">            <button type="submit" class="btn-logout">خروج</button>
         </form>
     </div>
@@ -126,7 +126,7 @@
 
         <div class="card">
         <div class="card-title">＋ إضافة مهمة جديدة لموظف</div>
-        <form method="POST" action="http://demo.local/tasks">
+        <form method="POST" action="#demo-preview">
             <input type="hidden" name="_token" value="rS17c7SfwIgX6vN33auN3ctNn1h5DzGoJMHPZb07" autocomplete="off">            <div class="form-grid">
                 <div>
                     <label>عنوان المهمة *</label>
@@ -184,7 +184,7 @@
                 <tbody>
                                                                     <tr class="">
                             <td style="text-align:center;">
-                                <form method="POST" action="http://demo.local/tasks/1/toggle">
+                                <form method="POST" action="#demo-preview">
                                     <input type="hidden" name="_token" value="rS17c7SfwIgX6vN33auN3ctNn1h5DzGoJMHPZb07" autocomplete="off">                                    <input type="checkbox" 
                                            onchange="this.form.submit()" title="تحديد كمنجزة"
                                            style="width:20px;height:20px;cursor:pointer;accent-color:#10b981;">
@@ -202,7 +202,7 @@
 
                                                                 <details class="edit-box">
                                     <summary>✏️ تعديل المهمة</summary>
-                                    <form method="POST" action="http://demo.local/tasks/1" style="margin-top:12px;">
+                                    <form method="POST" action="#demo-preview" style="margin-top:12px;">
                                         <input type="hidden" name="_token" value="rS17c7SfwIgX6vN33auN3ctNn1h5DzGoJMHPZb07" autocomplete="off">                                        <input type="hidden" name="_method" value="PUT">                                        <div class="form-grid">
                                             <div>
                                                 <label>العنوان *</label>
@@ -247,10 +247,10 @@
                                                             </td>
                             <td>
                                 <div class="actions">
-                                    <form method="POST" action="http://demo.local/tasks/1/toggle">
+                                    <form method="POST" action="#demo-preview">
                                         <input type="hidden" name="_token" value="rS17c7SfwIgX6vN33auN3ctNn1h5DzGoJMHPZb07" autocomplete="off">                                                                                    <button type="submit" class="btn btn-done">تم ✅</button>
                                                                             </form>
-                                                                            <form method="POST" action="http://demo.local/tasks/1"
+                                                                            <form method="POST" action="#demo-preview"
                                               onsubmit="return confirm('هل أنت متأكد من حذف هذه المهمة؟')">
                                             <input type="hidden" name="_token" value="rS17c7SfwIgX6vN33auN3ctNn1h5DzGoJMHPZb07" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="btn btn-del">حذف</button>
                                         </form>
@@ -259,7 +259,7 @@
                         </tr>
                                                                     <tr class="done">
                             <td style="text-align:center;">
-                                <form method="POST" action="http://demo.local/tasks/2/toggle">
+                                <form method="POST" action="#demo-preview">
                                     <input type="hidden" name="_token" value="rS17c7SfwIgX6vN33auN3ctNn1h5DzGoJMHPZb07" autocomplete="off">                                    <input type="checkbox" checked
                                            onchange="this.form.submit()" title="تحديد كمنجزة"
                                            style="width:20px;height:20px;cursor:pointer;accent-color:#10b981;">
@@ -278,7 +278,7 @@
 
                                                                 <details class="edit-box">
                                     <summary>✏️ تعديل المهمة</summary>
-                                    <form method="POST" action="http://demo.local/tasks/2" style="margin-top:12px;">
+                                    <form method="POST" action="#demo-preview" style="margin-top:12px;">
                                         <input type="hidden" name="_token" value="rS17c7SfwIgX6vN33auN3ctNn1h5DzGoJMHPZb07" autocomplete="off">                                        <input type="hidden" name="_method" value="PUT">                                        <div class="form-grid">
                                             <div>
                                                 <label>العنوان *</label>
@@ -323,10 +323,10 @@
                                                             </td>
                             <td>
                                 <div class="actions">
-                                    <form method="POST" action="http://demo.local/tasks/2/toggle">
+                                    <form method="POST" action="#demo-preview">
                                         <input type="hidden" name="_token" value="rS17c7SfwIgX6vN33auN3ctNn1h5DzGoJMHPZb07" autocomplete="off">                                                                                    <button type="submit" class="btn btn-reopen">إعادة فتح</button>
                                                                             </form>
-                                                                            <form method="POST" action="http://demo.local/tasks/2"
+                                                                            <form method="POST" action="#demo-preview"
                                               onsubmit="return confirm('هل أنت متأكد من حذف هذه المهمة؟')">
                                             <input type="hidden" name="_token" value="rS17c7SfwIgX6vN33auN3ctNn1h5DzGoJMHPZb07" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="btn btn-del">حذف</button>
                                         </form>
@@ -585,5 +585,39 @@ document.addEventListener('submit', function(e) {
 });
 </script>
 <script>if(location.search.indexOf('shot=1')!==-1){var _b=document.getElementById('aa-demo-bar');if(_b)_b.style.display='none';}</script>
+<script>
+(function(){
+  function showDemoNotice(msg){
+    var t = document.getElementById('aa-demo-toast');
+    if(!t){
+      t = document.createElement('div');
+      t.id = 'aa-demo-toast';
+      t.style.cssText = 'position:fixed;bottom:58px;left:14px;z-index:999999;background:#141413;color:#FAF9F6;padding:10px 14px;border-radius:10px;font-size:12px;font-family:system-ui,-apple-system,sans-serif;direction:ltr;max-width:420px;box-shadow:0 8px 24px rgba(0,0,0,.3);';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.display = 'block';
+    clearTimeout(window.__aaDemoTimer);
+    window.__aaDemoTimer = setTimeout(function(){ t.style.display = 'none'; }, 3500);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[data-demo-preview]') : null;
+    if(!a) return;
+    e.preventDefault();
+    var act = a.getAttribute('data-demo-preview') || 'This action';
+    showDemoNotice('Live Frontend Preview — "' + act + '" runs on the full backend server (github.com/AmmarAl-saadi/Sanadat).');
+  }, true);
+  document.addEventListener('submit', function(e){
+    var form = e.target;
+    if(!form) return;
+    var action = (form.getAttribute('action') || '');
+    var method = (form.getAttribute('method') || 'get').toLowerCase();
+    if(method !== 'get' || action.indexOf('demo.local') !== -1 || action.indexOf('localhost') !== -1 || action.startsWith('/')){
+      e.preventDefault();
+      showDemoNotice('Live Frontend Preview — Form submissions & database writes run on the full backend server (github.com/AmmarAl-saadi/Sanadat).');
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

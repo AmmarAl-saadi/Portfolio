@@ -357,7 +357,7 @@
     </div>
     <div class="nav-user">
         <span>Ammar Al-Saadi</span>
-        <form method="POST" action="http://demo.local/logout" style="display:inline;">
+        <form method="POST" action="#demo-preview" style="display:inline;">
             <input type="hidden" name="_token" value="UlS34umdIGx7Ft4kBM2DcOMynJFBgJ1qYEKvZB1A" autocomplete="off">            <button type="submit" class="btn-logout">خروج</button>
         </form>
     </div>
@@ -372,7 +372,7 @@
             <div class="page-subtitle" style="margin-bottom:0;">إدارة المستخدمين وسنداتهم بشكل شامل</div>
         </div>
         <div style="display:flex; gap:10px;">
-            <a href="http://demo.local/admin/user/create" style="background: #10b981; color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;">
+            <a href="#demo-preview" data-demo-preview="/admin/user/create" style="background: #10b981; color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;">
                 ＋ إضافة مستخدم جديد
             </a>
             <a href="./admin-vouchers.html" style="background: #4f6ef7; color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;">
@@ -450,16 +450,16 @@
                             <td>
                                 <div class="actions">
                                     
-                                    <form method="POST" action="http://demo.local/admin/user/2/approve">
+                                    <form method="POST" action="#demo-preview">
                                         <input type="hidden" name="_token" value="UlS34umdIGx7Ft4kBM2DcOMynJFBgJ1qYEKvZB1A" autocomplete="off">                                                                                    <button type="submit" class="btn-revoke"
                                                     onclick="return confirm('هل تريد إلغاء تفعيل هذا الحساب؟')">
                                                 إلغاء التفعيل
                                             </button>
                                                                             </form>
 
-                                    <a href="http://demo.local/admin/user/2/vouchers" class="btn-view">السندات</a>
+                                    <a href="#demo-preview" data-demo-preview="/admin/user/2/vouchers" class="btn-view">السندات</a>
 
-                                    <form method="POST" action="http://demo.local/admin/user/2"
+                                    <form method="POST" action="#demo-preview"
                                           onsubmit="return confirm('هل أنت متأكد من حذف هذا المستخدم وجميع سنداته؟')">
                                         <input type="hidden" name="_token" value="UlS34umdIGx7Ft4kBM2DcOMynJFBgJ1qYEKvZB1A" autocomplete="off">                                        <input type="hidden" name="_method" value="DELETE">                                        <button type="submit" class="btn-danger">حذف</button>
                                     </form>
@@ -499,5 +499,39 @@ document.addEventListener('submit', function(e) {
 });
 </script>
 <script>if(location.search.indexOf('shot=1')!==-1){var _b=document.getElementById('aa-demo-bar');if(_b)_b.style.display='none';}</script>
+<script>
+(function(){
+  function showDemoNotice(msg){
+    var t = document.getElementById('aa-demo-toast');
+    if(!t){
+      t = document.createElement('div');
+      t.id = 'aa-demo-toast';
+      t.style.cssText = 'position:fixed;bottom:58px;left:14px;z-index:999999;background:#141413;color:#FAF9F6;padding:10px 14px;border-radius:10px;font-size:12px;font-family:system-ui,-apple-system,sans-serif;direction:ltr;max-width:420px;box-shadow:0 8px 24px rgba(0,0,0,.3);';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.display = 'block';
+    clearTimeout(window.__aaDemoTimer);
+    window.__aaDemoTimer = setTimeout(function(){ t.style.display = 'none'; }, 3500);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[data-demo-preview]') : null;
+    if(!a) return;
+    e.preventDefault();
+    var act = a.getAttribute('data-demo-preview') || 'This action';
+    showDemoNotice('Live Frontend Preview — "' + act + '" runs on the full backend server (github.com/AmmarAl-saadi/Sanadat).');
+  }, true);
+  document.addEventListener('submit', function(e){
+    var form = e.target;
+    if(!form) return;
+    var action = (form.getAttribute('action') || '');
+    var method = (form.getAttribute('method') || 'get').toLowerCase();
+    if(method !== 'get' || action.indexOf('demo.local') !== -1 || action.indexOf('localhost') !== -1 || action.startsWith('/')){
+      e.preventDefault();
+      showDemoNotice('Live Frontend Preview — Form submissions & database writes run on the full backend server (github.com/AmmarAl-saadi/Sanadat).');
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
