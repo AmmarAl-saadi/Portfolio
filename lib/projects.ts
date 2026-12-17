@@ -600,7 +600,7 @@ export const experience: ExperienceItem[] = [
       "Engineered production Laravel 13 Arabic business platforms: Safi (per-piece merchant profit, treasury & employee ledgers, JOD 3-decimal precision, automated PHPUnit suite) and Sanadat (sequential operational vouchers with photo attachments, RTL PDF export, and technician task management).",
       "Manage client web-platform onboarding, role-based account provisioning, and service activation so commercial clients can immediately operate on DCTech's web platforms.",
       "Deliver Tier 1–2 remote technical support and troubleshooting via AnyDesk, resolving software, Windows OS, printer, and network issues for business clients.",
-      "Configure and commission enterprise IT & physical security infrastructure: routers, switches, and gateways; ZKTeco biometric fingerprint attendance terminals; Hikvision/Dahua NVR/DVR surveillance with remote cross-city mobile monitoring; network printers; and multi-unit building intercom systems.",
+      "Configure and commission enterprise IT & physical security infrastructure: routers, switches, and gateways; Synology NAS (LAN shared storage & local backups); ZKTeco biometric fingerprint attendance terminals; Hikvision/Dahua NVR/DVR surveillance with remote cross-city mobile monitoring; network printers; and multi-unit building intercom systems.",
       "Execute corporate workstation deployments including fresh Windows OS & software installations, joining corporate laptops/PCs to centralized company servers/domains, and workstation hardware upgrades (HDD/SSD, RAM).",
     ],
     tags: [
@@ -692,7 +692,7 @@ export const skillPillars: SkillPillar[] = [
     subtitle: "Field-proven corporate IT infrastructure & client support",
     accent: "slate",
     items: [
-      "Network Configuration: Enterprise Routers, Switches & Gateways",
+      "Network Configuration: Enterprise Routers, Switches, Gateways & Synology NAS (LAN/SMB Storage)",
       "ZKTeco Biometric Fingerprint Time & Attendance Devices",
       "CCTV / NVR / DVR Systems & Cross-City Mobile Remote Viewing",
       "Tier 1–2 Remote Technical Support (AnyDesk) & Client Platform Onboarding",
