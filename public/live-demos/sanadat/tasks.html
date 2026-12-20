@@ -5,96 +5,883 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>المهام – سنداتي</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+        /* ── Master brand: Burgundy ── */
+        --brand-900: #3D0012;
+        --brand-800: #52001A;
+        --brand-700: #66001F;
+        --brand-600: #7F0A2B;
+        --brand-500: #9A1B3D;
+        --brand-100: #F5D9E0;
+        --brand-50:  #FBEFF2;
+
+        /* Legacy token names kept so existing markup keeps working */
+        --plum: var(--brand-700);
+        --plum-light: var(--brand-600);
+        --plum-lighter: var(--brand-500);
+        --plum-hover: var(--brand-800);
+        --plum-bg: var(--brand-900);
+
+        /* ── Master neutral: Cream ── */
+        --milk: #FEFCEF;
+        --milk-dark: #F8F3E2;
+        --milk-darker: #E9E0CE;
+
+        --text: #2B1B21;
+        --text-muted: #6E5A60;
+        --text-light: #7D6B71;
+
+        --border: #E9E0CE;
+        --border-dark: #D8CBB4;
+
+        --success: #1B7F5B;
+        --success-bg: #E3F5EC;
+        --danger: #C0392B;
+        --danger-bg: #FDECEA;
+        --warning: #B26A00;
+        --warning-bg: #FDF1D8;
+        --info: #2F5D8A;
+        --info-bg: #E7F0F8;
+
+        --radius: 10px;
+        --radius-lg: 14px;
+        --radius-xl: 18px;
+        --shadow: 0 2px 16px rgba(61, 0, 18, 0.08);
+        --shadow-lg: 0 4px 24px rgba(61, 0, 18, 0.12);
+    }
+
+    body {
+        font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: var(--milk);
+        color: var(--text);
+        min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+        background: var(--plum);
+        padding: 0 32px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .nav-brand {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: var(--milk);
+        line-height: 1.25;
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .nav-links a {
+        color: rgba(254,252,239,0.7);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 6px 14px;
+        border-radius: 8px;
+        white-space: nowrap;
+    }
+
+    .nav-links a.active {
+        color: var(--milk) !important;
+        background: rgba(255,255,255,.12) !important;
+    }
+
+    .nav-user {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .nav-user span {
+        color: rgba(254,252,239,0.8);
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .btn-logout {
+        background: rgba(239,68,68,.15);
+        color: #fca5a5;
+        border: none;
+        border-radius: 8px;
+        padding: 6px 14px;
+        font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 700;
+        font-size: 0.88rem;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .btn-logout:focus-visible { outline: 2px solid var(--milk); outline-offset: 2px; }
+
+    /* ── LANGUAGE SWITCHER ── */
+    .lang-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .lang-switch a {
+        color: rgba(254,252,239,0.7);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.82rem;
+        padding: 4px 10px;
+        border-radius: 7px;
+        white-space: nowrap;
+    }
+
+    .lang-switch a.active {
+        color: var(--milk);
+        background: rgba(255,255,255,.12);
+    }
+
+    .lang-switch a:focus-visible { outline: 2px solid var(--milk); outline-offset: 2px; }
+
+    .lang-switch-light a { color: var(--text-muted); }
+    .lang-switch-light a.active { color: var(--plum); background: var(--milk-dark); }
+    .lang-switch-light a:focus-visible { outline: 2px solid var(--plum); outline-offset: 2px; }
+
+    /* ── MAIN ── */
+    .main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 32px 24px 60px;
+    }
+
+    .page-header {
+        margin-bottom: 28px;
+    }
+
+    .page-title {
+        font-size: 1.9rem;
+        font-weight: 800;
+        color: var(--plum);
+        margin-bottom: 6px;
+    }
+
+    .page-subtitle {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+    }
+
+    /* ── CARD ── */
+    .card {
+        background: #fff;
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow);
+        padding: 30px;
+        margin-bottom: 24px;
+    }
+
+    .card-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--plum);
+        margin-bottom: 22px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    /* ── FORM GRID ── */
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-bottom: 18px;
+    }
+
+    .form-row.three {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .form-row.full {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .form-group label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-muted);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        width: 100%;
+        min-width: 0;
+        background: #fff;
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        color: var(--text);
+        font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 0.95rem;
+        padding: 10px 14px;
+        outline: none;
+        transition: border-color .2s;
+    }
+
+    .form-group input[type="checkbox"],
+    .form-group input[type="radio"] {
+        width: auto;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+        border-color: var(--plum);
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    .form-group input[readonly] {
+        background: var(--milk);
+        color: var(--text-light);
+    }
+
+    /* ── CUSTOMER AUTOCOMPLETE ── */
+    .cust-wrap { position: relative; width: 100%; }
+    .cust-wrap input { width: 100%; }
+
+    .cust-drop {
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 0; left: 0;
+        background: #fff;
+        border: 1.5px solid var(--border);
+        border-radius: 12px;
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+        z-index: 60;
+        max-height: 264px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .cust-drop-head {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        background: var(--milk);
+        border-bottom: 1px solid var(--border);
+        padding: 10px 14px;
+        line-height: 1.7;
+    }
+
+    .cust-drop-list {
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-dark) transparent;
+    }
+
+    .cust-drop-list::-webkit-scrollbar { width: 8px; }
+    .cust-drop-list::-webkit-scrollbar-thumb { background: var(--border-dark); border-radius: 8px; }
+    .cust-drop-list::-webkit-scrollbar-track { background: transparent; }
+
+    .cust-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        text-align: start;
+        background: #fff;
+        border: none;
+        border-bottom: 1px solid var(--border);
+        padding: 11px 14px;
+        font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--text);
+        cursor: pointer;
+        transition: background .12s;
+    }
+
+    .cust-item:last-child { border-bottom: none; }
+    .cust-item.active { background: var(--milk); }
+
+    .cust-item .cust-name { flex: 1; }
+
+    .cust-empty {
+        padding: 14px;
+        text-align: center;
+        font-size: 0.85rem;
+        color: var(--text-light);
+    }
+
+    /* ── VOUCHER TYPE SELECTOR ── */
+    .type-selector {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .type-option { display: none; }
+
+    .type-label {
+        flex: 1;
+        min-width: 150px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 18px;
+        border: 2px solid var(--border);
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        transition: all .2s;
+        background: #fff;
+    }
+
+    .type-label .check-icon {
+        width: 22px;
+        height: 22px;
+        border: 2px solid var(--border-dark);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        transition: all .2s;
+        flex-shrink: 0;
+    }
+
+    .type-option:checked + .type-label {
+        border-color: var(--plum);
+        color: var(--plum);
+        background: var(--milk);
+    }
+
+    .type-option:checked + .type-label .check-icon {
+        background: var(--plum);
+        border-color: var(--plum);
+        color: var(--milk);
+    }
+
+    .type-option:checked + .type-label .check-icon::after { content: '✓'; }
+
+    .type-label .type-text { font-weight: 600; }
+
+    /* ── ITEMS TABLE ── */
+    .items-table-wrap { overflow-x: auto; margin-top: 6px; }
+
+    .items-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+    }
+
+    .items-table th {
+        background: var(--milk);
+        border: 1px solid var(--border);
+        padding: 10px 12px;
+        color: var(--plum);
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .items-table td {
+        border: 1px solid var(--border);
+        padding: 8px;
+        background: #fff;
+    }
+
+    .items-table td input {
+        background: transparent;
+        border: none;
+        color: var(--text);
+        font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 0.88rem;
+        width: 100%;
+        outline: none;
+        padding: 4px 6px;
+    }
+
+    .items-table td input:focus {
+        background: var(--milk);
+        border-radius: 4px;
+    }
+
+    .items-table .no-cell {
+        text-align: center;
+        color: var(--text-muted);
+        font-weight: 700;
+        width: 42px;
+    }
+
+    .items-table .remove-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--text-light);
+        font-size: 1rem;
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: background .15s, color .15s;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+        font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        border: none;
+        cursor: pointer;
+        border-radius: var(--radius);
+        padding: 12px 26px;
+        transition: all .2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-add {
+        background: #fff;
+        color: var(--plum);
+        border: 2px dashed var(--border-dark);
+        margin-top: 12px;
+    }
+
+    .btn-submit {
+        background: var(--plum);
+        color: var(--milk);
+        width: 100%;
+        justify-content: center;
+        font-size: 1.1rem;
+        padding: 15px;
+        margin-top: 8px;
+    }
+
+    .btn-submit:focus { outline: 2px solid var(--plum); outline-offset: 2px; }
+
+    /* ── ALERTS ── */
+    .alert-success,
+    .alert-error {
+        border-radius: var(--radius);
+        padding: 12px 16px;
+        margin-bottom: 20px;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .alert-success {
+        background: var(--success-bg);
+        border: 1px solid #6ee7b7;
+        color: #047857;
+    }
+
+    .alert-error {
+        background: var(--danger-bg);
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 24px 0;
+    }
+
+    /* ── SPINNER OVERLAY ── */
+    .spinner-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(254,252,239,.95);
+        z-index: 999;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .spinner-overlay.active { display: flex; }
+
+    .spinner {
+        width: 56px;
+        height: 56px;
+        border: 5px solid var(--border);
+        border-top-color: var(--plum);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .spinner-text { color: var(--text); font-size: 1rem; }
+
+    /* ── IMAGE UPLOAD ── */
+    .image-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+
+    .image-option-btn {
+        border: 2px solid var(--border);
+        background: #fff;
+        border-radius: 12px;
+        padding: 16px;
+        text-align: center;
+        cursor: pointer;
+        font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 700;
+        color: var(--plum);
+        transition: all 0.2s;
+    }
+
+    .image-option-btn:focus { outline: 2px solid var(--plum); outline-offset: 2px; }
+
+    .image-drop-zone {
+        border: 2px dashed var(--border-dark);
+        border-radius: 14px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: border-color .2s, background .2s;
+        background: var(--milk);
+        font-size: 0.85rem;
+        color: var(--text-muted);
+    }
+
+    .image-drop-zone.dragover {
+        border-color: var(--plum);
+        background: var(--milk-dark);
+    }
+
+    .image-previews {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 16px;
+    }
+
+    .image-preview {
+        position: relative;
+        width: 100px;
+        height: 100px;
+        flex-shrink: 0;
+    }
+
+    .image-preview img {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 2px solid var(--border);
+    }
+
+    .image-preview .remove-btn {
+        position: absolute;
+        top: -8px;
+        inset-inline-end: -8px;
+        background: var(--danger);
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        width: 22px;
+        height: 22px;
+        cursor: pointer;
+        font-size: 12px;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* ── CURRENT IMAGES (EDIT MODE) ── */
+    .current-images { margin-bottom: 18px; }
+
+    .current-images label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .current-images-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .current-image-item {
+        position: relative;
+        width: 100px;
+        height: 100px;
+        cursor: pointer;
+        display: block;
+    }
+
+    .current-image-item img {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 2px solid var(--border);
+    }
+
+    .current-image-item input[type="checkbox"] {
+        position: absolute;
+        top: 4px;
+        inset-inline-end: 4px;
+        z-index: 10;
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+    }
+
+    /* ── DESKTOP CAMERA MODAL ── */
+    .camera-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.85);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .camera-modal.active { display: flex; }
+
+    .camera-modal-content {
+        background: #fff;
+        border-radius: 16px;
+        padding: 20px;
+        width: 100%;
+        max-width: 500px;
+        text-align: center;
+        position: relative;
+        box-shadow: var(--shadow-lg);
+    }
+
+    .camera-modal-content h3 {
+        font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        margin-bottom: 12px;
+        color: var(--plum);
+    }
+
+    .camera-modal-content video {
+        width: 100%;
+        max-height: 350px;
+        background: #000;
+        border-radius: 10px;
+        transform: scaleX(-1);
+    }
+
+    .camera-modal-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 15px;
+    }
+
+    .camera-modal-actions .btn-capture {
+        background: var(--plum);
+        color: var(--milk);
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .camera-modal-actions .btn-cancel {
+        background: var(--danger);
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+        nav {
+            flex-direction: row;
+            flex-wrap: wrap;
+            height: auto;
+            padding: 10px 14px;
+            gap: 8px 10px;
+            justify-content: center;
+        }
+        .nav-brand {
+            flex: 1 1 100%;
+            text-align: center;
+            font-size: 1.15rem;
+        }
+        .nav-links {
+            flex: 1 1 100%;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px 6px;
+        }
+        .nav-links a {
+            font-size: 0.82rem;
+            padding: 5px 10px;
+        }
+        .nav-user {
+            flex: 1 1 100%;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px 10px;
+        }
+        .nav-user > span { font-size: 0.82rem; }
+        .btn-logout { padding: 5px 12px; font-size: 0.82rem; }
+        .lang-switch a { padding: 3px 8px; font-size: 0.78rem; }
+        .form-row, .form-row.three { grid-template-columns: 1fr; gap: 14px; }
+        .card { padding: 18px 14px; }
+        .main { padding: 18px 14px 36px; }
+        .page-title { font-size: 1.5rem; }
+        .items-table { min-width: 600px; }
+        .image-options { grid-template-columns: 1fr; }
+        .type-label { padding: 12px 10px; font-size: 0.88rem; }
+        .cust-drop { max-height: 220px; }
+        /* Prevent iOS Safari from zooming when an input receives focus */
+        input, select, textarea { font-size: 16px !important; }
+    }
+
+    @media (max-width: 600px) {
+        .type-selector .type-label { min-width: 0; flex: 1 1 45%; }
+        .btn { padding: 11px 18px; font-size: 0.95rem; }
+        .btn-submit { font-size: 1rem; padding: 14px; }
+        .camera-modal-actions { flex-wrap: wrap; }
+    }
+
+    /* Logical direction support: toggle knob slides toward the end side */
+    html[dir="ltr"] .switch.on::after { transform: translateX(16px); }
+</style>
     <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Cairo', sans-serif; background: #f4f6fb; color: #1e2a4a; min-height: 100vh; }
-        nav { background: #182235; padding: 0 32px; height: 64px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 12px rgba(0,0,20,.15); position: sticky; top: 0; z-index: 100; }
-        .nav-brand { font-size: 1.4rem; font-weight: 800; color: #fff; }
-        .nav-brand span { background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-        .nav-links { display: flex; align-items: center; gap: 16px; }
-        .nav-links a { color: #93a5c4; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 6px 14px; border-radius: 8px; transition: background .2s, color .2s; white-space: nowrap; }
-        .nav-links a:hover { background: rgba(255,255,255,.1); color: #fff; }
-        .nav-links a.active, .nav-links a.active { color: #fff !important; background: rgba(255,255,255,.12) !important; }
-        .nav-user { display: flex; align-items: center; gap: 12px; }
-        .nav-user span { color: #c7d2e7; font-weight: 600; font-size: 0.9rem; }
-        .btn-logout { background: rgba(239,68,68,.15); color: #fca5a5; border: none; border-radius: 8px; padding: 6px 14px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
-        .btn-logout:hover { background: rgba(239,68,68,.28); }
+        /* ── TASKS SPECIFIC STYLES ── */
         .main { max-width: 1100px; margin: 32px auto; padding: 0 20px; }
-        .page-title { font-size: 1.7rem; font-weight: 800; margin-bottom: 4px; }
-        .page-sub { color: #6b7280; font-size: .9rem; margin-bottom: 24px; }
-        .alert-success { background: #d1fae5; border: 1px solid #6ee7b7; color: #065f46; border-radius: 10px; padding: 12px 16px; margin-bottom: 20px; font-weight: 600; }
-        .alert-error { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; border-radius: 10px; padding: 12px 16px; margin-bottom: 20px; font-weight: 600; }
-        .card { background: #fff; border-radius: 18px; box-shadow: 0 2px 16px rgba(60,80,180,.08); padding: 24px; margin-bottom: 24px; }
-        .card-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+        .page-title { font-size: 1.7rem; font-weight: 800; color: var(--plum); margin-bottom: 4px; }
+        .page-sub { color: var(--text-muted); font-size: .9rem; margin-bottom: 24px; }
+
+        .alert-success { background: var(--success-bg); border: 1px solid #6ee7b7; color: var(--success); border-radius: 10px; padding: 12px 16px; margin-bottom: 20px; font-weight: 600; }
+        .alert-error { background: var(--danger-bg); border: 1px solid #fecaca; color: var(--danger); border-radius: 10px; padding: 12px 16px; margin-bottom: 20px; font-weight: 600; }
+
+        .card { background: #fff; border-radius: 18px; box-shadow: var(--shadow); padding: 24px; margin-bottom: 24px; }
+        .card-title { font-size: 1.05rem; font-weight: 800; color: var(--plum); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+
         .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
         .form-grid .full { grid-column: 1 / -1; }
-        label { display: block; font-size: .85rem; font-weight: 700; color: #475569; margin-bottom: 6px; }
-        input[type=text], input[type=date], select, textarea { width: 100%; border: 2px solid #e5eaf4; border-radius: 10px; padding: 10px 14px; font-family: 'Cairo', sans-serif; font-size: .92rem; color: #1e2a4a; outline: none; background: #fff; }
-        input:focus, select:focus, textarea:focus { border-color: #4f6ef7; }
+
+        label { display: block; font-size: .85rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+
+        input[type=text], input[type=date], select, textarea {
+            width: 100%; border: 2px solid var(--border); border-radius: 10px; padding: 10px 14px;
+            font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: .92rem; color: var(--text); outline: none; background: #fff;
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--plum); }
         textarea { resize: vertical; min-height: 70px; }
-        .btn-primary { background: linear-gradient(135deg, #4f6ef7, #8b5cf6); color: #fff; border: none; border-radius: 12px; padding: 11px 22px; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: .95rem; cursor: pointer; margin-top: 14px; }
-        .btn-primary:hover { opacity: .92; }
+
+        .btn-primary { background: var(--plum); color: var(--milk); border: none; border-radius: 10px; padding: 11px 22px; font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 800; font-size: .95rem; cursor: pointer; margin-top: 14px; }
+        .btn-primary:focus { outline: 2px solid var(--plum); outline-offset: 2px; }
+
         .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
-        .stat-card { background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 2px 12px rgba(60,80,180,.07); text-align: center; }
-        .stat-num { font-size: 1.7rem; font-weight: 800; }
-        .stat-label { font-size: .82rem; color: #6b7280; }
-        .table-card { background: #fff; border-radius: 18px; box-shadow: 0 2px 16px rgba(60,80,180,.08); overflow-x: auto; }
+        .stat-card { background: #fff; border-radius: 16px; padding: 16px; box-shadow: var(--shadow); text-align: center; }
+        .stat-num { font-size: 1.7rem; font-weight: 800; color: var(--plum); }
+        .stat-label { font-size: .82rem; color: var(--text-muted); }
+
+        .table-card { background: #fff; border-radius: 18px; box-shadow: var(--shadow); overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; min-width: 720px; }
-        thead th { background: #f8f9ff; color: #4f6ef7; font-size: .83rem; font-weight: 700; padding: 12px 16px; text-align: right; border-bottom: 2px solid #e8ecf5; }
-        tbody tr { border-bottom: 1px solid #f0f2f8; vertical-align: top; }
+        thead th { background: var(--milk); color: var(--plum); font-size: .83rem; font-weight: 700; padding: 12px 16px; text-align: start; border-bottom: 2px solid var(--border); }
+        tbody tr { border-bottom: 1px solid var(--border); vertical-align: top; }
         tbody tr:last-child { border-bottom: none; }
-        tbody tr.done { background: #f0fdf4; }
-        tbody td { padding: 13px 16px; font-size: .9rem; color: #374151; }
+        tbody tr.done { background: var(--success-bg); }
+        tbody td { padding: 13px 16px; font-size: .9rem; color: var(--text); }
+
         .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: .76rem; font-weight: 700; }
-        .badge-done { background: #d1fae5; color: #065f46; }
-        .badge-pending { background: #fef3c7; color: #92400e; }
-        .badge-overdue { background: #fee2e2; color: #b91c1c; }
-        .btn { border: none; border-radius: 8px; padding: 6px 14px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: .83rem; cursor: pointer; text-decoration: none; display: inline-block; }
-        .btn-done { background: #d1fae5; color: #065f46; }
-        .btn-done:hover { background: #a7f3d0; }
-        .btn-reopen { background: #fef3c7; color: #92400e; }
-        .btn-reopen:hover { background: #fde68a; }
-        .btn-edit { background: #eff6ff; color: #1d4ed8; }
-        .btn-edit:hover { background: #dbeafe; }
-        .btn-del { background: #fef2f2; color: #b91c1c; }
-        .btn-del:hover { background: #fee2e2; }
+        .badge-done { background: var(--success-bg); color: var(--success); }
+        .badge-pending { background: var(--warning-bg); color: #92400e; }
+        .badge-overdue { background: var(--danger-bg); color: var(--danger); }
+
+        .btn { border: none; border-radius: 8px; padding: 6px 14px; font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 700; font-size: .83rem; cursor: pointer; text-decoration: none; display: inline-block; }
+        .btn-done { background: var(--success-bg); color: var(--success); }
+        .btn-reopen { background: var(--warning-bg); color: #92400e; }
+        .btn-edit { background: var(--milk); color: var(--plum); }
+        .btn-del { background: var(--danger-bg); color: var(--danger); }
+
         .actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
-        .task-title { font-weight: 800; color: #1e2a4a; }
-        .task-title.done-text { text-decoration: line-through; color: #9ca3af; }
-        .task-desc { font-size: .83rem; color: #6b7280; margin-top: 4px; white-space: pre-line; }
-        .meta { font-size: .78rem; color: #9ca3af; margin-top: 6px; }
-        details.edit-box { margin-top: 10px; background: #f8f9ff; border: 1px solid #e8ecf5; border-radius: 12px; padding: 12px 14px; }
-        details.edit-box summary { cursor: pointer; font-weight: 800; color: #4f6ef7; font-size: .85rem; }
-        .empty-state { text-align: center; padding: 48px 24px; color: #9ca3af; }
-        .empty-state .icon { font-size: 3rem; margin-bottom: 10px; }
+        .task-title { font-weight: 800; color: var(--plum); }
+        .task-title.done-text { text-decoration: line-through; color: var(--text-light); }
+        .task-desc { font-size: .83rem; color: var(--text-muted); margin-top: 4px; white-space: pre-line; }
+        .meta { font-size: .78rem; color: var(--text-light); margin-top: 6px; }
+
+        details.edit-box { margin-top: 10px; background: var(--milk); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+        details.edit-box summary { cursor: pointer; font-weight: 800; color: var(--plum); font-size: .85rem; }
+
+        .empty-state { text-align: center; padding: 48px 24px; color: var(--text-light); }
+        .empty-state h3 { color: var(--text); }
+
         /* ── Employee autocomplete ── */
         .emp-picker { position: relative; }
         .emp-list {
             position: absolute; top: 100%; right: 0; left: 0; z-index: 50;
-            background: #fff; border: 2px solid #e5eaf4; border-top: none;
+            background: #fff; border: 2px solid var(--border); border-top: none;
             border-radius: 0 0 10px 10px; max-height: 220px; overflow-y: auto;
             box-shadow: 0 10px 24px rgba(30,42,74,.12); display: none;
         }
         .emp-list.open { display: block; }
-        .emp-item { padding: 9px 14px; cursor: pointer; font-size: .9rem; border-bottom: 1px solid #f1f5f9; }
+        .emp-item { padding: 9px 14px; cursor: pointer; font-size: .9rem; border-bottom: 1px solid var(--border); }
         .emp-item:last-child { border-bottom: none; }
-        .emp-item:hover, .emp-item.highlight { background: #f0f4ff; }
-        .emp-item .emp-name { font-weight: 700; color: #1e2a4a; }
-        .emp-item .emp-mail { font-size: .76rem; color: #9ca3af; }
-        .emp-item mark { background: #fef08a; border-radius: 3px; padding: 0 2px; }
-        .emp-empty { padding: 10px 14px; font-size: .85rem; color: #9ca3af; }
+        .emp-item.highlight { background: var(--milk); }
+        .emp-item .emp-name { font-weight: 700; color: var(--plum); }
+        .emp-item .emp-mail { font-size: .76rem; color: var(--text-light); }
+        .emp-item mark { background: var(--warning-bg); border-radius: 3px; padding: 0 2px; }
+        .emp-empty { padding: 10px 14px; font-size: .85rem; color: var(--text-light); }
         .emp-clear {
-            position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
-            background: #f1f5f9; border: none; border-radius: 50%; width: 22px; height: 22px;
-            font-size: 12px; cursor: pointer; color: #64748b; display: none; line-height: 1;
+            position: absolute; inset-inline-end: 10px; top: 50%; transform: translateY(-50%);
+            background: var(--milk-dark); border: none; border-radius: 50%; width: 22px; height: 22px;
+            font-size: 12px; cursor: pointer; color: var(--text-muted); display: none; line-height: 1;
         }
         .emp-clear.show { display: block; }
+
         @media (max-width: 768px) {
-            nav { flex-direction: column; height: auto; padding: 14px; gap: 12px; }
-            .nav-links { flex-wrap: wrap; justify-content: center; }
             .form-grid { grid-template-columns: 1fr; }
-            .stats-row { grid-template-columns: 1fr; }
+            .stats-row { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .stat-card { padding: 12px 8px; }
+            .stat-num { font-size: 1.45rem; }
+            .stat-label { font-size: 0.74rem; }
+            .main { margin: 18px auto; padding: 0 14px; }
+            .page-title { font-size: 1.5rem; }
         }
     </style>
 </head>
@@ -103,31 +890,33 @@
 <nav>
             <div class="nav-brand">سنداتي | <span>لوحة المدير</span></div>
         <div class="nav-links">
-                    <a href="./index.html">سند جديد</a>
-            <a href="./history.html">سنداتي</a>
+                    <a href="./index.html" class="">سند جديد</a>
+            <a href="./history.html" class="">سنداتي</a>
             <a href="./tasks.html" class="active">المهام</a>
-            <a href="./admin-vouchers.html">السندات العامة</a>
-            <a href="./admin.html">المستخدمين</a>
+            <a href="./admin-vouchers.html" class="">السندات العامة</a>
+            <a href="./admin.html" class="">المستخدمين</a>
             </div>
     <div class="nav-user">
-        <span>Ammar Al-Saadi</span>
-        <form method="POST" action="#demo-preview" style="display:inline;">
-            <input type="hidden" name="_token" value="rS17c7SfwIgX6vN33auN3ctNn1h5DzGoJMHPZb07" autocomplete="off">            <button type="submit" class="btn-logout">خروج</button>
+        <div class="lang-switch " role="group" aria-label="اللغة">
+    <a href="./tasks.html" class="active" lang="ar">العربية</a>
+    <a href="en/tasks.html" class="" lang="en">English</a>
+</div>
+        <span>المدير</span>
+        <form method="POST" action="#demo-preview" style="display:inline;" data-demo-preview="/logout">            <button type="submit" class="btn-logout">خروج</button>
         </form>
     </div>
 </nav>
 
 <div class="main">
         
-    <div class="page-title">✅ المهام</div>
+    <div class="page-title">المهام</div>
     <div class="page-sub">
                     أضف مهام للموظفين وتابع إنجازهم — الموظف يضع check عند الانتهاء وأنت فقط من يعدل.
             </div>
 
         <div class="card">
-        <div class="card-title">＋ إضافة مهمة جديدة لموظف</div>
-        <form method="POST" action="#demo-preview">
-            <input type="hidden" name="_token" value="rS17c7SfwIgX6vN33auN3ctNn1h5DzGoJMHPZb07" autocomplete="off">            <div class="form-grid">
+        <div class="card-title">+ إضافة مهمة جديدة لموظف</div>
+        <form method="POST" action="#demo-preview" data-demo-preview="/tasks">            <div class="form-grid">
                 <div>
                     <label>عنوان المهمة *</label>
                     <div class="emp-picker">
@@ -141,7 +930,7 @@
                     <div class="emp-picker">
                         <input type="text" id="empSearch" autocomplete="off"
                                value="">
-                        <button type="button" class="emp-clear" id="empClear" title="مسح">✕</button>
+                        <button type="button" class="emp-clear" id="empClear" title="مسح">×</button>
                         <input type="hidden" name="assigned_to" id="empId" value="">
                         <div class="emp-list" id="empList"></div>
                     </div>
@@ -164,16 +953,16 @@
     </div>
     
         <div class="stats-row">
-        <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">إجمالي المهام</div></div>
-        <div class="stat-card"><div class="stat-num" style="color:#059669;">1</div><div class="stat-label">منجزة ✅</div></div>
-        <div class="stat-card"><div class="stat-num" style="color:#d97706;">1</div><div class="stat-label">قيد التنفيذ ⏳</div></div>
+        <div class="stat-card"><div class="stat-num">5</div><div class="stat-label">إجمالي المهام</div></div>
+        <div class="stat-card"><div class="stat-num" style="color:var(--success);">3</div><div class="stat-label">منجزة</div></div>
+        <div class="stat-card"><div class="stat-num" style="color:var(--warning);">2</div><div class="stat-label">قيد التنفيذ</div></div>
     </div>
 
     <div class="table-card">
                     <table>
                 <thead>
                     <tr>
-                        <th style="width:36px;">✓</th>
+                        <th style="width:36px;"></th>
                         <th>المهمة</th>
                                                     <th>الموظف</th>
                                                 <th>الاستحقاق</th>
@@ -184,51 +973,48 @@
                 <tbody>
                                                                     <tr class="">
                             <td style="text-align:center;">
-                                <form method="POST" action="#demo-preview">
-                                    <input type="hidden" name="_token" value="rS17c7SfwIgX6vN33auN3ctNn1h5DzGoJMHPZb07" autocomplete="off">                                    <input type="checkbox" 
-                                           onchange="this.form.submit()" title="تحديد كمنجزة"
-                                           style="width:20px;height:20px;cursor:pointer;accent-color:#10b981;">
+                                <form method="POST" action="#demo-preview" data-demo-preview="/tasks/2/toggle">                                    <input type="checkbox" data-demo-submit="1" title="تحديد كمنجزة"
+                                           style="width:20px;height:20px;cursor:pointer;accent-color:var(--success);">
                                 </form>
                             </td>
                             <td>
-                                <div class="task-title ">إعداد راوتر وسويتش فرع الطابق الثالث</div>
-                                                                    <div class="task-desc">برمجة بوابة الإنترنت وعزل شبكة الضيوف VLAN</div>
+                                <div class="task-title ">مهمة تجريبية 2: توصيل قطع غيار المطعم</div>
+                                                                    <div class="task-desc">تجهيز وتوصيل الشفرات الإضافية لمطعم الديوان.</div>
                                                                                                     <div style="margin-top:5px;">
-                                        <a href="tel:0790001122" style="display:inline-block;background:#eff6ff;color:#1d4ed8;border-radius:20px;padding:2px 12px;font-size:.8rem;font-weight:700;text-decoration:none;direction:ltr;">📞 0790001122</a>
+                                        <a href="tel:0792222222" style="display:inline-block;background:var(--milk);color:var(--plum);border-radius:20px;padding:2px 12px;font-size:.8rem;font-weight:700;text-decoration:none;direction:ltr;">0792222222</a>
                                     </div>
                                                                 <div class="meta">
-                                    أُنشئت 17/12/2026 02:39
-                                     — بواسطة Ammar Al-Saadi                                                                     </div>
+                                    أُنشئت 15/10/2026 08:17
+                                     — بواسطة المدير                                                                     </div>
 
                                                                 <details class="edit-box">
-                                    <summary>✏️ تعديل المهمة</summary>
-                                    <form method="POST" action="#demo-preview" style="margin-top:12px;">
-                                        <input type="hidden" name="_token" value="rS17c7SfwIgX6vN33auN3ctNn1h5DzGoJMHPZb07" autocomplete="off">                                        <input type="hidden" name="_method" value="PUT">                                        <div class="form-grid">
+                                    <summary>تعديل المهمة</summary>
+                                    <form method="POST" action="#demo-preview" style="margin-top:12px;" data-demo-preview="/tasks/2">                                        <input type="hidden" name="_method" value="PUT">                                        <div class="form-grid">
                                             <div>
                                                 <label>العنوان *</label>
-                                                <input type="text" name="title" value="إعداد راوتر وسويتش فرع الطابق الثالث" required>
+                                                <input type="text" name="title" value="مهمة تجريبية 2: توصيل قطع غيار المطعم" required>
                                             </div>
                                             <div>
                                                 <label>الموظف *</label>
                                                 <div class="emp-picker">
-                                                    <input type="text" id="empSearch-1"
-                                                           autocomplete="off" value="Ammar Al-Saadi">
-                                                    <button type="button" class="emp-clear" id="empClear-1" title="مسح">✕</button>
-                                                    <input type="hidden" name="assigned_to" id="empId-1" value="1">
-                                                    <div class="emp-list" id="empList-1"></div>
+                                                    <input type="text" id="empSearch-2"
+                                                           autocomplete="off" value="سارة خالد">
+                                                    <button type="button" class="emp-clear" id="empClear-2" title="مسح">×</button>
+                                                    <input type="hidden" name="assigned_to" id="empId-2" value="3">
+                                                    <div class="emp-list" id="empList-2"></div>
                                                 </div>
                                             </div>
                                             <div>
                                                 <label>الاستحقاق</label>
-                                                <input type="date" name="due_date" value="2026-12-18">
+                                                <input type="date" name="due_date" value="2026-10-20">
                                             </div>
                                             <div>
                                                 <label>رقم هاتف العميل</label>
-                                                <input type="text" name="customer_phone" value="0790001122" inputmode="tel" style="direction:ltr;text-align:right;">
+                                                <input type="text" name="customer_phone" value="0792222222" inputmode="tel" style="direction:ltr;text-align:right;">
                                             </div>
                                             <div>
                                                 <label>الوصف</label>
-                                                <input type="text" name="description" value="برمجة بوابة الإنترنت وعزل شبكة الضيوف VLAN">
+                                                <input type="text" name="description" value="تجهيز وتوصيل الشفرات الإضافية لمطعم الديوان.">
                                             </div>
                                         </div>
                                         <button type="submit" class="btn-primary" style="margin-top:12px;">حفظ التعديل</button>
@@ -236,75 +1022,140 @@
                                 </details>
                                                             </td>
                                                             <td>
-                                    <strong>Ammar Al-Saadi</strong>
-                                    <div class="meta" style="margin-top:2px;">demo@sanadat.local</div>
+                                    <strong>سارة خالد</strong>
+                                    <div class="meta" style="margin-top:2px;">sara@example.com</div>
                                 </td>
                                                         <td>
-                                                                    18/12/2026
+                                                                    20/10/2026
+                                                                            <div><span class="badge badge-overdue">متأخرة</span></div>
                                                                                                 </td>
                             <td>
-                                                                    <span class="badge badge-pending">قيد التنفيذ ⏳</span>
+                                                                    <span class="badge badge-pending">قيد التنفيذ</span>
                                                             </td>
                             <td>
                                 <div class="actions">
-                                    <form method="POST" action="#demo-preview">
-                                        <input type="hidden" name="_token" value="rS17c7SfwIgX6vN33auN3ctNn1h5DzGoJMHPZb07" autocomplete="off">                                                                                    <button type="submit" class="btn btn-done">تم ✅</button>
+                                    <form method="POST" action="#demo-preview" data-demo-preview="/tasks/2/toggle">                                                                                    <button type="submit" class="btn btn-done">تم</button>
                                                                             </form>
-                                                                            <form method="POST" action="#demo-preview"
-                                              onsubmit="return confirm('هل أنت متأكد من حذف هذه المهمة؟')">
-                                            <input type="hidden" name="_token" value="rS17c7SfwIgX6vN33auN3ctNn1h5DzGoJMHPZb07" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="btn btn-del">حذف</button>
+                                                                            <form method="POST" action="#demo-preview" data-demo-preview="/tasks/2">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="btn btn-del">حذف</button>
+                                        </form>
+                                                                    </div>
+                            </td>
+                        </tr>
+                                                                    <tr class="">
+                            <td style="text-align:center;">
+                                <form method="POST" action="#demo-preview" data-demo-preview="/tasks/3/toggle">                                    <input type="checkbox" data-demo-submit="1" title="تحديد كمنجزة"
+                                           style="width:20px;height:20px;cursor:pointer;accent-color:var(--success);">
+                                </form>
+                            </td>
+                            <td>
+                                <div class="task-title ">مهمة تجريبية 3: كشف موقع العيادة</div>
+                                                                    <div class="task-desc">زيارة عيادة الشفاء ورفع قياسات التركيب.</div>
+                                                                                                    <div style="margin-top:5px;">
+                                        <a href="tel:0793333333" style="display:inline-block;background:var(--milk);color:var(--plum);border-radius:20px;padding:2px 12px;font-size:.8rem;font-weight:700;text-decoration:none;direction:ltr;">0793333333</a>
+                                    </div>
+                                                                <div class="meta">
+                                    أُنشئت 15/10/2026 08:17
+                                     — بواسطة المدير                                                                     </div>
+
+                                                                <details class="edit-box">
+                                    <summary>تعديل المهمة</summary>
+                                    <form method="POST" action="#demo-preview" style="margin-top:12px;" data-demo-preview="/tasks/3">                                        <input type="hidden" name="_method" value="PUT">                                        <div class="form-grid">
+                                            <div>
+                                                <label>العنوان *</label>
+                                                <input type="text" name="title" value="مهمة تجريبية 3: كشف موقع العيادة" required>
+                                            </div>
+                                            <div>
+                                                <label>الموظف *</label>
+                                                <div class="emp-picker">
+                                                    <input type="text" id="empSearch-3"
+                                                           autocomplete="off" value="محمد العلي">
+                                                    <button type="button" class="emp-clear" id="empClear-3" title="مسح">×</button>
+                                                    <input type="hidden" name="assigned_to" id="empId-3" value="4">
+                                                    <div class="emp-list" id="empList-3"></div>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <label>الاستحقاق</label>
+                                                <input type="date" name="due_date" value="2026-10-16">
+                                            </div>
+                                            <div>
+                                                <label>رقم هاتف العميل</label>
+                                                <input type="text" name="customer_phone" value="0793333333" inputmode="tel" style="direction:ltr;text-align:right;">
+                                            </div>
+                                            <div>
+                                                <label>الوصف</label>
+                                                <input type="text" name="description" value="زيارة عيادة الشفاء ورفع قياسات التركيب.">
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="btn-primary" style="margin-top:12px;">حفظ التعديل</button>
+                                    </form>
+                                </details>
+                                                            </td>
+                                                            <td>
+                                    <strong>محمد العلي</strong>
+                                    <div class="meta" style="margin-top:2px;">mohammad@example.com</div>
+                                </td>
+                                                        <td>
+                                                                    16/10/2026
+                                                                            <div><span class="badge badge-overdue">متأخرة</span></div>
+                                                                                                </td>
+                            <td>
+                                                                    <span class="badge badge-pending">قيد التنفيذ</span>
+                                                            </td>
+                            <td>
+                                <div class="actions">
+                                    <form method="POST" action="#demo-preview" data-demo-preview="/tasks/3/toggle">                                                                                    <button type="submit" class="btn btn-done">تم</button>
+                                                                            </form>
+                                                                            <form method="POST" action="#demo-preview" data-demo-preview="/tasks/3">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="btn btn-del">حذف</button>
                                         </form>
                                                                     </div>
                             </td>
                         </tr>
                                                                     <tr class="done">
                             <td style="text-align:center;">
-                                <form method="POST" action="#demo-preview">
-                                    <input type="hidden" name="_token" value="rS17c7SfwIgX6vN33auN3ctNn1h5DzGoJMHPZb07" autocomplete="off">                                    <input type="checkbox" checked
-                                           onchange="this.form.submit()" title="تحديد كمنجزة"
-                                           style="width:20px;height:20px;cursor:pointer;accent-color:#10b981;">
+                                <form method="POST" action="#demo-preview" data-demo-preview="/tasks/1/toggle">                                    <input type="checkbox" checked data-demo-submit="1" title="تحديد كمنجزة"
+                                           style="width:20px;height:20px;cursor:pointer;accent-color:var(--success);">
                                 </form>
                             </td>
                             <td>
-                                <div class="task-title done-text">تفعيل الربط البعيد لكاميرات المراقبة على هواتف الإدارة</div>
-                                                                    <div class="task-desc">اختبار الاتصال الخارجي وتدريب العميل</div>
+                                <div class="task-title done-text">مهمة تجريبية 1: متابعة صيانة شركة الأمل</div>
+                                                                    <div class="task-desc">الاتصال بالعميل للتأكد من رضاه عن الصيانة الدورية.</div>
                                                                                                     <div style="margin-top:5px;">
-                                        <a href="tel:0770003344" style="display:inline-block;background:#eff6ff;color:#1d4ed8;border-radius:20px;padding:2px 12px;font-size:.8rem;font-weight:700;text-decoration:none;direction:ltr;">📞 0770003344</a>
+                                        <a href="tel:0791111111" style="display:inline-block;background:var(--milk);color:var(--plum);border-radius:20px;padding:2px 12px;font-size:.8rem;font-weight:700;text-decoration:none;direction:ltr;">0791111111</a>
                                     </div>
                                                                 <div class="meta">
-                                    أُنشئت 17/12/2026 02:39
-                                     — بواسطة Ammar Al-Saadi                                                                             — أُنجزت 17/12/2026 02:39
+                                    أُنشئت 15/10/2026 08:17
+                                     — بواسطة المدير                                                                             — أُنجزت 19/12/2026 16:00
                                                                     </div>
 
                                                                 <details class="edit-box">
-                                    <summary>✏️ تعديل المهمة</summary>
-                                    <form method="POST" action="#demo-preview" style="margin-top:12px;">
-                                        <input type="hidden" name="_token" value="rS17c7SfwIgX6vN33auN3ctNn1h5DzGoJMHPZb07" autocomplete="off">                                        <input type="hidden" name="_method" value="PUT">                                        <div class="form-grid">
+                                    <summary>تعديل المهمة</summary>
+                                    <form method="POST" action="#demo-preview" style="margin-top:12px;" data-demo-preview="/tasks/1">                                        <input type="hidden" name="_method" value="PUT">                                        <div class="form-grid">
                                             <div>
                                                 <label>العنوان *</label>
-                                                <input type="text" name="title" value="تفعيل الربط البعيد لكاميرات المراقبة على هواتف الإدارة" required>
+                                                <input type="text" name="title" value="مهمة تجريبية 1: متابعة صيانة شركة الأمل" required>
                                             </div>
                                             <div>
                                                 <label>الموظف *</label>
                                                 <div class="emp-picker">
-                                                    <input type="text" id="empSearch-2"
-                                                           autocomplete="off" value="طارق المنصور">
-                                                    <button type="button" class="emp-clear" id="empClear-2" title="مسح">✕</button>
-                                                    <input type="hidden" name="assigned_to" id="empId-2" value="2">
-                                                    <div class="emp-list" id="empList-2"></div>
+                                                    <input type="text" id="empSearch-1"
+                                                           autocomplete="off" value="أحمد محمد">
+                                                    <button type="button" class="emp-clear" id="empClear-1" title="مسح">×</button>
+                                                    <input type="hidden" name="assigned_to" id="empId-1" value="2">
+                                                    <div class="emp-list" id="empList-1"></div>
                                                 </div>
                                             </div>
                                             <div>
                                                 <label>الاستحقاق</label>
-                                                <input type="date" name="due_date" value="2026-12-16">
+                                                <input type="date" name="due_date" value="2026-10-18">
                                             </div>
                                             <div>
                                                 <label>رقم هاتف العميل</label>
-                                                <input type="text" name="customer_phone" value="0770003344" inputmode="tel" style="direction:ltr;text-align:right;">
+                                                <input type="text" name="customer_phone" value="0791111111" inputmode="tel" style="direction:ltr;text-align:right;">
                                             </div>
                                             <div>
                                                 <label>الوصف</label>
-                                                <input type="text" name="description" value="اختبار الاتصال الخارجي وتدريب العميل">
+                                                <input type="text" name="description" value="الاتصال بالعميل للتأكد من رضاه عن الصيانة الدورية.">
                                             </div>
                                         </div>
                                         <button type="submit" class="btn-primary" style="margin-top:12px;">حفظ التعديل</button>
@@ -312,23 +1163,157 @@
                                 </details>
                                                             </td>
                                                             <td>
-                                    <strong>طارق المنصور</strong>
-                                    <div class="meta" style="margin-top:2px;">engineer@sanadat.local</div>
+                                    <strong>أحمد محمد</strong>
+                                    <div class="meta" style="margin-top:2px;">ahmad@example.com</div>
                                 </td>
                                                         <td>
-                                                                    16/12/2026
+                                                                    18/10/2026
                                                                                                 </td>
                             <td>
-                                                                    <span class="badge badge-done">منجزة ✅</span>
+                                                                    <span class="badge badge-done">منجزة</span>
                                                             </td>
                             <td>
                                 <div class="actions">
-                                    <form method="POST" action="#demo-preview">
-                                        <input type="hidden" name="_token" value="rS17c7SfwIgX6vN33auN3ctNn1h5DzGoJMHPZb07" autocomplete="off">                                                                                    <button type="submit" class="btn btn-reopen">إعادة فتح</button>
+                                    <form method="POST" action="#demo-preview" data-demo-preview="/tasks/1/toggle">                                                                                    <button type="submit" class="btn btn-reopen">إعادة فتح</button>
                                                                             </form>
-                                                                            <form method="POST" action="#demo-preview"
-                                              onsubmit="return confirm('هل أنت متأكد من حذف هذه المهمة؟')">
-                                            <input type="hidden" name="_token" value="rS17c7SfwIgX6vN33auN3ctNn1h5DzGoJMHPZb07" autocomplete="off">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="btn btn-del">حذف</button>
+                                                                            <form method="POST" action="#demo-preview" data-demo-preview="/tasks/1">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="btn btn-del">حذف</button>
+                                        </form>
+                                                                    </div>
+                            </td>
+                        </tr>
+                                                                    <tr class="done">
+                            <td style="text-align:center;">
+                                <form method="POST" action="#demo-preview" data-demo-preview="/tasks/4/toggle">                                    <input type="checkbox" checked data-demo-submit="1" title="تحديد كمنجزة"
+                                           style="width:20px;height:20px;cursor:pointer;accent-color:var(--success);">
+                                </form>
+                            </td>
+                            <td>
+                                <div class="task-title done-text">مهمة تجريبية 4: تسليم أجهزة المدرسة</div>
+                                                                    <div class="task-desc">إرجاع الأجهزة بعد الصيانة مع تقرير الفحص.</div>
+                                                                                                    <div style="margin-top:5px;">
+                                        <a href="tel:0794444444" style="display:inline-block;background:var(--milk);color:var(--plum);border-radius:20px;padding:2px 12px;font-size:.8rem;font-weight:700;text-decoration:none;direction:ltr;">0794444444</a>
+                                    </div>
+                                                                <div class="meta">
+                                    أُنشئت 15/10/2026 08:17
+                                     — بواسطة المدير                                                                             — أُنجزت 14/10/2026 08:17
+                                                                    </div>
+
+                                                                <details class="edit-box">
+                                    <summary>تعديل المهمة</summary>
+                                    <form method="POST" action="#demo-preview" style="margin-top:12px;" data-demo-preview="/tasks/4">                                        <input type="hidden" name="_method" value="PUT">                                        <div class="form-grid">
+                                            <div>
+                                                <label>العنوان *</label>
+                                                <input type="text" name="title" value="مهمة تجريبية 4: تسليم أجهزة المدرسة" required>
+                                            </div>
+                                            <div>
+                                                <label>الموظف *</label>
+                                                <div class="emp-picker">
+                                                    <input type="text" id="empSearch-4"
+                                                           autocomplete="off" value="فاطمة حسن">
+                                                    <button type="button" class="emp-clear" id="empClear-4" title="مسح">×</button>
+                                                    <input type="hidden" name="assigned_to" id="empId-4" value="5">
+                                                    <div class="emp-list" id="empList-4"></div>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <label>الاستحقاق</label>
+                                                <input type="date" name="due_date" value="2026-10-13">
+                                            </div>
+                                            <div>
+                                                <label>رقم هاتف العميل</label>
+                                                <input type="text" name="customer_phone" value="0794444444" inputmode="tel" style="direction:ltr;text-align:right;">
+                                            </div>
+                                            <div>
+                                                <label>الوصف</label>
+                                                <input type="text" name="description" value="إرجاع الأجهزة بعد الصيانة مع تقرير الفحص.">
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="btn-primary" style="margin-top:12px;">حفظ التعديل</button>
+                                    </form>
+                                </details>
+                                                            </td>
+                                                            <td>
+                                    <strong>فاطمة حسن</strong>
+                                    <div class="meta" style="margin-top:2px;">fatima@example.com</div>
+                                </td>
+                                                        <td>
+                                                                    13/10/2026
+                                                                                                </td>
+                            <td>
+                                                                    <span class="badge badge-done">منجزة</span>
+                                                            </td>
+                            <td>
+                                <div class="actions">
+                                    <form method="POST" action="#demo-preview" data-demo-preview="/tasks/4/toggle">                                                                                    <button type="submit" class="btn btn-reopen">إعادة فتح</button>
+                                                                            </form>
+                                                                            <form method="POST" action="#demo-preview" data-demo-preview="/tasks/4">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="btn btn-del">حذف</button>
+                                        </form>
+                                                                    </div>
+                            </td>
+                        </tr>
+                                                                    <tr class="done">
+                            <td style="text-align:center;">
+                                <form method="POST" action="#demo-preview" data-demo-preview="/tasks/5/toggle">                                    <input type="checkbox" checked data-demo-submit="1" title="تحديد كمنجزة"
+                                           style="width:20px;height:20px;cursor:pointer;accent-color:var(--success);">
+                                </form>
+                            </td>
+                            <td>
+                                <div class="task-title done-text">مهمة تجريبية 5: جرد المخزون</div>
+                                                                    <div class="task-desc">جرد شهري لقطع الغيار في المستودع.</div>
+                                                                                                <div class="meta">
+                                    أُنشئت 15/10/2026 08:17
+                                     — بواسطة المدير                                                                             — أُنجزت 11/10/2026 08:17
+                                                                    </div>
+
+                                                                <details class="edit-box">
+                                    <summary>تعديل المهمة</summary>
+                                    <form method="POST" action="#demo-preview" style="margin-top:12px;" data-demo-preview="/tasks/5">                                        <input type="hidden" name="_method" value="PUT">                                        <div class="form-grid">
+                                            <div>
+                                                <label>العنوان *</label>
+                                                <input type="text" name="title" value="مهمة تجريبية 5: جرد المخزون" required>
+                                            </div>
+                                            <div>
+                                                <label>الموظف *</label>
+                                                <div class="emp-picker">
+                                                    <input type="text" id="empSearch-5"
+                                                           autocomplete="off" value="عمر يوسف">
+                                                    <button type="button" class="emp-clear" id="empClear-5" title="مسح">×</button>
+                                                    <input type="hidden" name="assigned_to" id="empId-5" value="6">
+                                                    <div class="emp-list" id="empList-5"></div>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <label>الاستحقاق</label>
+                                                <input type="date" name="due_date" value="2026-10-10">
+                                            </div>
+                                            <div>
+                                                <label>رقم هاتف العميل</label>
+                                                <input type="text" name="customer_phone" value="" inputmode="tel" style="direction:ltr;text-align:right;">
+                                            </div>
+                                            <div>
+                                                <label>الوصف</label>
+                                                <input type="text" name="description" value="جرد شهري لقطع الغيار في المستودع.">
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="btn-primary" style="margin-top:12px;">حفظ التعديل</button>
+                                    </form>
+                                </details>
+                                                            </td>
+                                                            <td>
+                                    <strong>عمر يوسف</strong>
+                                    <div class="meta" style="margin-top:2px;">omar@example.com</div>
+                                </td>
+                                                        <td>
+                                                                    10/10/2026
+                                                                                                </td>
+                            <td>
+                                                                    <span class="badge badge-done">منجزة</span>
+                                                            </td>
+                            <td>
+                                <div class="actions">
+                                    <form method="POST" action="#demo-preview" data-demo-preview="/tasks/5/toggle">                                                                                    <button type="submit" class="btn btn-reopen">إعادة فتح</button>
+                                                                            </form>
+                                                                            <form method="POST" action="#demo-preview" data-demo-preview="/tasks/5">                                            <input type="hidden" name="_method" value="DELETE">                                            <button type="submit" class="btn btn-del">حذف</button>
                                         </form>
                                                                     </div>
                             </td>
@@ -339,9 +1324,11 @@
 </div>
 
 <script>
-const EMPLOYEES = [{"id":2,"name":"\u0637\u0627\u0631\u0642 \u0627\u0644\u0645\u0646\u0635\u0648\u0631","email":"engineer@sanadat.local"}];
-const TITLES = [{"t":"\u0625\u0639\u062f\u0627\u062f \u0631\u0627\u0648\u062a\u0631 \u0648\u0633\u0648\u064a\u062a\u0634 \u0641\u0631\u0639 \u0627\u0644\u0637\u0627\u0628\u0642 \u0627\u0644\u062b\u0627\u0644\u062b","d":"\u0628\u0631\u0645\u062c\u0629 \u0628\u0648\u0627\u0628\u0629 \u0627\u0644\u0625\u0646\u062a\u0631\u0646\u062a \u0648\u0639\u0632\u0644 \u0634\u0628\u0643\u0629 \u0627\u0644\u0636\u064a\u0648\u0641 VLAN"},{"t":"\u062a\u0641\u0639\u064a\u0644 \u0627\u0644\u0631\u0628\u0637 \u0627\u0644\u0628\u0639\u064a\u062f \u0644\u0643\u0627\u0645\u064a\u0631\u0627\u062a \u0627\u0644\u0645\u0631\u0627\u0642\u0628\u0629 \u0639\u0644\u0649 \u0647\u0648\u0627\u062a\u0641 \u0627\u0644\u0625\u062f\u0627\u0631\u0629","d":"\u0627\u062e\u062a\u0628\u0627\u0631 \u0627\u0644\u0627\u062a\u0635\u0627\u0644 \u0627\u0644\u062e\u0627\u0631\u062c\u064a \u0648\u062a\u062f\u0631\u064a\u0628 \u0627\u0644\u0639\u0645\u064a\u0644"}];
-const CUSTOMERS = [{"n":"\u0634\u0631\u0643\u0629 \u0627\u0644\u0623\u0641\u0642 \u0627\u0644\u062a\u062c\u0627\u0631\u064a\u0629","p":null},{"n":"\u0645\u062c\u0645\u0639 \u0627\u0644\u0623\u0639\u0645\u0627\u0644 \u0627\u0644\u062d\u062f\u064a\u062b","p":null},{"n":"\u0645\u0633\u062a\u0648\u062f\u0639\u0627\u062a \u0627\u0644\u0634\u0631\u0642 \u0627\u0644\u0644\u0648\u062c\u0633\u062a\u064a\u0629","p":null}];
+const EMPLOYEES = [{"id":2,"name":"\u0623\u062d\u0645\u062f \u0645\u062d\u0645\u062f","email":"ahmad@example.com"},{"id":3,"name":"\u0633\u0627\u0631\u0629 \u062e\u0627\u0644\u062f","email":"sara@example.com"},{"id":6,"name":"\u0639\u0645\u0631 \u064a\u0648\u0633\u0641","email":"omar@example.com"},{"id":5,"name":"\u0641\u0627\u0637\u0645\u0629 \u062d\u0633\u0646","email":"fatima@example.com"},{"id":4,"name":"\u0645\u062d\u0645\u062f \u0627\u0644\u0639\u0644\u064a","email":"mohammad@example.com"}];
+const TITLES = [{"t":"\u0645\u0647\u0645\u0629 \u062a\u062c\u0631\u064a\u0628\u064a\u0629 2: \u062a\u0648\u0635\u064a\u0644 \u0642\u0637\u0639 \u063a\u064a\u0627\u0631 \u0627\u0644\u0645\u0637\u0639\u0645","d":"\u062a\u062c\u0647\u064a\u0632 \u0648\u062a\u0648\u0635\u064a\u0644 \u0627\u0644\u0634\u0641\u0631\u0627\u062a \u0627\u0644\u0625\u0636\u0627\u0641\u064a\u0629 \u0644\u0645\u0637\u0639\u0645 \u0627\u0644\u062f\u064a\u0648\u0627\u0646."},{"t":"\u0645\u0647\u0645\u0629 \u062a\u062c\u0631\u064a\u0628\u064a\u0629 3: \u0643\u0634\u0641 \u0645\u0648\u0642\u0639 \u0627\u0644\u0639\u064a\u0627\u062f\u0629","d":"\u0632\u064a\u0627\u0631\u0629 \u0639\u064a\u0627\u062f\u0629 \u0627\u0644\u0634\u0641\u0627\u0621 \u0648\u0631\u0641\u0639 \u0642\u064a\u0627\u0633\u0627\u062a \u0627\u0644\u062a\u0631\u0643\u064a\u0628."},{"t":"\u0645\u0647\u0645\u0629 \u062a\u062c\u0631\u064a\u0628\u064a\u0629 1: \u0645\u062a\u0627\u0628\u0639\u0629 \u0635\u064a\u0627\u0646\u0629 \u0634\u0631\u0643\u0629 \u0627\u0644\u0623\u0645\u0644","d":"\u0627\u0644\u0627\u062a\u0635\u0627\u0644 \u0628\u0627\u0644\u0639\u0645\u064a\u0644 \u0644\u0644\u062a\u0623\u0643\u062f \u0645\u0646 \u0631\u0636\u0627\u0647 \u0639\u0646 \u0627\u0644\u0635\u064a\u0627\u0646\u0629 \u0627\u0644\u062f\u0648\u0631\u064a\u0629."},{"t":"\u0645\u0647\u0645\u0629 \u062a\u062c\u0631\u064a\u0628\u064a\u0629 4: \u062a\u0633\u0644\u064a\u0645 \u0623\u062c\u0647\u0632\u0629 \u0627\u0644\u0645\u062f\u0631\u0633\u0629","d":"\u0625\u0631\u062c\u0627\u0639 \u0627\u0644\u0623\u062c\u0647\u0632\u0629 \u0628\u0639\u062f \u0627\u0644\u0635\u064a\u0627\u0646\u0629 \u0645\u0639 \u062a\u0642\u0631\u064a\u0631 \u0627\u0644\u0641\u062d\u0635."},{"t":"\u0645\u0647\u0645\u0629 \u062a\u062c\u0631\u064a\u0628\u064a\u0629 5: \u062c\u0631\u062f \u0627\u0644\u0645\u062e\u0632\u0648\u0646","d":"\u062c\u0631\u062f \u0634\u0647\u0631\u064a \u0644\u0642\u0637\u0639 \u0627\u0644\u063a\u064a\u0627\u0631 \u0641\u064a \u0627\u0644\u0645\u0633\u062a\u0648\u062f\u0639."}];
+const CUSTOMERS = [{"n":"\u0634\u0631\u0643\u0629 \u0627\u0644\u0623\u0645\u0644 \u0644\u0644\u062a\u062c\u0627\u0631\u0629","p":null},{"n":"\u0645\u0637\u0639\u0645 \u0627\u0644\u062f\u064a\u0648\u0627\u0646","p":null},{"n":"\u0645\u062f\u0631\u0633\u0629 \u0627\u0644\u0646\u0648\u0631 \u0627\u0644\u0623\u0647\u0644\u064a\u0629","p":null},{"n":"\u0639\u064a\u0627\u062f\u0629 \u0627\u0644\u0634\u0641\u0627\u0621","p":null},{"n":"\u0635\u064a\u062f\u0644\u064a\u0629 \u0627\u0644\u0631\u0627\u0632\u064a","p":null}];
+const EMPTY_EMP = "\u0644\u0627 \u064a\u0648\u062c\u062f \u0645\u0648\u0638\u0641 \u0628\u0647\u0630\u0627 \u0627\u0644\u0627\u0633\u0645";
+const CUSTOMER_TAG = "\u0639\u0645\u064a\u0644";
 
 function norm(s) {
     return (s || '').toString().trim()
@@ -379,7 +1366,7 @@ function setupEmpPicker(searchId, hiddenId, listId, clearId) {
         const rows = matches(q);
         hiIndex = -1;
         if (!rows.length) {
-            list.innerHTML = '<div class="emp-empty">لا يوجد موظف بهذا الاسم</div>';
+            list.innerHTML = '<div class="emp-empty">' + EMPTY_EMP + '</div>';
         } else {
             list.innerHTML = rows.map(e =>
                 '<div class="emp-item" data-id="' + e.id + '" data-name="' + e.name.replace(/"/g, '&quot;') + '">' +
@@ -442,7 +1429,7 @@ function setupEmpPicker(searchId, hiddenId, listId, clearId) {
             const hid = form.querySelector('input[type=hidden][name=assigned_to]');
             if (!hid || !hid.value) {
                 e.preventDefault();
-                alert('يرجى اختيار الموظف من القائمة — اكتب بداية الاسم ثم اضغط على الموظف المطلوب.');
+                alert("\u064a\u0631\u062c\u0649 \u0627\u062e\u062a\u064a\u0627\u0631 \u0627\u0644\u0645\u0648\u0638\u0641 \u0645\u0646 \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u2014 \u0627\u0643\u062a\u0628 \u0628\u062f\u0627\u064a\u0629 \u0627\u0644\u0627\u0633\u0645 \u062b\u0645 \u0627\u0636\u063a\u0637 \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0638\u0641 \u0627\u0644\u0645\u0637\u0644\u0648\u0628.");
                 const txt = form.querySelector('input[type=text][id^=empSearch]');
                 if (txt) txt.focus();
             }
@@ -498,8 +1485,8 @@ function setupTitlePicker() {
         list.innerHTML = rows.map((e, i) => {
             if (e.kind === 'c') {
                 return '<div class="emp-item" data-i="' + i + '">' +
-                    '<div class="emp-name">👤 ' + esc(e.n) + '</div>' +
-                    (e.p ? '<div class="emp-mail">📞 ' + esc(e.p) + '</div>' : '<div class="emp-mail">عميل</div>') +
+                    '<div class="emp-name">' + esc(e.n) + '</div>' +
+                    (e.p ? '<div class="emp-mail">' + esc(e.p) + '</div>' : '<div class="emp-mail">' + CUSTOMER_TAG + '</div>') +
                 '</div>';
             }
             return '<div class="emp-item" data-i="' + i + '">' +
@@ -557,67 +1544,87 @@ function setupTitlePicker() {
 }
 </script>
 
+
+<!-- Sanadat static preview chrome -->
 <style>
-  #aa-demo-bar { position: fixed; bottom: 14px; left: 14px; z-index: 99999; display: flex; align-items: center; gap: 10px; background: #141413; color: #FAF9F6; padding: 8px 14px; border-radius: 999px; font-family: system-ui, -apple-system, sans-serif; font-size: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.22); direction: ltr; }
-  #aa-demo-bar a { color: #FAF9F6; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
-  #aa-demo-toast { position: fixed; bottom: 58px; left: 14px; z-index: 99999; background: #141413; color: #FAF9F6; padding: 10px 14px; border-radius: 10px; font-size: 12px; display: none; font-family: system-ui, sans-serif; direction: ltr; }
+  #aa-demo-bar { position: fixed; bottom: 14px; left: 14px; z-index: 99999; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; max-width: calc(100vw - 28px); background: #3D0012; color: #FEFCEF; padding: 8px 14px; border-radius: 12px; border: 1px solid rgba(254, 252, 239, 0.18); font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; font-size: 12px; font-weight: 500; line-height: 1.5; box-shadow: 0 8px 24px rgba(61, 0, 18, 0.22); direction: ltr; text-align: left; }
+  #aa-demo-bar a { color: #FEFCEF; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+  #aa-demo-bar .aa-sep { opacity: 0.55; }
+  #aa-demo-toast { position: fixed; bottom: 64px; left: 14px; z-index: 99999; max-width: min(440px, calc(100vw - 28px)); background: #FEFCEF; color: #3D0012; border: 1px solid #66001F; border-radius: 10px; padding: 10px 14px; font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; font-size: 12px; font-weight: 600; line-height: 1.6; box-shadow: 0 8px 24px rgba(61, 0, 18, 0.16); display: none; direction: ltr; text-align: left; }
+  #aa-demo-toast[dir="rtl"] { direction: rtl; text-align: right; }
+  @media (max-width: 520px) {
+    #aa-demo-bar { bottom: 10px; left: 10px; max-width: calc(100vw - 20px); font-size: 11px; padding: 7px 11px; border-radius: 10px; }
+    #aa-demo-toast { bottom: 66px; left: 10px; max-width: calc(100vw - 20px); }
+  }
 </style>
-<div id="aa-demo-bar">
-  <a href="../../projects/sanadat-arabic-voucher-task-platform">← Portfolio</a>
-  <span style="opacity:.6">·</span>
-  <span>Sanadat Real UI Preview (Sample Data)</span>
-  <span style="opacity:.6">·</span>
-  <span style="opacity:.8">© 2026 Ammar Al-Saadi</span>
+<div id="aa-demo-bar" role="contentinfo">
+  <a href="../../projects/sanadat-arabic-voucher-task-platform">Portfolio</a>
+  <span class="aa-sep" aria-hidden="true">&middot;</span>
+  <span>Sanadat UI Preview (Sample Data)</span>
+  <span class="aa-sep" aria-hidden="true">&middot;</span>
+  <span>&copy; 2026 Ammar Al-Saadi</span>
 </div>
-<div id="aa-demo-toast"></div>
+<div id="aa-demo-toast" role="status" aria-live="polite"></div>
 <script>
-document.addEventListener('submit', function(e) {
-  var form = e.target;
-  if (!form || (form.method && form.method.toLowerCase() === 'get')) return;
-  e.preventDefault();
-  var t = document.getElementById('aa-demo-toast');
-  if (t) {
-    t.textContent = 'Interactive Frontend Preview — PDF generation & DB writes run on the full Laravel 13 backend (github.com/AmmarAl-saadi/Sanadat).';
-    t.style.display = 'block';
-    clearTimeout(window.__aaT);
-    window.__aaT = setTimeout(function(){ t.style.display = 'none'; }, 3500);
+(function () {
+  var isAr = (document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0;
+  var MSG_ACTION = isAr
+    ? 'هذه معاينة ثابتة للواجهة — هذا الإجراء يعمل على خادم Laravel الكامل (github.com/AmmarAl-saadi/Sanadat).'
+    : 'Static frontend preview — this action runs on the full Laravel backend (github.com/AmmarAl-saadi/Sanadat).';
+  var MSG_FORM = isAr
+    ? 'هذه معاينة ثابتة للواجهة — إرسال النماذج وحفظ البيانات يعمل على خادم Laravel الكامل (github.com/AmmarAl-saadi/Sanadat).'
+    : 'Static frontend preview — form submissions and database writes run on the full Laravel backend (github.com/AmmarAl-saadi/Sanadat).';
+
+  var toast = document.getElementById('aa-demo-toast');
+  if (toast) toast.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+  var timer = null;
+  function show(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.style.display = 'block';
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.style.display = 'none'; }, 3800);
   }
-});
-</script>
-<script>if(location.search.indexOf('shot=1')!==-1){var _b=document.getElementById('aa-demo-bar');if(_b)_b.style.display='none';}</script>
-<script>
-(function(){
-  function showDemoNotice(msg){
-    var t = document.getElementById('aa-demo-toast');
-    if(!t){
-      t = document.createElement('div');
-      t.id = 'aa-demo-toast';
-      t.style.cssText = 'position:fixed;bottom:58px;left:14px;z-index:999999;background:#141413;color:#FAF9F6;padding:10px 14px;border-radius:10px;font-size:12px;font-family:system-ui,-apple-system,sans-serif;direction:ltr;max-width:420px;box-shadow:0 8px 24px rgba(0,0,0,.3);';
-      document.body.appendChild(t);
-    }
-    t.textContent = msg;
-    t.style.display = 'block';
-    clearTimeout(window.__aaDemoTimer);
-    window.__aaDemoTimer = setTimeout(function(){ t.style.display = 'none'; }, 3500);
-  }
-  document.addEventListener('click', function(e){
-    var a = e.target && e.target.closest ? e.target.closest('a[data-demo-preview]') : null;
-    if(!a) return;
+  window.aaDemoPreview = function (kind) { show(kind === 'form' ? MSG_FORM : MSG_ACTION); };
+
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-demo-preview], a[href="#demo-preview"]') : null;
+    if (!a || a.closest('#aa-demo-bar')) return;
     e.preventDefault();
-    var act = a.getAttribute('data-demo-preview') || 'This action';
-    showDemoNotice('Live Frontend Preview — "' + act + '" runs on the full backend server (github.com/AmmarAl-saadi/Sanadat).');
+    e.stopPropagation();
+    show(MSG_ACTION);
   }, true);
-  document.addEventListener('submit', function(e){
-    var form = e.target;
-    if(!form) return;
-    var action = (form.getAttribute('action') || '');
-    var method = (form.getAttribute('method') || 'get').toLowerCase();
-    if(method !== 'get' || action.indexOf('demo.local') !== -1 || action.indexOf('localhost') !== -1 || action.startsWith('/')){
+
+  document.addEventListener('submit', function (e) {
+    if (!e.target) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    show(MSG_FORM);
+    return false;
+  }, true);
+
+  document.addEventListener('click', function (e) {
+    var el = e.target;
+    if (el && el.matches && el.matches('[data-demo-submit][type="checkbox"]')) {
       e.preventDefault();
-      showDemoNotice('Live Frontend Preview — Form submissions & database writes run on the full backend server (github.com/AmmarAl-saadi/Sanadat).');
+      e.stopPropagation();
+      show(MSG_FORM);
     }
+  }, true);
+
+  var selects = document.querySelectorAll('select[data-demo-submit]');
+  for (var i = 0; i < selects.length; i++) selects[i].setAttribute('data-demo-initial', selects[i].value);
+  document.addEventListener('change', function (e) {
+    var el = e.target;
+    if (!el || !el.matches || !el.matches('select[data-demo-submit]')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    el.value = el.getAttribute('data-demo-initial') || '';
+    show(MSG_FORM);
   }, true);
 })();
 </script>
+<script>if (location.search.indexOf('shot=1') !== -1) { var _b = document.getElementById('aa-demo-bar'); if (_b) _b.style.display = 'none'; }</script>
 </body>
 </html>

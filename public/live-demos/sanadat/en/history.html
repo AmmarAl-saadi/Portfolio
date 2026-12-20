@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Vouchers – Voucher History</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+        /* ── Master brand: Burgundy ── */
+        --brand-900: #3D0012;
+        --brand-800: #52001A;
+        --brand-700: #66001F;
+        --brand-600: #7F0A2B;
+        --brand-500: #9A1B3D;
+        --brand-100: #F5D9E0;
+        --brand-50:  #FBEFF2;
+
+        /* Legacy token names kept so existing markup keeps working */
+        --plum: var(--brand-700);
+        --plum-light: var(--brand-600);
+        --plum-lighter: var(--brand-500);
+        --plum-hover: var(--brand-800);
+        --plum-bg: var(--brand-900);
+
+        /* ── Master neutral: Cream ── */
+        --milk: #FEFCEF;
+        --milk-dark: #F8F3E2;
+        --milk-darker: #E9E0CE;
+
+        --text: #2B1B21;
+        --text-muted: #6E5A60;
+        --text-light: #7D6B71;
+
+        --border: #E9E0CE;
+        --border-dark: #D8CBB4;
+
+        --success: #1B7F5B;
+        --success-bg: #E3F5EC;
+        --danger: #C0392B;
+        --danger-bg: #FDECEA;
+        --warning: #B26A00;
+        --warning-bg: #FDF1D8;
+        --info: #2F5D8A;
+        --info-bg: #E7F0F8;
+
+        --radius: 10px;
+        --radius-lg: 14px;
+        --radius-xl: 18px;
+        --shadow: 0 2px 16px rgba(61, 0, 18, 0.08);
+        --shadow-lg: 0 4px 24px rgba(61, 0, 18, 0.12);
+    }
+
+    body {
+        font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: var(--milk);
+        color: var(--text);
+        min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+        background: var(--plum);
+        padding: 0 32px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .nav-brand {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: var(--milk);
+        line-height: 1.25;
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .nav-links a {
+        color: rgba(254,252,239,0.7);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 6px 14px;
+        border-radius: 8px;
+        white-space: nowrap;
+    }
+
+    .nav-links a.active {
+        color: var(--milk) !important;
+        background: rgba(255,255,255,.12) !important;
+    }
+
+    .nav-user {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .nav-user span {
+        color: rgba(254,252,239,0.8);
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .btn-logout {
+        background: rgba(239,68,68,.15);
+        color: #fca5a5;
+        border: none;
+        border-radius: 8px;
+        padding: 6px 14px;
+        font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 700;
+        font-size: 0.88rem;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .btn-logout:focus-visible { outline: 2px solid var(--milk); outline-offset: 2px; }
+
+    /* ── LANGUAGE SWITCHER ── */
+    .lang-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .lang-switch a {
+        color: rgba(254,252,239,0.7);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.82rem;
+        padding: 4px 10px;
+        border-radius: 7px;
+        white-space: nowrap;
+    }
+
+    .lang-switch a.active {
+        color: var(--milk);
+        background: rgba(255,255,255,.12);
+    }
+
+    .lang-switch a:focus-visible { outline: 2px solid var(--milk); outline-offset: 2px; }
+
+    .lang-switch-light a { color: var(--text-muted); }
+    .lang-switch-light a.active { color: var(--plum); background: var(--milk-dark); }
+    .lang-switch-light a:focus-visible { outline: 2px solid var(--plum); outline-offset: 2px; }
+
+    /* ── MAIN ── */
+    .main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 32px 24px 60px;
+    }
+
+    .page-header {
+        margin-bottom: 28px;
+    }
+
+    .page-title {
+        font-size: 1.9rem;
+        font-weight: 800;
+        color: var(--plum);
+        margin-bottom: 6px;
+    }
+
+    .page-subtitle {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+    }
+
+    /* ── CARD ── */
+    .card {
+        background: #fff;
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow);
+        padding: 30px;
+        margin-bottom: 24px;
+    }
+
+    .card-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--plum);
+        margin-bottom: 22px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    /* ── FORM GRID ── */
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-bottom: 18px;
+    }
+
+    .form-row.three {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .form-row.full {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .form-group label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-muted);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        width: 100%;
+        min-width: 0;
+        background: #fff;
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        color: var(--text);
+        font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 0.95rem;
+        padding: 10px 14px;
+        outline: none;
+        transition: border-color .2s;
+    }
+
+    .form-group input[type="checkbox"],
+    .form-group input[type="radio"] {
+        width: auto;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+        border-color: var(--plum);
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    .form-group input[readonly] {
+        background: var(--milk);
+        color: var(--text-light);
+    }
+
+    /* ── CUSTOMER AUTOCOMPLETE ── */
+    .cust-wrap { position: relative; width: 100%; }
+    .cust-wrap input { width: 100%; }
+
+    .cust-drop {
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 0; left: 0;
+        background: #fff;
+        border: 1.5px solid var(--border);
+        border-radius: 12px;
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+        z-index: 60;
+        max-height: 264px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .cust-drop-head {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        background: var(--milk);
+        border-bottom: 1px solid var(--border);
+        padding: 10px 14px;
+        line-height: 1.7;
+    }
+
+    .cust-drop-list {
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-dark) transparent;
+    }
+
+    .cust-drop-list::-webkit-scrollbar { width: 8px; }
+    .cust-drop-list::-webkit-scrollbar-thumb { background: var(--border-dark); border-radius: 8px; }
+    .cust-drop-list::-webkit-scrollbar-track { background: transparent; }
+
+    .cust-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        text-align: start;
+        background: #fff;
+        border: none;
+        border-bottom: 1px solid var(--border);
+        padding: 11px 14px;
+        font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--text);
+        cursor: pointer;
+        transition: background .12s;
+    }
+
+    .cust-item:last-child { border-bottom: none; }
+    .cust-item.active { background: var(--milk); }
+
+    .cust-item .cust-name { flex: 1; }
+
+    .cust-empty {
+        padding: 14px;
+        text-align: center;
+        font-size: 0.85rem;
+        color: var(--text-light);
+    }
+
+    /* ── VOUCHER TYPE SELECTOR ── */
+    .type-selector {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .type-option { display: none; }
+
+    .type-label {
+        flex: 1;
+        min-width: 150px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 18px;
+        border: 2px solid var(--border);
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        transition: all .2s;
+        background: #fff;
+    }
+
+    .type-label .check-icon {
+        width: 22px;
+        height: 22px;
+        border: 2px solid var(--border-dark);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        transition: all .2s;
+        flex-shrink: 0;
+    }
+
+    .type-option:checked + .type-label {
+        border-color: var(--plum);
+        color: var(--plum);
+        background: var(--milk);
+    }
+
+    .type-option:checked + .type-label .check-icon {
+        background: var(--plum);
+        border-color: var(--plum);
+        color: var(--milk);
+    }
+
+    .type-option:checked + .type-label .check-icon::after { content: '✓'; }
+
+    .type-label .type-text { font-weight: 600; }
+
+    /* ── ITEMS TABLE ── */
+    .items-table-wrap { overflow-x: auto; margin-top: 6px; }
+
+    .items-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+    }
+
+    .items-table th {
+        background: var(--milk);
+        border: 1px solid var(--border);
+        padding: 10px 12px;
+        color: var(--plum);
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .items-table td {
+        border: 1px solid var(--border);
+        padding: 8px;
+        background: #fff;
+    }
+
+    .items-table td input {
+        background: transparent;
+        border: none;
+        color: var(--text);
+        font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 0.88rem;
+        width: 100%;
+        outline: none;
+        padding: 4px 6px;
+    }
+
+    .items-table td input:focus {
+        background: var(--milk);
+        border-radius: 4px;
+    }
+
+    .items-table .no-cell {
+        text-align: center;
+        color: var(--text-muted);
+        font-weight: 700;
+        width: 42px;
+    }
+
+    .items-table .remove-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--text-light);
+        font-size: 1rem;
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: background .15s, color .15s;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+        font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        border: none;
+        cursor: pointer;
+        border-radius: var(--radius);
+        padding: 12px 26px;
+        transition: all .2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-add {
+        background: #fff;
+        color: var(--plum);
+        border: 2px dashed var(--border-dark);
+        margin-top: 12px;
+    }
+
+    .btn-submit {
+        background: var(--plum);
+        color: var(--milk);
+        width: 100%;
+        justify-content: center;
+        font-size: 1.1rem;
+        padding: 15px;
+        margin-top: 8px;
+    }
+
+    .btn-submit:focus { outline: 2px solid var(--plum); outline-offset: 2px; }
+
+    /* ── ALERTS ── */
+    .alert-success,
+    .alert-error {
+        border-radius: var(--radius);
+        padding: 12px 16px;
+        margin-bottom: 20px;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .alert-success {
+        background: var(--success-bg);
+        border: 1px solid #6ee7b7;
+        color: #047857;
+    }
+
+    .alert-error {
+        background: var(--danger-bg);
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 24px 0;
+    }
+
+    /* ── SPINNER OVERLAY ── */
+    .spinner-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(254,252,239,.95);
+        z-index: 999;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .spinner-overlay.active { display: flex; }
+
+    .spinner {
+        width: 56px;
+        height: 56px;
+        border: 5px solid var(--border);
+        border-top-color: var(--plum);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .spinner-text { color: var(--text); font-size: 1rem; }
+
+    /* ── IMAGE UPLOAD ── */
+    .image-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+
+    .image-option-btn {
+        border: 2px solid var(--border);
+        background: #fff;
+        border-radius: 12px;
+        padding: 16px;
+        text-align: center;
+        cursor: pointer;
+        font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 700;
+        color: var(--plum);
+        transition: all 0.2s;
+    }
+
+    .image-option-btn:focus { outline: 2px solid var(--plum); outline-offset: 2px; }
+
+    .image-drop-zone {
+        border: 2px dashed var(--border-dark);
+        border-radius: 14px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: border-color .2s, background .2s;
+        background: var(--milk);
+        font-size: 0.85rem;
+        color: var(--text-muted);
+    }
+
+    .image-drop-zone.dragover {
+        border-color: var(--plum);
+        background: var(--milk-dark);
+    }
+
+    .image-previews {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 16px;
+    }
+
+    .image-preview {
+        position: relative;
+        width: 100px;
+        height: 100px;
+        flex-shrink: 0;
+    }
+
+    .image-preview img {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 2px solid var(--border);
+    }
+
+    .image-preview .remove-btn {
+        position: absolute;
+        top: -8px;
+        inset-inline-end: -8px;
+        background: var(--danger);
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        width: 22px;
+        height: 22px;
+        cursor: pointer;
+        font-size: 12px;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* ── CURRENT IMAGES (EDIT MODE) ── */
+    .current-images { margin-bottom: 18px; }
+
+    .current-images label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .current-images-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .current-image-item {
+        position: relative;
+        width: 100px;
+        height: 100px;
+        cursor: pointer;
+        display: block;
+    }
+
+    .current-image-item img {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 2px solid var(--border);
+    }
+
+    .current-image-item input[type="checkbox"] {
+        position: absolute;
+        top: 4px;
+        inset-inline-end: 4px;
+        z-index: 10;
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+    }
+
+    /* ── DESKTOP CAMERA MODAL ── */
+    .camera-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.85);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .camera-modal.active { display: flex; }
+
+    .camera-modal-content {
+        background: #fff;
+        border-radius: 16px;
+        padding: 20px;
+        width: 100%;
+        max-width: 500px;
+        text-align: center;
+        position: relative;
+        box-shadow: var(--shadow-lg);
+    }
+
+    .camera-modal-content h3 {
+        font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        margin-bottom: 12px;
+        color: var(--plum);
+    }
+
+    .camera-modal-content video {
+        width: 100%;
+        max-height: 350px;
+        background: #000;
+        border-radius: 10px;
+        transform: scaleX(-1);
+    }
+
+    .camera-modal-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 15px;
+    }
+
+    .camera-modal-actions .btn-capture {
+        background: var(--plum);
+        color: var(--milk);
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .camera-modal-actions .btn-cancel {
+        background: var(--danger);
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+        nav {
+            flex-direction: row;
+            flex-wrap: wrap;
+            height: auto;
+            padding: 10px 14px;
+            gap: 8px 10px;
+            justify-content: center;
+        }
+        .nav-brand {
+            flex: 1 1 100%;
+            text-align: center;
+            font-size: 1.15rem;
+        }
+        .nav-links {
+            flex: 1 1 100%;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px 6px;
+        }
+        .nav-links a {
+            font-size: 0.82rem;
+            padding: 5px 10px;
+        }
+        .nav-user {
+            flex: 1 1 100%;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px 10px;
+        }
+        .nav-user > span { font-size: 0.82rem; }
+        .btn-logout { padding: 5px 12px; font-size: 0.82rem; }
+        .lang-switch a { padding: 3px 8px; font-size: 0.78rem; }
+        .form-row, .form-row.three { grid-template-columns: 1fr; gap: 14px; }
+        .card { padding: 18px 14px; }
+        .main { padding: 18px 14px 36px; }
+        .page-title { font-size: 1.5rem; }
+        .items-table { min-width: 600px; }
+        .image-options { grid-template-columns: 1fr; }
+        .type-label { padding: 12px 10px; font-size: 0.88rem; }
+        .cust-drop { max-height: 220px; }
+        /* Prevent iOS Safari from zooming when an input receives focus */
+        input, select, textarea { font-size: 16px !important; }
+    }
+
+    @media (max-width: 600px) {
+        .type-selector .type-label { min-width: 0; flex: 1 1 45%; }
+        .btn { padding: 11px 18px; font-size: 0.95rem; }
+        .btn-submit { font-size: 1rem; padding: 14px; }
+        .camera-modal-actions { flex-wrap: wrap; }
+    }
+
+    /* Logical direction support: toggle knob slides toward the end side */
+    html[dir="ltr"] .switch.on::after { transform: translateX(16px); }
+</style>
+    <style>
+        /* ── HISTORY PAGE SPECIFIC STYLES ── */
+        .main {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 16px;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .page-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--plum);
+        }
+
+        .page-title span {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.85em;
+        }
+
+        .page-title span::before {
+            content: "—";
+            margin-inline: 6px;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .btn-new {
+            background: var(--plum);
+            color: var(--milk);
+            border: none;
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .btn-new:focus { outline: 2px solid var(--plum); outline-offset: 2px; }
+
+        /* ── STATS ── */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--plum);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ── TABLE ── */
+        .table-card {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        thead th {
+            background: var(--milk);
+            color: var(--plum);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 10px 12px;
+            text-align: start;
+            border-bottom: 2px solid var(--border);
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border);
+        }
+
+        tbody td {
+            padding: 12px 16px;
+            font-size: 0.88rem;
+            color: var(--text);
+            vertical-align: middle;
+        }
+
+        .type-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .type-badge .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .dot-visit      { background: #d97706; }
+        .dot-delivery   { background: #059669; }
+        .dot-receive    { background: #2563eb; }
+        .dot-inspection { background: #7c3aed; }
+
+        .badge-visit      { background: #fef3c7; color: #92400e; }
+        .badge-delivery   { background: #d1fae5; color: #065f46; }
+        .badge-receive    { background: #dbeafe; color: #1e40af; }
+        .badge-inspection { background: #ede9fe; color: #5b21b6; }
+
+        .images-count { font-size: 0.85rem; color: var(--text-muted); }
+
+        /* ── STATUS TOGGLE ── */
+        .status-form {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            min-width: 56px;
+        }
+
+        .status-label.is-done { color: var(--text); }
+
+        .switch {
+            position: relative;
+            width: 38px;
+            height: 22px;
+            padding: 0;
+            border: none;
+            border-radius: 999px;
+            background: var(--border-dark);
+            cursor: pointer;
+            flex: none;
+            transition: background .18s ease;
+        }
+
+        .switch::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            inset-inline-start: 3px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 1px 2px rgba(0,0,20,.25);
+            transition: transform .18s ease;
+        }
+
+        .switch.on { background: var(--success); }
+        .switch.on::after { transform: translateX(-16px); }
+        .switch:focus-visible { outline: 2px solid var(--plum); outline-offset: 2px; }
+
+        /* ── ACTIONS ── */
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            flex-wrap: wrap;
+        }
+
+        .action-link, .action-btn {
+            background: none;
+            border: none;
+            padding: 6px 9px;
+            border-radius: 7px;
+            font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .action-danger { color: var(--text-light); }
+
+        /* ── SEARCH / FILTER ── */
+        .search-bar {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-block: 0 28px; margin-inline: 0 auto;
+            max-width: 600px;
+        }
+
+        .search-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 140px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text);
+            outline: none;
+            transition: border-color .2s;
+        }
+
+        .search-input:focus { border-color: var(--plum); }
+
+        /* ── Customer autocomplete dropdown ── */
+        .cust-wrap { position: relative; flex: 1; min-width: 140px; display: flex; }
+        .cust-wrap .search-input { width: 100%; }
+
+        .cust-drop {
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0; left: 0;
+            background: #fff;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 16px 40px rgba(15,23,42,.16);
+            overflow: hidden;
+            z-index: 60;
+            max-height: 264px;
+            display: flex;
+            flex-direction: column;
+            text-align: start;
+        }
+
+        .cust-drop-head {
+            font-size: .85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: var(--milk);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 14px;
+            line-height: 1.7;
+        }
+
+        .cust-drop-list { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border-dark) transparent; }
+        .cust-drop-list::-webkit-scrollbar { width: 8px; }
+        .cust-drop-list::-webkit-scrollbar-thumb { background: var(--border-dark); border-radius: 8px; }
+        .cust-drop-list::-webkit-scrollbar-track { background: transparent; }
+
+        .cust-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            text-align: start;
+            background: #fff;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            padding: 11px 14px;
+            font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: .9rem;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            transition: background .12s;
+        }
+
+        .cust-item:last-child { border-bottom: none; }
+        .cust-item.active { background: var(--milk); }
+
+        .cust-item .cust-name { flex: 1; }
+
+        .cust-empty { padding: 14px; text-align: center; font-size: .85rem; color: var(--text-light); }
+
+        .search-select,
+        .search-date {
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 0.85rem;
+            color: var(--text);
+            background: #fff;
+            outline: none;
+            transition: border-color .2s;
+        }
+
+        .search-select:focus,
+        .search-date:focus { border-color: var(--plum); }
+
+        .filter-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .btn-clear {
+            background: var(--milk-dark);
+            color: var(--text-muted);
+            border: none;
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .search-hint {
+            width: 100%;
+            font-size: 0.78rem;
+            color: var(--text-light);
+            text-align: center;
+            margin-top: 2px;
+        }
+
+        /* ── FILTERED TABLE ── */
+        .no-results {
+            padding: 40px;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--text-light);
+        }
+
+        .empty-state h3 { color: var(--text); }
+
+        @media (max-width: 768px) {
+            .main { padding: 0 14px; margin: 14px auto; }
+            .page-title { font-size: 1.4rem; }
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .stat-card { padding: 12px 10px; }
+            .stat-num { font-size: 1.45rem; }
+            .stat-label { font-size: 0.74rem; }
+        }
+
+        @media (max-width: 680px) {
+            .search-bar { max-width: 100%; padding: 12px; }
+            .search-row { flex-wrap: wrap; align-items: stretch; gap: 8px; }
+            .search-row .cust-wrap { flex: 1 1 100%; min-width: 0; }
+            .search-row .filter-label { display: none; }
+            .search-row .search-select,
+            .search-row .search-date { flex: 1 1 calc(50% - 4px); min-width: 0; width: 100%; }
+            .search-row .btn-clear { flex: 1 1 100%; }
+        }
+    </style>
+</head>
+<body>
+
+
+<nav>
+            <div class="nav-brand">Sanadat | <span>Admin Panel</span></div>
+        <div class="nav-links">
+                    <a href="./index.html" class="">New Voucher</a>
+            <a href="./history.html" class="active">My Vouchers</a>
+            <a href="./tasks.html" class="">Tasks</a>
+            <a href="./admin-vouchers.html" class="">All Vouchers</a>
+            <a href="./admin.html" class="">Users</a>
+            </div>
+    <div class="nav-user">
+        <div class="lang-switch " role="group" aria-label="Language">
+    <a href="../history.html" class="" lang="ar">العربية</a>
+    <a href="./history.html" class="active" lang="en">English</a>
+</div>
+        <span>المدير</span>
+        <form method="POST" action="#demo-preview" style="display:inline;" data-demo-preview="/logout">            <button type="submit" class="btn-logout">Logout</button>
+        </form>
+    </div>
+</nav>
+
+<div class="main">
+
+    
+    <div class="page-header">
+        <div class="page-title">My Vouchers <span>Voucher History</span></div>
+        <a href="./index.html" class="btn-new">+ New Voucher</a>
+    </div>
+
+    
+        <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-num">3</div>
+            <div class="stat-label">Total Vouchers</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num">1</div>
+            <div class="stat-label">Maintenance Vouchers</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num">1</div>
+            <div class="stat-label">Receive Vouchers</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num">1</div>
+            <div class="stat-label">Delivery Vouchers</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num">0</div>
+            <div class="stat-label">Site Inspection</div>
+        </div>
+    </div>
+
+    <div class="search-bar">
+        <div class="search-row">
+            <div class="cust-wrap">
+                <input type="search" id="voucher-search" value="" placeholder="Search by customer name or voucher number..." class="search-input" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="customerDrop">
+                <div class="cust-drop" id="customerDrop" role="listbox" style="display:none;">
+                    <div class="cust-drop-head">Registered customers</div>
+                    <div class="cust-drop-list" id="customerDropList"></div>
+                </div>
+            </div>
+            <span class="filter-label">Type:</span>
+            <select id="voucher-type" class="search-select">
+                <option value="">All types</option>
+                <option value="visit">Maintenance Voucher</option>
+                <option value="delivery">Delivery Voucher</option>
+                <option value="receive">Receive Voucher</option>
+                <option value="inspection">Site Inspection</option>
+            </select>
+            <span class="filter-label">Date:</span>
+            <input type="date" id="voucher-date" class="search-date">
+            <button type="button" id="search-clear" class="btn-clear" style="display:none;">Cancel</button>
+        </div>
+        <div class="search-hint">Type the customer name or voucher number, or choose the type or date, and matching vouchers appear immediately.</div>
+    </div>
+
+    <div class="table-card">
+                    <table id="vouchers-table">
+                <thead>
+                    <tr>
+                        <th>Voucher No.</th>
+                        <th>Customer</th>
+                        <th>Voucher Type</th>
+                        <th>Created By</th>
+                        <th class="col-images">Images</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th class="col-actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                                                                    <tr data-number="11003" data-customer="مدرسة النور الأهلية" data-type="receive" data-date="2026-10-08">
+                            <td><strong style="color:var(--plum);font-weight:700;">#11003</strong></td>
+                            <td>مدرسة النور الأهلية</td>
+                            <td><span class="type-badge"><span class="dot dot-receive"></span>Receive Voucher</span></td>
+                            <td>
+                                <div>المدير</div>
+                                <div style="font-size:0.75rem; color:var(--text-light);">admin@example.com</div>
+                            </td>
+                            <td class="col-images">
+                                                                    <span style="color:var(--border);font-size:.85rem;">—</span>
+                                                            </td>
+                            <td>
+                                                                    <div>08/10/2026</div>
+                                    <div style="font-size:0.75rem; color:var(--text-light);">08:17</div>
+                                                            </td>
+                            <td>
+                                <form method="POST" action="#demo-preview" class="status-form" data-demo-preview="/admin/voucher/3/status">                                    <input type="hidden" name="status" value="done">
+                                    <button type="submit"
+                                            class="switch "
+                                            role="switch"
+                                            aria-checked="false"
+                                            title="Mark as done"></button>
+                                    <span class="status-label ">Pending</span>
+                                </form>
+                            </td>
+                            <td class="col-actions">
+                                <div class="actions">
+                                    <a href="#demo-preview" class="action-link" data-demo-preview="/voucher/3">View</a>
+                                    <a href="#demo-preview" class="action-link" data-demo-preview="/voucher/3/edit">Edit</a>
+                                    <a href="#demo-preview" class="action-link" data-demo-preview="/voucher/3/reprint">Print</a>
+                                    <form method="POST" action="#demo-preview" data-demo-preview="/admin/voucher/3">                                        <input type="hidden" name="_method" value="DELETE">                                        <button type="submit" class="action-btn action-danger">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                                                                    <tr data-number="11002" data-customer="مطعم الديوان" data-type="delivery" data-date="2026-10-05">
+                            <td><strong style="color:var(--plum);font-weight:700;">#11002</strong></td>
+                            <td>مطعم الديوان</td>
+                            <td><span class="type-badge"><span class="dot dot-delivery"></span>Delivery Voucher</span></td>
+                            <td>
+                                <div>المدير</div>
+                                <div style="font-size:0.75rem; color:var(--text-light);">admin@example.com</div>
+                            </td>
+                            <td class="col-images">
+                                                                    <span style="color:var(--border);font-size:.85rem;">—</span>
+                                                            </td>
+                            <td>
+                                                                    <div>05/10/2026</div>
+                                    <div style="font-size:0.75rem; color:var(--text-light);">08:17</div>
+                                                            </td>
+                            <td>
+                                <form method="POST" action="#demo-preview" class="status-form" data-demo-preview="/admin/voucher/2/status">                                    <input type="hidden" name="status" value="done">
+                                    <button type="submit"
+                                            class="switch "
+                                            role="switch"
+                                            aria-checked="false"
+                                            title="Mark as done"></button>
+                                    <span class="status-label ">Pending</span>
+                                </form>
+                            </td>
+                            <td class="col-actions">
+                                <div class="actions">
+                                    <a href="#demo-preview" class="action-link" data-demo-preview="/voucher/2">View</a>
+                                    <a href="#demo-preview" class="action-link" data-demo-preview="/voucher/2/edit">Edit</a>
+                                    <a href="#demo-preview" class="action-link" data-demo-preview="/voucher/2/reprint">Print</a>
+                                    <form method="POST" action="#demo-preview" data-demo-preview="/admin/voucher/2">                                        <input type="hidden" name="_method" value="DELETE">                                        <button type="submit" class="action-btn action-danger">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                                                                    <tr data-number="11001" data-customer="شركة الأمل للتجارة" data-type="visit" data-date="2026-10-01">
+                            <td><strong style="color:var(--plum);font-weight:700;">#11001</strong></td>
+                            <td>شركة الأمل للتجارة</td>
+                            <td><span class="type-badge"><span class="dot dot-visit"></span>Maintenance Voucher</span></td>
+                            <td>
+                                <div>المدير</div>
+                                <div style="font-size:0.75rem; color:var(--text-light);">admin@example.com</div>
+                            </td>
+                            <td class="col-images">
+                                                                    <span style="color:var(--border);font-size:.85rem;">—</span>
+                                                            </td>
+                            <td>
+                                                                    <div>01/10/2026</div>
+                                    <div style="font-size:0.75rem; color:var(--text-light);">08:17</div>
+                                                            </td>
+                            <td>
+                                <form method="POST" action="#demo-preview" class="status-form" data-demo-preview="/admin/voucher/1/status">                                    <input type="hidden" name="status" value="done">
+                                    <button type="submit"
+                                            class="switch "
+                                            role="switch"
+                                            aria-checked="false"
+                                            title="Mark as done"></button>
+                                    <span class="status-label ">Pending</span>
+                                </form>
+                            </td>
+                            <td class="col-actions">
+                                <div class="actions">
+                                    <a href="./voucher-1.html" class="action-link">View</a>
+                                    <a href="#demo-preview" class="action-link" data-demo-preview="/voucher/1/edit">Edit</a>
+                                    <a href="#demo-preview" class="action-link" data-demo-preview="/voucher/1/reprint">Print</a>
+                                    <form method="POST" action="#demo-preview" data-demo-preview="/admin/voucher/1">                                        <input type="hidden" name="_method" value="DELETE">                                        <button type="submit" class="action-btn action-danger">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                                    </tbody>
+            </table>
+            <div class="no-results" id="no-results" style="display:none;">No results match your search.</div>
+            </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var input = document.getElementById('voucher-search');
+    var typeSelect = document.getElementById('voucher-type');
+    var dateInput = document.getElementById('voucher-date');
+    var clearBtn = document.getElementById('search-clear');
+    var table = document.getElementById('vouchers-table');
+    if (!input || !table) return;
+
+    var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+    var noResults = document.getElementById('no-results');
+
+    function applyFilter() {
+        var q = input.value.trim().toLowerCase();
+        var t = typeSelect.value;
+        var d = dateInput.value;
+        var count = 0;
+
+        rows.forEach(function (row) {
+            var num = (row.getAttribute('data-number') || '').toLowerCase();
+            var cust = (row.getAttribute('data-customer') || '').toLowerCase();
+            var type = row.getAttribute('data-type') || '';
+            var date = row.getAttribute('data-date') || '';
+
+            var match = true;
+            if (q !== '' && num.indexOf(q) === -1 && cust.indexOf(q) === -1) match = false;
+            if (t !== '' && type !== t) match = false;
+            if (d !== '' && date !== d) match = false;
+
+            row.style.display = match ? '' : 'none';
+            if (match) count++;
+        });
+
+        clearBtn.style.display = (input.value.trim() !== '' || t !== '' || d !== '') ? 'inline-block' : 'none';
+        if (noResults) noResults.style.display = count === 0 ? 'block' : 'none';
+    }
+
+    input.addEventListener('input', applyFilter);
+    typeSelect.addEventListener('change', applyFilter);
+    dateInput.addEventListener('change', applyFilter);
+
+    clearBtn.addEventListener('click', function () {
+        input.value = '';
+        typeSelect.value = '';
+        dateInput.value = '';
+        input.focus();
+        applyFilter();
+    });
+
+    applyFilter();
+});
+</script>
+
+<script>
+/* ── Customer autocomplete for search (registered names) ── */
+(function () {
+    var input = document.getElementById('voucher-search');
+    var panel = document.getElementById('customerDrop');
+    var list  = document.getElementById('customerDropList');
+    if (!input || !panel || !list) return;
+
+    var names = ["\u0634\u0631\u0643\u0629 \u0627\u0644\u0623\u0645\u0644 \u0644\u0644\u062a\u062c\u0627\u0631\u0629","\u0635\u064a\u062f\u0644\u064a\u0629 \u0627\u0644\u0631\u0627\u0632\u064a","\u0639\u064a\u0627\u062f\u0629 \u0627\u0644\u0634\u0641\u0627\u0621","\u0645\u062f\u0631\u0633\u0629 \u0627\u0644\u0646\u0648\u0631 \u0627\u0644\u0623\u0647\u0644\u064a\u0629","\u0645\u0637\u0639\u0645 \u0627\u0644\u062f\u064a\u0648\u0627\u0646"];
+    var active = -1;
+
+    function close() {
+        panel.style.display = 'none';
+        input.setAttribute('aria-expanded', 'false');
+        active = -1;
+    }
+
+    function pick(name) {
+        input.value = name;
+        close();
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.focus();
+    }
+
+    function render() {
+        var q = input.value.trim();
+        var ql = q.toLowerCase();
+        var visible = names.filter(function (n) { return !q || n.toLowerCase().indexOf(ql) !== -1; }).slice(0, 50);
+        list.innerHTML = '';
+        active = -1;
+
+        visible.forEach(function (n) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'cust-item';
+            b.setAttribute('role', 'option');
+            var label = document.createElement('span');
+            label.className = 'cust-name';
+            label.textContent = n;
+            b.appendChild(label);
+            b.addEventListener('mousedown', function (e) { e.preventDefault(); pick(n); });
+            list.appendChild(b);
+        });
+
+        if (!visible.length) {
+            var em = document.createElement('div');
+            em.className = 'cust-empty';
+            em.textContent = q === '' ? "No registered customers yet" : "No registered customer with this name \u2014 keep typing to search";
+            list.appendChild(em);
+        }
+
+        panel.style.display = 'flex';
+        input.setAttribute('aria-expanded', 'true');
+    }
+
+    function setActive(i) {
+        var items = list.querySelectorAll('.cust-item');
+        if (!items.length) return;
+        active = (i + items.length) % items.length;
+        items.forEach(function (el, idx) {
+            if (idx === active) { el.classList.add('active'); el.scrollIntoView({ block: 'nearest' }); }
+            else { el.classList.remove('active'); }
+        });
+    }
+
+    input.addEventListener('focus', render);
+    input.addEventListener('input', render);
+    input.addEventListener('keydown', function (e) {
+        if (panel.style.display === 'none') return;
+        if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+        else if (e.key === 'Enter') {
+            var items = list.querySelectorAll('.cust-item');
+            if (active >= 0 && items[active]) { e.preventDefault(); pick(items[active].querySelector('.cust-name').textContent); }
+        }
+        else if (e.key === 'Escape') { close(); }
+    });
+    input.addEventListener('blur', function () { setTimeout(close, 120); });
+})();
+</script>
+<!-- Sanadat static preview chrome -->
+<style>
+  #aa-demo-bar { position: fixed; bottom: 14px; left: 14px; z-index: 99999; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; max-width: calc(100vw - 28px); background: #3D0012; color: #FEFCEF; padding: 8px 14px; border-radius: 12px; border: 1px solid rgba(254, 252, 239, 0.18); font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; font-size: 12px; font-weight: 500; line-height: 1.5; box-shadow: 0 8px 24px rgba(61, 0, 18, 0.22); direction: ltr; text-align: left; }
+  #aa-demo-bar a { color: #FEFCEF; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+  #aa-demo-bar .aa-sep { opacity: 0.55; }
+  #aa-demo-toast { position: fixed; bottom: 64px; left: 14px; z-index: 99999; max-width: min(440px, calc(100vw - 28px)); background: #FEFCEF; color: #3D0012; border: 1px solid #66001F; border-radius: 10px; padding: 10px 14px; font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; font-size: 12px; font-weight: 600; line-height: 1.6; box-shadow: 0 8px 24px rgba(61, 0, 18, 0.16); display: none; direction: ltr; text-align: left; }
+  #aa-demo-toast[dir="rtl"] { direction: rtl; text-align: right; }
+  @media (max-width: 520px) {
+    #aa-demo-bar { bottom: 10px; left: 10px; max-width: calc(100vw - 20px); font-size: 11px; padding: 7px 11px; border-radius: 10px; }
+    #aa-demo-toast { bottom: 66px; left: 10px; max-width: calc(100vw - 20px); }
+  }
+</style>
+<div id="aa-demo-bar" role="contentinfo">
+  <a href="../../../projects/sanadat-arabic-voucher-task-platform">Portfolio</a>
+  <span class="aa-sep" aria-hidden="true">&middot;</span>
+  <span>Sanadat UI Preview (Sample Data)</span>
+  <span class="aa-sep" aria-hidden="true">&middot;</span>
+  <span>&copy; 2026 Ammar Al-Saadi</span>
+</div>
+<div id="aa-demo-toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var isAr = (document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0;
+  var MSG_ACTION = isAr
+    ? 'هذه معاينة ثابتة للواجهة — هذا الإجراء يعمل على خادم Laravel الكامل (github.com/AmmarAl-saadi/Sanadat).'
+    : 'Static frontend preview — this action runs on the full Laravel backend (github.com/AmmarAl-saadi/Sanadat).';
+  var MSG_FORM = isAr
+    ? 'هذه معاينة ثابتة للواجهة — إرسال النماذج وحفظ البيانات يعمل على خادم Laravel الكامل (github.com/AmmarAl-saadi/Sanadat).'
+    : 'Static frontend preview — form submissions and database writes run on the full Laravel backend (github.com/AmmarAl-saadi/Sanadat).';
+
+  var toast = document.getElementById('aa-demo-toast');
+  if (toast) toast.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+  var timer = null;
+  function show(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.style.display = 'block';
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.style.display = 'none'; }, 3800);
+  }
+  window.aaDemoPreview = function (kind) { show(kind === 'form' ? MSG_FORM : MSG_ACTION); };
+
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-demo-preview], a[href="#demo-preview"]') : null;
+    if (!a || a.closest('#aa-demo-bar')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    show(MSG_ACTION);
+  }, true);
+
+  document.addEventListener('submit', function (e) {
+    if (!e.target) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    show(MSG_FORM);
+    return false;
+  }, true);
+
+  document.addEventListener('click', function (e) {
+    var el = e.target;
+    if (el && el.matches && el.matches('[data-demo-submit][type="checkbox"]')) {
+      e.preventDefault();
+      e.stopPropagation();
+      show(MSG_FORM);
+    }
+  }, true);
+
+  var selects = document.querySelectorAll('select[data-demo-submit]');
+  for (var i = 0; i < selects.length; i++) selects[i].setAttribute('data-demo-initial', selects[i].value);
+  document.addEventListener('change', function (e) {
+    var el = e.target;
+    if (!el || !el.matches || !el.matches('select[data-demo-submit]')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    el.value = el.getAttribute('data-demo-initial') || '';
+    show(MSG_FORM);
+  }, true);
+})();
+</script>
+<script>if (location.search.indexOf('shot=1') !== -1) { var _b = document.getElementById('aa-demo-bar'); if (_b) _b.style.display = 'none'; }</script>
+</body>
+</html>
