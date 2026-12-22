@@ -6,7 +6,7 @@ import { projects, withBasePath } from "@/lib/projects";
 export const metadata: Metadata = {
   title: "Live Store & Real Frontend Previews — Ammar Al-Saadi",
   description:
-    "Browse dctechshop.com live and explore 7 real multi-page frontend UIs exported directly from Ammar Al-Saadi's Laravel, FastAPI, and Python systems — zero login required.",
+    "Explore real multi-page interactive UIs exported directly from Ammar Al-Saadi's Laravel, FastAPI, and Python systems — zero login required.",
 };
 
 export default function DemosHubPage() {
@@ -22,7 +22,7 @@ export default function DemosHubPage() {
             Explore every real UI online.
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
-            Visit the live commercial storefront (<strong className="text-ink">dctechshop.com</strong>
+            Explore interactive previews of <strong className="text-ink">Al-Saadi Shop</strong>
             ) or click straight into the real exported multi-page frontends of all 7 software
             systems — rendered directly from their Laravel, FastAPI, and Python backends using clean
             sample data.
@@ -68,7 +68,7 @@ export default function DemosHubPage() {
                       rel="noreferrer"
                       className="btn-ink text-xs"
                     >
-                      Open dctechshop.com
+                      Open Al-Saadi Shop Repo
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                     <Link href={`/projects/${p.slug}`} className="btn-outline text-xs">

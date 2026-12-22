@@ -9,19 +9,28 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        brand: {
+          900: "#3D0012",
+          800: "#52001A",
+          700: "#66001F",
+          600: "#7F0A2B",
+          500: "#9A1B3D",
+          100: "#F5D9E0",
+          50: "#FBEFF2",
+        },
         paper: {
-          DEFAULT: "#FAF9F6",
-          subtle: "#F3F1EC",
-          hover: "#EFECE5",
+          DEFAULT: "#FEFCEF",
+          subtle: "#F8F3E2",
+          hover: "#EFE8D4",
         },
         ink: {
-          DEFAULT: "#141413",
-          secondary: "#44433E",
-          muted: "#73716A",
+          DEFAULT: "#2B1B21",
+          secondary: "#6E5A60",
+          muted: "#7D6B71",
         },
         rule: {
-          DEFAULT: "#E2DFD7",
-          strong: "#C9C5BA",
+          DEFAULT: "#E9E0CE",
+          strong: "#D8CBB4",
         },
       },
       fontFamily: {

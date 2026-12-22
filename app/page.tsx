@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { ArrowUpRight, Download } from "lucide-react";
 import CopyButton from "@/components/CopyButton";
 import ProjectsShowcase from "@/components/ProjectsShowcase";
@@ -44,12 +44,12 @@ export default function HomePage() {
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <a
-              href="https://dctechshop.com"
+              href="https://github.com/AmmarAl-saadi/Al-saadi-Shop"
               target="_blank"
               rel="noreferrer"
               className="btn-outline"
             >
-              dctechshop.com
+              Al-Saadi Shop
               <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>

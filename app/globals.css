@@ -6,20 +6,20 @@
   html {
     scroll-behavior: smooth;
     color-scheme: light;
-    background-color: #faf9f6;
+    background-color: #fefcef;
   }
 
   body {
-    background-color: #faf9f6;
-    color: #141413;
+    background-color: #fefcef;
+    color: #2b1b21;
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    background-color: #141413;
-    color: #faf9f6;
+    background-color: #66001f;
+    color: #fefcef;
   }
 }
 
@@ -33,15 +33,15 @@
   }
 
   .btn-ink {
-    @apply inline-flex items-center justify-center gap-2 rounded-md bg-ink px-4 py-2.5 text-sm font-medium text-paper transition-colors duration-150 hover:bg-ink-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-brand-700 px-4 py-2.5 text-sm font-medium text-paper transition-colors duration-150 hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-md border border-rule-strong bg-paper px-4 py-2.5 text-sm font-medium text-ink transition-colors duration-150 hover:border-ink hover:bg-paper-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-rule-strong bg-paper px-4 py-2.5 text-sm font-medium text-brand-700 transition-colors duration-150 hover:border-brand-700 hover:bg-paper-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
   }
 
   .link-editorial {
-    @apply underline decoration-rule-strong underline-offset-4 transition-colors hover:decoration-ink;
+    @apply underline decoration-brand-100 underline-offset-4 transition-colors hover:text-brand-700 hover:decoration-brand-700;
   }
 
   .panel-flat {
@@ -53,14 +53,14 @@
   }
 
   .input-editorial {
-    @apply w-full rounded-md border border-rule-strong bg-white px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none;
+    @apply w-full rounded-md border border-rule-strong bg-white px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-brand-700 focus:outline-none;
   }
 }
 
 @media print {
   body {
     background: #ffffff !important;
-    color: #141413 !important;
+    color: #2b1b21 !important;
   }
   .no-print {
     display: none !important;

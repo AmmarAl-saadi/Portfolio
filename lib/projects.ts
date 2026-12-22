@@ -1,4 +1,4 @@
-export type ProjectCategory =
+﻿export type ProjectCategory =
   | "E-Commerce"
   | "Enterprise & ERP"
   | "AI & Vision"
@@ -105,7 +105,7 @@ export const impactMetrics = [
   {
     value: "8 Live UIs",
     label: "1 Live Store + 7 Real Frontend Previews",
-    detail: "dctechshop.com live + 7 real multi-page app exports (no login)",
+    detail: "Real multi-page app demos & GitHub source (no login required)",
   },
   {
     value: "<50ms",
@@ -126,19 +126,19 @@ export const impactMetrics = [
 
 export const projects: Project[] = [
   {
-    slug: "dctech-shop-ecommerce-platform",
-    title: "DCTech Shop",
+    slug: "al-saadi-shop-ecommerce-platform",
+    title: "Al-Saadi Shop",
     subtitle: "Multi-Vendor IT E-Commerce, B2B Quotations & AI Storefront",
     category: "E-Commerce",
     status: "Live Production",
     featured: true,
     year: "2026",
-    role: "Full-Stack Software Engineer · DCTech",
-    headlineMetric: "Live Production · dctechshop.com",
+    role: "Creator & Full-Stack Software Engineer",
+    headlineMetric: "Full-Stack E-Commerce · 1,678 Products",
     summary:
       "Commercial IT hardware, laptop, CCTV, and networking marketplace live in Jordan. Decoupled Nuxt 3 SSR/PWA storefront paired with a Laravel 11 API, hybrid POS, B2B WQ- quotation engine, Gemini AI assistant, and real-time WebSocket chat.",
     problem:
-      "DCTech needed a unified commerce system serving online retail customers, B2B institutional buyers requesting formal quotations, walk-in physical store POS transactions, and Arabic/English product datasheets without fragmented tools.",
+      "Designed a unified commerce platform serving online retail customers, B2B institutional buyers requesting formal quotations, walk-in physical store POS transactions, and Arabic/English product datasheets without fragmented tools.",
     solution:
       "Engineered a decoupled Nuxt 3 + Vue 3 + Pinia storefront backed by a Laravel 11 REST API and MySQL. Delivered sequential WQ-prefixed quotations with multi-admin assignment, real-time Laravel Echo/Reverb chat, on-the-fly Arabic PDF datasheets with QR codes, and a Gemini-powered catalog assistant.",
     highlights: [
@@ -181,16 +181,16 @@ export const projects: Project[] = [
         { label: "MySQL + Media Store", sublabel: "Catalog · Invoices · Logs", tier: "data" },
       ],
       protocolNote: "REST JSON · WebSockets (Echo/Reverb) · SSR Hydration",
-      deploymentModel: "Docker Compose (Dev) -> Live Production at dctechshop.com",
+      deploymentModel: "Docker Compose (Dev) -> Laravel API + Nuxt 3 · © Ammar Al-Saadi",
     },
-    liveUrl: "https://dctechshop.com",
+    liveUrl: "https://github.com/AmmarAl-saadi/Al-saadi-Shop",
     screenshot: "/screenshots/dctechshop.png",
-    demoBadge: "Live Production · dctechshop.com",
-    githubUrl: "https://github.com/AmmarAl-saadi/DCTech-Shop",
+    demoBadge: "Laravel API + Nuxt 3 · © Ammar Al-Saadi",
+    githubUrl: "https://github.com/AmmarAl-saadi/Al-saadi-Shop",
   },
   {
-    slug: "faceattend-ai-biometric-appliance",
-    title: "FaceAttend AI",
+    slug: "ai-face-recognition-appliance",
+    title: "AI Face Recognition",
     subtitle: "Standalone On-Premise Biometric Attendance & VIP Reception Appliance",
     category: "AI & Vision",
     status: "Live Interactive Demo",
@@ -252,62 +252,7 @@ export const projects: Project[] = [
       src: "/screenshots/faceattend-hr.png",
       caption: "Corporate HR Mode — Biometric Attendance Log & Shift Verification",
     },
-    githubUrl: "https://github.com/AmmarAl-saadi/FaceAttend-AI",
-  },
-  {
-    slug: "watheeq-erp-financial-core",
-    title: "WATHEEQ ERP (وثيق)",
-    subtitle: "Enterprise Resource Planning & Financial Core for Jordan & GCC",
-    category: "Enterprise & ERP",
-    status: "Live Interactive Demo",
-    featured: true,
-    year: "2026",
-    role: "Creator & Lead Backend Architect",
-    headlineMetric: "72+ Commits · Interactive Demo",
-    summary:
-      "Modular monolithic Laravel ERP engineered around Jordanian and Gulf accounting, tax compliance, and double-entry financial workflows with strict auditability and clean service boundaries.",
-    problem:
-      "Regional SMEs and enterprise finance teams struggle with Western ERP suites that lack native Arabic RTL workflows, Jordanian/GCC tax structures, and three-decimal JOD currency precision.",
-    solution:
-      "Designed and actively iterated (72+ commits on GitHub) a Laravel enterprise financial core structuring general ledger mechanics, invoicing, tax compliance, and operational modules inside a maintainable modular monolith.",
-    highlights: [
-      "Built specifically around Jordanian and Gulf financial, accounting, and regulatory standards",
-      "Clean Laravel modular architecture with strict separation between domain financial rules, HTTP controllers, and persistence",
-      "High-velocity, disciplined Git engineering history (72+ incremental commits on GitHub)",
-      "Arabic-first enterprise UX conventions tailored for finance operators and corporate audits",
-    ],
-    tradeoffs: [
-      {
-        decision: "Modular Monolith over Premature Microservices",
-        rationale:
-          "Preserved strict ACID database transactions across financial ledger entries and invoicing without distributed saga complexity, while keeping domain modules cleanly decoupled.",
-      },
-    ],
-    stack: [
-      "Laravel",
-      "PHP 8.3",
-      "MySQL",
-      "Modular Monolith",
-      "Financial Core",
-      "Arabic RTL",
-      "Tax Compliance",
-      "Git",
-    ],
-    architecture: {
-      nodes: [
-        { label: "Finance & Ops UI", sublabel: "Arabic/EN ERP Workspace", tier: "client" },
-        { label: "Domain Modules", sublabel: "Ledger · Tax · Invoicing", tier: "core" },
-        { label: "Validation & Policy", sublabel: "RBAC · Audit Trail Engine", tier: "engine" },
-        { label: "Relational ACID DB", sublabel: "Double-Entry Financial Store", tier: "data" },
-      ],
-      protocolNote: "ACID Transactions · Strict Domain Service Boundaries",
-      deploymentModel: "Enterprise On-Premise / Cloud Linux Stack",
-    },
-    demoPath: "/demos/watheeq",
-    liveDemoUrl: "/live-demos/watheeq/index.html",
-    demoBadge: "98 Real ERP Modules · Arabic RTL",
-    screenshot: "/screenshots/watheeq.png",
-    githubUrl: "https://github.com/AmmarAl-saadi/WATHEEQ",
+    githubUrl: "https://github.com/AmmarAl-saadi/AI-Face-Recognition",
   },
   {
     slug: "safi-merchant-profit-treasury",
@@ -532,52 +477,6 @@ export const projects: Project[] = [
     screenshot: "/screenshots/cheques.png",
     githubUrl: "https://github.com/AmmarAl-saadi/Cheques-Generator",
   },
-  {
-    slug: "brada-bilingual-apparel-commerce",
-    title: "BRADA Commerce",
-    subtitle: "Bilingual RTL/LTR Apparel Storefront & Operations Portal",
-    category: "E-Commerce",
-    status: "Live Interactive Demo",
-    featured: false,
-    year: "2026",
-    role: "Creator & Full-Stack Developer",
-    headlineMetric: "Laravel 12 · Interactive Demo",
-    summary:
-      "Modern bilingual (English/Arabic RTL) apparel storefront and administrative commerce portal built on Laravel 12 and PHP 8.3 with clean catalog workflows and order management.",
-    problem:
-      "Retail apparel brands in the Levant need a fast, mobile-first bilingual storefront with clean administrative control over inventory, categories, and customer orders without bloated plugins.",
-    solution:
-      "Engineered a streamlined Laravel 12 + PHP 8.3 storefront and admin portal featuring native Arabic/English RTL switching, structured product management, and maintainable server-rendered performance.",
-    highlights: [
-      "Built on modern Laravel 12 & PHP 8.3 architecture with clean MVC separation",
-      "Full English (LTR) and Arabic (RTL) storefront and admin experience",
-      "Dedicated merchant admin portal for catalog, variants, and order fulfillment",
-      "Public open-source repository demonstrating clean modern Laravel conventions",
-    ],
-    tradeoffs: [
-      {
-        decision: "Server-Rendered Laravel 12 Stack for Fast Time-to-Market",
-        rationale:
-          "Delivered sub-second initial page loads, straightforward SEO, and low operational overhead compared to maintaining separate frontend/backend deployments.",
-      },
-    ],
-    stack: ["Laravel 12", "PHP 8.3", "Blade", "Tailwind CSS", "MySQL", "Arabic RTL"],
-    architecture: {
-      nodes: [
-        { label: "Bilingual Storefront", sublabel: "Mobile-First EN / AR RTL", tier: "client" },
-        { label: "Laravel 12 Backend", sublabel: "Catalog · Cart · Admin Portal", tier: "core" },
-        { label: "Localization Layer", sublabel: "Dynamic RTL / LTR Routing", tier: "engine" },
-        { label: "MySQL Store", sublabel: "Products · Orders · Users", tier: "data" },
-      ],
-      protocolNote: "Server-Rendered MVC · Native Bilingual Localization",
-      deploymentModel: "Standard PHP 8.3 / Nginx Deployment · © Ammar Al-Saadi",
-    },
-    demoPath: "/demos/brada",
-    liveDemoUrl: "/live-demos/brada/index.html",
-    demoBadge: "169 Real Pages · EN / AR Storefront",
-    screenshot: "/screenshots/brada.png",
-    githubUrl: "https://github.com/AmmarAl-saadi/BRADA",
-  },
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);
@@ -708,7 +607,7 @@ export const education = {
   location: "Jordan",
   period: "2021 – 2025",
   gpa: "3.16 / 4.0",
-  capstone: "FaceAttend AI — Standalone On-Premise Biometric Attendance & VIP Hospitality Appliance",
+  capstone: "AI Face Recognition — Standalone On-Premise VIP Hospitality & Biometric System",
   coursework: [
     "Object-Oriented Programming",
     "Data Structures & Algorithms",
