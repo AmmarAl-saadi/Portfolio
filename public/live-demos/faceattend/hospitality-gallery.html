@@ -230,7 +230,7 @@
     <div style="position:relative;max-width:92vw;max-height:85vh;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,0.15);box-shadow:0 25px 50px -12px rgba(0,0,0,0.8)" onclick="event.stopPropagation()">
         <button onclick="closePhotoModal()" style="position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;background:#ef4444;color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;box-shadow:0 4px 12px rgba(239,68,68,0.5);z-index:10">✕</button>
         <img id="modalImg" src="" style="width:100%;height:auto;max-height:75vh;display:block;object-fit:contain" alt="preview">
-        <div id="modalCaption" style="padding:14px 20px;background:#13151b;color:#f8fafc;font-size:.9rem;font-weight:700;text-align:center;border-top:1px solid rgba(255,255,255,0.08)"></div>
+        <div id="modalCaption" style="padding:14px 20px;background:#13151b;color:#FEFCEF;font-size:.9rem;font-weight:700;text-align:center;border-top:1px solid rgba(255,255,255,0.08)"></div>
     </div>
 </div>
 
@@ -321,10 +321,10 @@ async function pollLiveHospGallery() {
             const cleanPath = v.snapshot_path.startsWith('/') ? v.snapshot_path.slice(1) : v.snapshot_path;
             const snapUrl = `/${cleanPath}`;
             card.innerHTML = `
-                <div class="hosp-photo-thumb" onclick="openPhotoModal('${snapUrl}', '${v.full_name}')" style="width:100%;height:210px;border-radius:14px;overflow:hidden;background:#f8fafc;border:1px solid var(--border);position:relative;margin-bottom:14px;cursor:pointer">
+                <div class="hosp-photo-thumb" onclick="openPhotoModal('${snapUrl}', '${v.full_name}')" style="width:100%;height:210px;border-radius:14px;overflow:hidden;background:#FEFCEF;border:1px solid var(--border);position:relative;margin-bottom:14px;cursor:pointer">
                     <img src="${snapUrl}" style="width:100%;height:100%;object-fit:cover" alt="snap" onerror="if(!this.dataset.retried){this.dataset.retried=1;const s=this;setTimeout(()=>{s.src=s.src.split('?')[0]+'?r=1'},100);}">
                     <div style="position:absolute;top:10px;right:10px;display:flex;gap:6px;align-items:center">
-                        <span class="badge" style="background:#0b549722;color:#0b5497;border:1px solid #0b549755;font-size:.75rem;padding:4px 12px;border-radius:99px;font-weight:800">
+                        <span class="badge" style="background:#66001F22;color:#66001F;border:1px solid #66001F55;font-size:.75rem;padding:4px 12px;border-radius:99px;font-weight:800">
                             ${v.vip_label || 'VIP Guest'}
                         </span>
                         <button type="button" class="btn-del-visit-photo" onclick="event.stopPropagation(); deleteVisitPhoto(${v.id})" title="Delete photo" style="width:28px;height:28px;border-radius:50%;background:rgba(239,68,68,0.9);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.5)">
@@ -339,7 +339,7 @@ async function pollLiveHospGallery() {
                     <div style="font-weight:800;font-size:1.05rem;color:var(--text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${v.full_name}</div>
                     <span style="font-size:.78rem;color:var(--success);font-weight:700">Match ${v.confidence_score}%</span>
                 </div>
-                ${v.linked_guests ? `<div style="font-size:.78rem;color:#0b5497;margin-bottom:6px"><strong>Party:</strong> ${v.linked_guests}</div>` : ''}
+                ${v.linked_guests ? `<div style="font-size:.78rem;color:#66001F;margin-bottom:6px"><strong>Party:</strong> ${v.linked_guests}</div>` : ''}
                 <div style="font-size:.78rem;color:var(--text-muted);display:flex;justify-content:space-between;margin-top:auto">
                     <span>Table: <strong style="color:var(--text-primary)">${v.preferred_table || 'Main Lounge'}</strong></span>
                     <span>${v.visited_at}</span>
@@ -405,10 +405,10 @@ function initHospGallerySSE() {
                     const cleanPath = v.snapshot_path ? (v.snapshot_path.startsWith('/') ? v.snapshot_path.slice(1) : v.snapshot_path) : '';
                     const snapUrl = cleanPath ? `/${cleanPath}` : './static/avatar-placeholder.png';
                     card.innerHTML = `
-                        <div class="hosp-photo-thumb" onclick="openPhotoModal('${snapUrl}', '${v.full_name}')" style="width:100%;height:210px;border-radius:14px;overflow:hidden;background:#f8fafc;border:1px solid var(--border);position:relative;margin-bottom:14px;cursor:pointer">
+                        <div class="hosp-photo-thumb" onclick="openPhotoModal('${snapUrl}', '${v.full_name}')" style="width:100%;height:210px;border-radius:14px;overflow:hidden;background:#FEFCEF;border:1px solid var(--border);position:relative;margin-bottom:14px;cursor:pointer">
                             <img src="${snapUrl}" style="width:100%;height:100%;object-fit:cover" alt="snap" onerror="if(!this.dataset.retried){this.dataset.retried=1;const s=this;setTimeout(()=>{s.src=s.src.split('?')[0]+'?r=1'},100);}">
                             <div style="position:absolute;top:10px;right:10px;display:flex;gap:6px;align-items:center">
-                                <span class="badge" style="background:#0b549722;color:#0b5497;border:1px solid #0b549755;font-size:.75rem;padding:4px 12px;border-radius:99px;font-weight:800">
+                                <span class="badge" style="background:#66001F22;color:#66001F;border:1px solid #66001F55;font-size:.75rem;padding:4px 12px;border-radius:99px;font-weight:800">
                                     ${v.vip_label || 'VIP Guest'}
                                 </span>
                                 <button type="button" class="btn-del-visit-photo" onclick="event.stopPropagation(); deleteVisitPhoto(${v.id})" title="Delete photo" style="width:28px;height:28px;border-radius:50%;background:rgba(239,68,68,0.9);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.5)">
@@ -423,7 +423,7 @@ function initHospGallerySSE() {
                             <div style="font-weight:800;font-size:1.05rem;color:var(--text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${v.full_name}</div>
                             <span style="font-size:.78rem;color:var(--success);font-weight:700">Match ${Math.round((v.confidence || 0.95) * 100)}%</span>
                         </div>
-                        ${v.linked_guests ? `<div style="font-size:.78rem;color:#0b5497;margin-bottom:6px"><strong>Party:</strong> ${v.linked_guests}</div>` : ''}
+                        ${v.linked_guests ? `<div style="font-size:.78rem;color:#66001F;margin-bottom:6px"><strong>Party:</strong> ${v.linked_guests}</div>` : ''}
                         <div style="font-size:.78rem;color:var(--text-muted);display:flex;justify-content:space-between;margin-top:auto">
                             <span>Table: <strong style="color:var(--text-primary)">${v.preferred_table || 'Main Lounge'}</strong></span>
                             <span>${v.visited_at || 'Just now'}</span>

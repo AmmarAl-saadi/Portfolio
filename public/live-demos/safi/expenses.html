@@ -23,7 +23,7 @@
     <script src="./js/jspdf.umd.min.js"></script>
     <script src="./js/html2pdf.bundle.min.js"></script>
 </head>
-<body class="bg-[#fffef9] font-sans antialiased text-slate-800" x-data="{ mobileOpen: false }">
+<body class="bg-[#FEFCEF] font-sans antialiased text-slate-800" x-data="{ mobileOpen: false }">
     <div class="h-screen flex flex-col md:flex-row overflow-hidden">
         <!-- Backdrop for mobile drawer -->
         <div x-show="mobileOpen" 
@@ -38,10 +38,10 @@
              style="display: none;"></div>
 
         <!-- Exact FaceAttend Ocean Blue Sidebar (Desktop Fixed & Mobile Drawer) -->
-        <aside class="fixed inset-y-0 start-0 z-50 w-72 bg-[#0b5497] text-white flex flex-col shadow-2xl transition-transform duration-300 ease-in-out md:static md:translate-x-0 md:w-64 md:h-full md:z-20 md:flex-shrink-0 no-print border-e border-white/10"
+        <aside class="fixed inset-y-0 start-0 z-50 w-72 bg-[#66001F] text-white flex flex-col shadow-2xl transition-transform duration-300 ease-in-out md:static md:translate-x-0 md:w-64 md:h-full md:z-20 md:flex-shrink-0 no-print border-e border-white/10"
                :class="mobileOpen ? 'translate-x-0' : '-translate-x-full rtl:translate-x-full md:translate-x-0 rtl:md:translate-x-0'">
             <!-- Sidebar Brand Header -->
-            <div class="h-20 px-5 py-4 flex items-center justify-between border-b border-white/15 bg-[#0b5497] flex-shrink-0">
+            <div class="h-20 px-5 py-4 flex items-center justify-between border-b border-white/15 bg-[#66001F] flex-shrink-0">
                 <a href="./index.html" class="flex items-center gap-2">
                     <div class="flex-1 min-w-0">
                         <div class="text-xl font-black tracking-tight text-white leading-tight">
@@ -107,8 +107,8 @@
                     المصاريف & إيرادات أخرى
                 </div>
 
-                <a href="./expenses.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition bg-white text-[#0b5497] shadow-lg shadow-black/10">
-                    <svg class="w-5 h-5 text-[#0b5497]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2zM10 8.5a.5.5 0 11-1 0 .5.5 0 011 0zm5 5a.5.5 0 11-1 0 .5.5 0 011 0z"/></svg>
+                <a href="./expenses.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold transition bg-white text-[#66001F] shadow-lg shadow-black/10">
+                    <svg class="w-5 h-5 text-[#66001F]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2zM10 8.5a.5.5 0 11-1 0 .5.5 0 011 0zm5 5a.5.5 0 11-1 0 .5.5 0 011 0z"/></svg>
                     <span>المصاريف</span>
                 </a>
 
@@ -154,7 +154,7 @@
             <!-- Sidebar Bottom User Box (EXACTLY AS DRAWN: Administrator profile card PINNED at bottom of sidebar) -->
             <div class="sidebar-user flex-shrink-0" style="display:flex;align-items:center;gap:12px;padding:16px 18px;border-top:1px solid rgba(255,255,255,0.14);background:rgba(0,0,0,0.18);margin-top:auto">
                 <a href="./settings.html" class="flex items-center gap-3 flex-1 min-w-0 group" title="إعدادات الحساب">
-                    <div class="user-avatar" style="width:38px;height:38px;border-radius:50%;background:#ffffff;color:#0b5497;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1rem;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.2)">
+                    <div class="user-avatar" style="width:38px;height:38px;border-radius:50%;background:#ffffff;color:#66001F;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1rem;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.2)">
                         A
                     </div>
                     <div class="user-info" style="flex:1;min-width:0">
@@ -183,7 +183,7 @@
                     <!-- Mobile Hamburger Button -->
                     <button type="button" 
                             @click="mobileOpen = true" 
-                            class="md:hidden text-slate-700 hover:text-slate-900 p-2 -ms-2 rounded-xl hover:bg-slate-100 transition focus:outline-none focus:ring-2 focus:ring-[#0b5497]"
+                            class="md:hidden text-slate-700 hover:text-slate-900 p-2 -ms-2 rounded-xl hover:bg-slate-100 transition focus:outline-none focus:ring-2 focus:ring-[#66001F]"
                             aria-label="Open Navigation Menu">
                         <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
@@ -199,7 +199,7 @@
                 <div class="flex items-center gap-2 md:gap-4">
                     <!-- Language switcher -->
                     <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200 text-xs font-semibold">
-                        <a href="#demo-preview" data-demo-preview="/locale/ar" class="px-2.5 md:px-3 py-1 rounded-lg transition bg-[#0b5497] text-white shadow-sm font-bold">
+                        <a href="#demo-preview" data-demo-preview="/locale/ar" class="px-2.5 md:px-3 py-1 rounded-lg transition bg-[#66001F] text-white shadow-sm font-bold">
                             عربي
                         </a>
                         <a href="#demo-preview" data-demo-preview="/locale/en" class="px-2.5 md:px-3 py-1 rounded-lg transition text-slate-600 hover:text-slate-900">
@@ -225,7 +225,7 @@
                 <span class="text-rose-600 font-extrabold text-base">6,860.000 JOD</span>
             </h2>
 
-            <a href="#demo-preview" data-demo-preview="/expenses/create" class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#0b5497] hover:bg-[#073b6b] text-white text-xs font-bold rounded-xl shadow-sm transition">
+            <a href="#demo-preview" data-demo-preview="/expenses/create" class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#66001F] hover:bg-[#52001A] text-white text-xs font-bold rounded-xl shadow-sm transition">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                 تسجيل مصروف جديد
             </a>
@@ -234,17 +234,17 @@
         <form method="GET" action="#demo-preview" class="p-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
             <div>
                 <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">بحث...</label>
-                <input type="text" name="search" value="" placeholder="المصروف..." class="w-full text-xs rounded-xl border-slate-300 focus:border-[#0b5497] focus:ring-[#0b5497]" />
+                <input type="text" name="search" value="" placeholder="المصروف..." class="w-full text-xs rounded-xl border-slate-300 focus:border-[#66001F] focus:ring-[#66001F]" />
             </div>
 
             <div>
                 <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">من تاريخ</label>
-                <input type="date" name="date_from" value="" class="w-full text-xs rounded-xl border-slate-300 focus:border-[#0b5497] focus:ring-[#0b5497]" />
+                <input type="date" name="date_from" value="" class="w-full text-xs rounded-xl border-slate-300 focus:border-[#66001F] focus:ring-[#66001F]" />
             </div>
 
             <div>
                 <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">إلى تاريخ</label>
-                <input type="date" name="date_to" value="" class="w-full text-xs rounded-xl border-slate-300 focus:border-[#0b5497] focus:ring-[#0b5497]" />
+                <input type="date" name="date_to" value="" class="w-full text-xs rounded-xl border-slate-300 focus:border-[#66001F] focus:ring-[#66001F]" />
             </div>
 
             <div class="flex items-center gap-2">

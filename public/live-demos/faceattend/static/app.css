@@ -11,9 +11,9 @@
   --bg-base:        #f4f6f8;
   --bg-surface:     #ffffff;
   --bg-card:        #ffffff;
-  --bg-card-hover:  #f8fafc;
+  --bg-card-hover:  #FEFCEF;
   --bg-sidebar:     #ffffff;
-  --bg-input:       #f8fafc;
+  --bg-input:       #FEFCEF;
   --bg-modal:       #ffffff;
 
   --accent:         #ff5722;
@@ -21,7 +21,7 @@
   --accent-dark:    #e64a19;
   --accent-glow:    rgba(255, 87, 34, 0.15);
 
-  --primary-btn:    #0f172a;
+  --primary-btn:    #2B1B21;
   --primary-btn-hover: #1e293b;
 
   --orange:         #ff5722;
@@ -49,12 +49,12 @@
   --info-bg:        #eff6ff;
   --info-text:      #1d4ed8;
 
-  --text-primary:   #0f172a;
+  --text-primary:   #2B1B21;
   --text-secondary: #475569;
   --text-muted:     #94a3b8;
 
-  --border:         #e2e8f0;
-  --border-subtle:  #f1f5f9;
+  --border:         #E9E0CE;
+  --border-subtle:  #F8F3E2;
   --border-hover:   #cbd5e1;
   --border-active:  #ff5722;
 
@@ -87,7 +87,7 @@
   --accent-glow:    rgba(255, 107, 61, 0.22);
 
   --primary-btn:    #ffffff;
-  --primary-btn-hover: #f1f5f9;
+  --primary-btn-hover: #F8F3E2;
 
   --orange:         #ff6b3d;
   --orange-light:   #ff8a65;
@@ -114,7 +114,7 @@
   --info-bg:        rgba(56, 189, 248, 0.12);
   --info-text:      #7dd3fc;
 
-  --text-primary:   #f8fafc;
+  --text-primary:   #FEFCEF;
   --text-secondary: #94a3b8;
   --text-muted:     #64748b;
 
@@ -178,7 +178,7 @@ body {
 
 .brand-icon {
   width: 38px; height: 38px;
-  background: #0f172a;
+  background: #2B1B21;
   border-radius: 10px;
   display: flex; align-items: center; justify-content: center;
   color: white;
@@ -189,7 +189,7 @@ body {
 
 [data-theme="dark"] .brand-icon {
   background: #ffffff;
-  color: #0f172a;
+  color: #2B1B21;
 }
 
 .brand-name {

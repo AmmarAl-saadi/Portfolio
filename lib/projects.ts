@@ -136,7 +136,7 @@ export const projects: Project[] = [
     role: "Creator & Full-Stack Software Engineer",
     headlineMetric: "Full-Stack E-Commerce · 1,678 Products",
     summary:
-      "Commercial IT hardware, laptop, CCTV, and networking marketplace live in Jordan. Decoupled Nuxt 3 SSR/PWA storefront paired with a Laravel 11 API, hybrid POS, B2B WQ- quotation engine, Gemini AI assistant, and real-time WebSocket chat.",
+      "Full-stack bilingual IT hardware, laptop, CCTV, and networking e-commerce platform. Decoupled Nuxt 3 SSR/PWA storefront paired with a Laravel 11 API, hybrid POS, B2B WQ- quotation engine, Gemini AI assistant, and real-time WebSocket chat.",
     problem:
       "Designed a unified commerce platform serving online retail customers, B2B institutional buyers requesting formal quotations, walk-in physical store POS transactions, and Arabic/English product datasheets without fragmented tools.",
     solution:
@@ -183,9 +183,8 @@ export const projects: Project[] = [
       protocolNote: "REST JSON · WebSockets (Echo/Reverb) · SSR Hydration",
       deploymentModel: "Docker Compose (Dev) -> Laravel API + Nuxt 3 · © Ammar Al-Saadi",
     },
-    liveUrl: "https://github.com/AmmarAl-saadi/Al-saadi-Shop",
     screenshot: "/screenshots/dctechshop.png",
-    demoBadge: "Laravel API + Nuxt 3 · © Ammar Al-Saadi",
+    demoBadge: "Laravel 11 + Nuxt 3",
     githubUrl: "https://github.com/AmmarAl-saadi/Al-saadi-Shop",
   },
   {
