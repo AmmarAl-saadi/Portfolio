@@ -22,10 +22,9 @@ export default function DemosHubPage() {
             Explore every real UI online.
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
-            Explore interactive previews of <strong className="text-ink">Al-Saadi Shop</strong>
-            ) or click straight into the real exported multi-page frontends of all 7 software
-            systems — rendered directly from their Laravel, FastAPI, and Python backends using clean
-            sample data.
+            Explore <strong className="text-ink">Al-Saadi Shop</strong> or click straight into the
+            real exported multi-page frontends of all 5 additional software systems — rendered
+            directly from their Laravel, FastAPI, and Python backends using clean sample data.
           </p>
         </div>
 
