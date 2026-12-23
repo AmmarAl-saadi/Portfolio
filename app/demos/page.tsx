@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function DemosHubPage() {
-  const liveSites = projects.filter((p) => p.liveUrl);
+  const liveSites = projects.filter((p) => p.slug === "al-saadi-shop-ecommerce-platform");
   const realUiDemos = projects.filter((p) => p.liveDemoUrl);
 
   return (
@@ -30,7 +30,7 @@ export default function DemosHubPage() {
 
         {/* Live Store */}
         <section className="mt-12">
-          <p className="section-label border-b border-rule pb-3">Public Production Storefront</p>
+          <p className="section-label border-b border-rule pb-3">Featured E-Commerce Platform</p>
           <div className="divide-y divide-rule border-b border-rule">
             {liveSites.map((p) => (
               <div
@@ -38,21 +38,19 @@ export default function DemosHubPage() {
                 className="grid grid-cols-1 gap-6 py-8 md:grid-cols-12 md:items-center"
               >
                 <div className="md:col-span-5">
-                  <a
-                    href={p.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
+                  <Link
+                    href={`/projects/${p.slug}`}
                     className="block overflow-hidden border border-rule bg-paper-subtle transition-colors hover:border-ink"
                   >
                     <div className="aspect-[16/10] w-full overflow-hidden">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={withBasePath(p.screenshot)}
-                        alt={`${p.title} live storefront`}
+                        alt={`${p.title} storefront`}
                         className="h-full w-full object-cover object-top"
                       />
                     </div>
-                  </a>
+                  </Link>
                 </div>
                 <div className="md:col-span-7 md:pl-2">
                   <span className="font-mono text-[11px] text-ink-muted">
@@ -61,26 +59,18 @@ export default function DemosHubPage() {
                   <h2 className="mt-1 font-serif text-2xl font-normal text-ink">{p.title}</h2>
                   <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{p.summary}</p>
                   <div className="mt-5 flex flex-wrap items-center gap-3">
-                    <a
-                      href={p.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn-ink text-xs"
-                    >
-                      Open Al-Saadi Shop Repo
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                    <Link href={`/projects/${p.slug}`} className="btn-outline text-xs">
-                      Case Study
+                    <Link href={`/projects/${p.slug}`} className="btn-ink text-xs">
+                      Architecture &amp; Details
                     </Link>
                     {p.githubUrl && (
                       <a
                         href={p.githubUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="link-editorial ml-1 font-mono text-xs text-ink-secondary hover:text-ink"
+                        className="btn-outline text-xs"
                       >
-                        GitHub ↗
+                        GitHub
+                        <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>
                     )}
                   </div>
