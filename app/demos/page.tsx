@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function DemosHubPage() {
   const liveSites = projects.filter((p) => p.slug === "al-saadi-shop-ecommerce-platform");
-  const realUiDemos = projects.filter((p) => p.liveDemoUrl);
+  const realUiDemos = projects.filter((p) => p.liveDemoUrl && p.slug !== "al-saadi-shop-ecommerce-platform");
 
   return (
     <div className="py-14 sm:py-20">
@@ -59,7 +59,16 @@ export default function DemosHubPage() {
                   <h2 className="mt-1 font-serif text-2xl font-normal text-ink">{p.title}</h2>
                   <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{p.summary}</p>
                   <div className="mt-5 flex flex-wrap items-center gap-3">
-                    <Link href={`/projects/${p.slug}`} className="btn-ink text-xs">
+                    {p.liveDemoUrl && (
+                      <a
+                        href={withBasePath(p.liveDemoUrl)}
+                        className="btn-ink text-xs"
+                      >
+                        Open Live UI
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                    <Link href={`/projects/${p.slug}`} className="btn-outline text-xs">
                       Architecture &amp; Details
                     </Link>
                     {p.githubUrl && (
@@ -67,10 +76,9 @@ export default function DemosHubPage() {
                         href={p.githubUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="btn-outline text-xs"
+                        className="link-editorial ml-1 font-mono text-xs text-ink-secondary hover:text-ink"
                       >
-                        GitHub
-                        <ArrowUpRight className="h-3.5 w-3.5" />
+                        GitHub ↗
                       </a>
                     )}
                   </div>

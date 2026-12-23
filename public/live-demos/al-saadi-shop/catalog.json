@@ -1,0 +1,309 @@
+{
+  "hero": "images/slider_1778617933.png",
+  "categories": [
+    {
+      "id": "99585158",
+      "title": "Computer Systems",
+      "image": "images/cat_computer_systems.png"
+    },
+    {
+      "id": "99585194",
+      "title": "Components",
+      "image": "images/cat_components.png"
+    },
+    {
+      "id": "99585217",
+      "title": "Security Solutions",
+      "image": "images/cat_security.png"
+    },
+    {
+      "id": "99585228",
+      "title": "Point of Sale",
+      "image": "images/cat_pos.png"
+    },
+    {
+      "id": "99585234",
+      "title": "Cables",
+      "image": "images/cat_cables.png"
+    },
+    {
+      "id": "99585250",
+      "title": "Gaming",
+      "image": "images/cat_gaming.png"
+    },
+    {
+      "id": "99585261",
+      "title": "Printers & Supplies",
+      "image": "images/cat_printers_supplies.png"
+    },
+    {
+      "id": "99585273",
+      "title": "Connectors & Converters",
+      "image": "images/cat_connectors.png"
+    },
+    {
+      "id": "99585274",
+      "title": "Camera & Recorder",
+      "image": "images/cat_camera.png"
+    },
+    {
+      "id": "99585292",
+      "title": "Network",
+      "image": "images/cat_network.png"
+    },
+    {
+      "id": "99585317",
+      "title": "Audio",
+      "image": "images/cat_audio.png"
+    },
+    {
+      "id": "99585335",
+      "title": "Accessories",
+      "image": "images/cat_accessories.png"
+    }
+  ],
+  "brands": [
+    {
+      "id": "9442200",
+      "title": "HIKVISION"
+    },
+    {
+      "id": "9442203",
+      "title": "GAMEMAX"
+    },
+    {
+      "id": "9442213",
+      "title": "AULA"
+    },
+    {
+      "id": "9442214",
+      "title": "DRAGON WAR"
+    },
+    {
+      "id": "9442215",
+      "title": "DATALOGIC"
+    },
+    {
+      "id": "9442216",
+      "title": "ezviz"
+    },
+    {
+      "id": "9442217",
+      "title": "GLINK"
+    },
+    {
+      "id": "9442218",
+      "title": "HIKSEMI"
+    },
+    {
+      "id": "9442219",
+      "title": "JEQANG"
+    },
+    {
+      "id": "9442220",
+      "title": "MARVO"
+    },
+    {
+      "id": "9442221",
+      "title": "tp-link"
+    },
+    {
+      "id": "9442222",
+      "title": "Transcend"
+    }
+  ],
+  "products": [
+    {
+      "id": "98397640",
+      "title": "LMT-K1 Compact Mouse Pad 250  200mm",
+      "price": 2.0,
+      "oldPrice": null,
+      "image": "images/product-1797413073-8.png",
+      "category": "Mouse Pad"
+    },
+    {
+      "id": "98397639",
+      "title": "HP KM100 Wired Keyboard & Mouse Combo",
+      "price": 13.0,
+      "oldPrice": null,
+      "image": "images/product-1797412797-8.png",
+      "category": "Keyboard and Mouse Combo"
+    },
+    {
+      "id": "98397638",
+      "title": "MSI Thin A15 B7VE Gaming Laptop ? Ryzen 7 7735HS, RTX 4050 6GB, 144Hz",
+      "price": 855.0,
+      "oldPrice": null,
+      "image": "images/product-1795441613-6.png",
+      "category": "Gaming Laptop"
+    },
+    {
+      "id": "98397637",
+      "title": "Cudy AC1200 Dual-Band Wi-Fi Range Extender",
+      "price": 47.5,
+      "oldPrice": null,
+      "image": "images/product-1795266095-1.png",
+      "category": "Network"
+    },
+    {
+      "id": "98397636",
+      "title": "Cudy WU1300S AC1300 Dual-Band USB Wi-Fi Adapter",
+      "price": 16.0,
+      "oldPrice": null,
+      "image": "images/product-1795261658-4.png",
+      "category": "Network"
+    },
+    {
+      "id": "98397635",
+      "title": "Cudy RE1800 AX1800 Mesh Wi-Fi 6 Range Extender ? Dual Band 1.8Gbps with Gigabit ",
+      "price": 50.0,
+      "oldPrice": null,
+      "image": "images/product-1795266047-4.png",
+      "category": "Network"
+    },
+    {
+      "id": "98397634",
+      "title": "Cudy RE3000 Wi-Fi 6 AX3000 Dual Band Range Extender ? 3000Mbps",
+      "price": 67.5,
+      "oldPrice": null,
+      "image": "images/product-1795260531-4.png",
+      "category": "Network"
+    },
+    {
+      "id": "98397633",
+      "title": "Adjustable Projector Ceiling Mount 50?100cm ? Heavy-Duty Metal Bracket",
+      "price": 14.0,
+      "oldPrice": null,
+      "image": "images/product-1795258870-2.png",
+      "category": "Accessories"
+    },
+    {
+      "id": "98397632",
+      "title": "VFAN F30 50000mAh Power Bank ? 22.5W Fast Charging with Built-in Cables & LED Ca",
+      "price": 44.0,
+      "oldPrice": null,
+      "image": "images/product-1795255900-9.png",
+      "category": "Power Bank"
+    },
+    {
+      "id": "98397631",
+      "title": "VFAN K105 10000mAh Portable Power Bank with Dual USB Output",
+      "price": 14.0,
+      "oldPrice": null,
+      "image": "images/product-1795255686-1.png",
+      "category": "Power Bank"
+    },
+    {
+      "id": "98397630",
+      "title": "VFAN F25 20000mAh 22.5W Fast Charging Power Bank with Built-in USB-C Cable & LED",
+      "price": 22.0,
+      "oldPrice": null,
+      "image": "images/product-1795255517-6.png",
+      "category": "Power Bank"
+    },
+    {
+      "id": "98397629",
+      "title": "NB North Bayou L60 RGB Heavy-Duty Monitor Arm Stand ? 32??60?",
+      "price": 88.0,
+      "oldPrice": null,
+      "image": "images/product-1795254799-3.png",
+      "category": "TV Bracket"
+    },
+    {
+      "id": "98397628",
+      "title": "NB H100-FP Universal Swivel Arm Laptop Stand ? 10??17?",
+      "price": 46.0,
+      "oldPrice": null,
+      "image": "images/product-1795254651-5.png",
+      "category": "TV Bracket"
+    },
+    {
+      "id": "98397627",
+      "title": "TV160 Dual Monitor Stand ? Dual Screen Mount for 14?32 Inch Monitors",
+      "price": 38.0,
+      "oldPrice": null,
+      "image": "images/product-1795254386-7.png",
+      "category": "TV Bracket"
+    },
+    {
+      "id": "98397626",
+      "title": "NB North Bayou H180 Dual Monitor Arm Stand ? Full Motion Gas Spring Desk Mount, ",
+      "price": 67.0,
+      "oldPrice": null,
+      "image": "images/product-1795254215-8.png",
+      "category": "TV Bracket"
+    },
+    {
+      "id": "98397625",
+      "title": "NB North Bayou H180 Dual Monitor Arm Stand ? Full Motion Gas Spring Desk Mount, ",
+      "price": 67.0,
+      "oldPrice": null,
+      "image": "images/product-1795253833-7.png",
+      "category": "TV Bracket"
+    },
+    {
+      "id": "98397624",
+      "title": "VFan X19 4-in-1 60W Fast Charging & Data Transfer Cable ? USB-A/USB-C to USB-C/L",
+      "price": 6.0,
+      "oldPrice": null,
+      "image": "images/product-1795253069-2.png",
+      "category": "Accessories"
+    },
+    {
+      "id": "98397622",
+      "title": "PC Nova-1 Desktop Computer ? Intel Core i5 6th Gen, 8GB DDR4 RAM, 256GB SSD",
+      "price": 245.0,
+      "oldPrice": null,
+      "image": "images/product-1795250867-8.png",
+      "category": "Gaming Case"
+    },
+    {
+      "id": "98397621",
+      "title": "PC Nova-2 Desktop Computer ? Intel Core i5 6th Gen, 16GB DDR4 RAM, 256GB SSD",
+      "price": 295.0,
+      "oldPrice": null,
+      "image": "images/product-1795250621-9.png",
+      "category": "Gaming Case"
+    },
+    {
+      "id": "98397620",
+      "title": "Xprinter XP-P328B Bluetooth Mobile Receipt & Label Printer",
+      "price": 55.0,
+      "oldPrice": null,
+      "image": "images/product-1794737713-4.png",
+      "category": "Printers"
+    },
+    {
+      "id": "98397618",
+      "title": "Marvo G48 Blaze XL Extended Gaming Mouse Pad - 900  400  3 mm",
+      "price": 12.0,
+      "oldPrice": null,
+      "image": "images/product-1794229543-3.png",
+      "category": "gaming Pad"
+    },
+    {
+      "id": "98397617",
+      "title": "Marvo G49 Blaze L Gaming Mouse Pad - 450  400  3 mm",
+      "price": 8.0,
+      "oldPrice": null,
+      "image": "images/product-1794226613-9.png",
+      "category": "gaming Pad"
+    },
+    {
+      "id": "98397616",
+      "title": "Marvo DE-11 RGB Gaming Table - 120  60  74 cm",
+      "price": 110.0,
+      "oldPrice": null,
+      "image": "images/product-1794225858-5.png",
+      "category": "Gaming Chair"
+    },
+    {
+      "id": "98397615",
+      "title": "Marvo DE-10 ARENA E60 Electric Height Adjustable Gaming Desk - 120  60 cm",
+      "price": 220.0,
+      "oldPrice": null,
+      "image": "images/product-1794225618-8.png",
+      "category": "Gaming Chair"
+    }
+  ]
+}

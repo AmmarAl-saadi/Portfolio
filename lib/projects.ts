@@ -183,8 +183,10 @@ export const projects: Project[] = [
       protocolNote: "REST JSON · WebSockets (Echo/Reverb) · SSR Hydration",
       deploymentModel: "Docker Compose (Dev) -> Laravel API + Nuxt 3 · © Ammar Al-Saadi",
     },
+    demoPath: "/demos/al-saadi-shop",
+    liveDemoUrl: "/live-demos/al-saadi-shop/index.html",
     screenshot: "/screenshots/dctechshop.png",
-    demoBadge: "Laravel 11 + Nuxt 3",
+    demoBadge: "Laravel 11 + Nuxt 3 · Interactive Demo",
     githubUrl: "https://github.com/AmmarAl-saadi/Al-saadi-Shop",
   },
   {
