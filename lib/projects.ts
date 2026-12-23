@@ -185,7 +185,7 @@ export const projects: Project[] = [
     },
     demoPath: "/demos/al-saadi-shop",
     liveDemoUrl: "/live-demos/al-saadi-shop/index.html",
-    screenshot: "/screenshots/dctechshop.png",
+    screenshot: "/screenshots/al-saadi-shop.png",
     demoBadge: "Laravel 11 + Nuxt 3 · Interactive Demo",
     githubUrl: "https://github.com/AmmarAl-saadi/Al-saadi-Shop",
   },
