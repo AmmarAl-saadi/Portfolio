@@ -104,7 +104,7 @@ export const siteConfig = {
 export const impactMetrics = [
   {
     value: "8 Live UIs",
-    label: "1 Live Store + 7 Real Frontend Previews",
+    label: "6 Full-Stack Projects & Real Frontend Previews",
     detail: "Real multi-page app demos & GitHub source (no login required)",
   },
   {

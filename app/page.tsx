@@ -88,7 +88,7 @@ export default function HomePage() {
               <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                 Online Previews
               </dt>
-              <dd className="mt-1.5 text-sm font-medium text-ink">1 Live Store + 7 Demos</dd>
+              <dd className="mt-1.5 text-sm font-medium text-ink">6 Full-Stack Projects</dd>
             </div>
             <div>
               <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
@@ -111,7 +111,7 @@ export default function HomePage() {
         <div className="container-editorial">
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="section-label">Selected Works · 01 — 08</p>
+              <p className="section-label">Selected Works · 01 — 06</p>
               <h2 className="mt-2 font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
                 Production Systems &amp; Interactive Demos
               </h2>
