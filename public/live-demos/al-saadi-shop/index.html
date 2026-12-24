@@ -232,20 +232,104 @@
     .prod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
     .prod-card {
       background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius);
-      overflow: hidden; display: flex; flex-direction: column;
+      overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.2s, box-shadow 0.2s;
     }
+    .prod-card:hover { border-color: var(--brand); box-shadow: 0 8px 24px rgba(102, 0, 31, 0.08); }
     .prod-img-wrap {
-      background: #FFFFFF; aspect-ratio: 4/3; padding: 14px;
+      background: #FFFFFF; aspect-ratio: 4/3; padding: 14px; cursor: pointer;
       display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border);
+      position: relative;
     }
-    .prod-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .prod-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.25s; }
+    .prod-card:hover .prod-img-wrap img { transform: scale(1.04); }
+    .prod-wish-btn {
+      position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 999px;
+      background: rgba(255,255,255,0.92); border: 1px solid var(--border); color: var(--muted);
+      display: flex; align-items: center; justify-content: center; font-size: 13px;
+    }
+    .prod-wish-btn.active { background: var(--brand); border-color: var(--brand); color: #FEFCEF; }
     .prod-body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
     .prod-cat { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .prod-title { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.35; flex: 1; }
+    .prod-title { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.35; flex: 1; cursor: pointer; }
+    .prod-title:hover { color: var(--brand); }
     .prod-price { font-size: 16px; font-weight: 800; color: var(--brand); font-variant-numeric: tabular-nums; }
     .prod-old { font-size: 12px; color: var(--muted); text-decoration: line-through; margin-left: 6px; }
+    .prod-actions { display: flex; gap: 6px; }
     .prod-add { background: var(--brand); color: var(--bg); padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; width: 100%; }
     .prod-add:hover { background: var(--brand-dark); }
+    .prod-view-btn {
+      background: var(--bg); color: var(--brand); border: 1px solid var(--border);
+      padding: 9px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; white-space: nowrap;
+    }
+    .prod-view-btn:hover { border-color: var(--brand); background: var(--brand-soft); }
+
+    /* Product Detail Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(43, 27, 33, 0.62); backdrop-filter: blur(3px);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 80;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #FFFFFF; border-radius: 16px; max-width: 940px; width: 100%; max-height: 90vh;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+      border: 1px solid var(--border);
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 14px 20px; background: var(--bg); border-bottom: 1px solid var(--border);
+    }
+    .modal-breadcrumb { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .modal-body {
+      display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; padding: 24px; overflow-y: auto;
+    }
+    .modal-img-box {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; padding: 24px;
+      display: flex; align-items: center; justify-content: center; min-height: 280px; max-height: 380px;
+    }
+    .modal-img-box img { max-width: 100%; max-height: 320px; object-fit: contain; }
+    .modal-meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .meta-pill {
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--ink);
+    }
+    .meta-pill.brand { background: var(--brand-soft); border-color: #E7C4CE; color: var(--brand); }
+    .modal-title { font-size: 21px; font-weight: 800; color: var(--ink); line-height: 1.25; margin-bottom: 10px; }
+    .modal-price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; }
+    .modal-price { font-size: 26px; font-weight: 800; color: var(--brand); font-variant-numeric: tabular-nums; }
+    .modal-stock { font-size: 12px; font-weight: 700; color: #166534; background: #DCFCE7; padding: 3px 9px; border-radius: 999px; }
+    .modal-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+    .qty-box {
+      display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; height: 42px;
+    }
+    .qty-box button { width: 34px; height: 100%; background: var(--bg); color: var(--ink); font-weight: 800; font-size: 16px; }
+    .qty-box button:hover { background: var(--brand-soft); color: var(--brand); }
+    .qty-box span { width: 38px; text-align: center; font-weight: 700; font-size: 14px; }
+    .modal-btn-primary {
+      flex: 1; min-width: 160px; height: 42px; background: var(--brand); color: var(--bg);
+      border-radius: 8px; font-weight: 700; font-size: 13px; padding: 0 18px;
+    }
+    .modal-btn-primary:hover { background: var(--brand-dark); }
+    .modal-btn-outline {
+      height: 42px; background: #FFFFFF; color: var(--ink); border: 1px solid var(--border);
+      border-radius: 8px; font-weight: 700; font-size: 12.5px; padding: 0 14px; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .modal-btn-outline:hover, .modal-btn-outline.active { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+    .modal-wa-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 40px;
+      border-radius: 8px; background: #16A34A; color: #FFFFFF; font-weight: 700; font-size: 13px; margin-bottom: 18px;
+    }
+    .modal-wa-link:hover { background: #15803D; }
+    .modal-section-title {
+      font-size: 12px; font-weight: 800; color: var(--brand); text-transform: uppercase; letter-spacing: 0.05em;
+      margin: 14px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--border);
+    }
+    .modal-list { padding-left: 18px; font-size: 13px; line-height: 1.55; color: #3D2B32; display: flex; flex-direction: column; gap: 4px; }
+    .modal-desc { font-size: 13px; line-height: 1.65; color: #4A383E; white-space: pre-line; }
+
+    @media (max-width: 780px) {
+      .modal-body { grid-template-columns: 1fr; padding: 18px; gap: 18px; }
+      .modal-img-box { min-height: 200px; max-height: 260px; }
+    }
 
     /* Footer */
     footer { background: #2B1B21; color: #FEFCEF; padding: 28px 28px; }
@@ -312,8 +396,8 @@
         <a href="mailto:ammar.bzns@outlook.com">ammar.bzns@outlook.com</a>
       </div>
       <div class="topbar-right">
-        <a href="#products">Wishlist</a>
-        <a href="#products">Compare</a>
+        <button onclick="filterWishlist()">Wishlist (<span id="topWishCount">0</span>)</button>
+        <button onclick="openCompare()">Compare (<span id="topCompCount">0</span>)</button>
         <button onclick="openCart()">Cart (<span id="topCartCount">0</span>)</button>
         <a href="#products">Track Order</a>
         <a href="https://wa.me/962778265676" target="_blank" rel="noreferrer">Quotation</a>
@@ -346,7 +430,7 @@
   <!-- Full-Width Split Hero (matches real localhost:3000) -->
   <section class="hero-split">
     <div class="hero-main">
-      <img src="images/slider_1778617933.png" alt="Security Solutions" />
+      <img id="heroMainImg" src="images/slider_1778617933.png" alt="Security Solutions" />
       <div class="hero-main-cta">
         <div class="hero-main-title">SECURITY SOLUTIONS</div>
         <a href="#products" class="hero-btn">Explore Now →</a>
@@ -355,14 +439,14 @@
     </div>
     <div class="hero-side">
       <a href="#products" class="hero-tile" onclick="toggleCategory('Gaming')">
-        <img src="images/hero2.png" alt="Gaming Gear" />
+        <img id="heroRightTopImg" src="images/slider_1778616389.jpg" alt="Gaming Gear" />
         <div class="hero-tile-overlay">
           <span class="hero-tile-eyebrow" style="color:#F87171;">Precision Gear</span>
           <span class="hero-tile-title">Gaming Gear</span>
         </div>
       </a>
       <a href="#products" class="hero-tile" onclick="toggleCategory('Computer Systems')">
-        <img src="images/hero3.png" alt="Computer Systems" />
+        <img id="heroRightBottomImg" src="images/slider_1778617891.jpg" alt="Computer Systems" />
         <div class="hero-tile-overlay">
           <span class="hero-tile-eyebrow" style="color:#60A5FA;">Custom Builds</span>
           <span class="hero-tile-title">Computer Systems</span>
@@ -444,6 +528,28 @@
     </button>
   </div>
 
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="productModal" onclick="if(event.target===this) closeProductModal()">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+      <div class="modal-head">
+        <span class="modal-breadcrumb" id="pmBreadcrumb">Product Details</span>
+        <button class="drawer-close" onclick="closeProductModal()" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="pmBody"></div>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div class="modal-backdrop" id="compareModal" onclick="if(event.target===this) closeCompare()">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <span class="modal-breadcrumb">Compare Products</span>
+        <button class="drawer-close" onclick="closeCompare()" aria-label="Close">×</button>
+      </div>
+      <div style="padding:20px; overflow-x:auto;" id="compareBody"></div>
+    </div>
+  </div>
+
   <!-- Cart Drawer -->
   <div class="drawer-backdrop" id="cartDrawer" onclick="if(event.target===this) closeCart()">
     <div class="drawer">
@@ -470,14 +576,26 @@
   </div>
 
   <script>
-    let catalog = { categories: [], brands: [], products: [] };
+    let catalog = { hero: "", heroRightTop: "", heroRightBottom: "", categories: [], products: [] };
     let activeCategory = null;
+    let showingWishlistOnly = false;
     let searchTerm = "";
     let cart = [];
+    let wishlist = new Set();
+    let compareList = [];
+    let modalQty = 1;
+    let activeProductId = null;
+
+    function esc(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
 
     async function init() {
       const res = await fetch("catalog.json");
       catalog = await res.json();
+      if (catalog.hero) document.getElementById("heroMainImg").src = catalog.hero;
+      if (catalog.heroRightTop) document.getElementById("heroRightTopImg").src = catalog.heroRightTop;
+      if (catalog.heroRightBottom) document.getElementById("heroRightBottomImg").src = catalog.heroRightBottom;
       document.getElementById("catCount").textContent = `${catalog.categories.length} categories`;
       renderCategories();
       renderChips();
@@ -487,42 +605,188 @@
     function renderCategories() {
       document.getElementById("catGrid").innerHTML = catalog.categories.map(c => `
         <div class="cat-card ${activeCategory === c.title ? 'active' : ''}" onclick="toggleCategory('${c.title.replace(/'/g, "\\'")}')">
-          <img src="${c.image}" alt="${c.title}" loading="lazy" />
-          <div class="cat-name">${c.title}</div>
+          <img src="${c.image}" alt="${esc(c.title)}" loading="lazy" />
+          <div class="cat-name">${esc(c.title)}</div>
         </div>
       `).join("");
     }
 
     function renderChips() {
-      const allBtn = `<button class="chip ${!activeCategory ? 'active' : ''}" onclick="resetFilters()">All Products</button>`;
+      const allBtn = `<button class="chip ${!activeCategory && !showingWishlistOnly ? 'active' : ''}" onclick="resetFilters()">All Products</button>`;
       const catBtns = [...new Set(catalog.products.map(p => p.category))].slice(0, 8).map(cat =>
-        `<button class="chip ${activeCategory === cat ? 'active' : ''}" onclick="toggleCategory('${cat.replace(/'/g, "\\'")}')">${cat}</button>`
+        `<button class="chip ${activeCategory === cat && !showingWishlistOnly ? 'active' : ''}" onclick="toggleCategory('${cat.replace(/'/g, "\\'")}')">${esc(cat)}</button>`
       ).join("");
-      document.getElementById("brandChips").innerHTML = allBtn + catBtns;
+      const wishChip = wishlist.size ? `<button class="chip ${showingWishlistOnly ? 'active' : ''}" onclick="filterWishlist()">Wishlist (${wishlist.size})</button>` : "";
+      document.getElementById("brandChips").innerHTML = allBtn + catBtns + wishChip;
     }
 
     function renderProducts() {
       const q = searchTerm.trim().toLowerCase();
       const filtered = catalog.products.filter(p => {
+        if (showingWishlistOnly && !wishlist.has(String(p.id))) return false;
         const matchCat = !activeCategory || p.category === activeCategory;
-        const matchQ = !q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        const matchQ = !q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || (p.brand || "").toLowerCase().includes(q);
         return matchCat && matchQ;
       });
       document.getElementById("prodCount").textContent = `${filtered.length} product(s)`;
-      document.getElementById("prodGrid").innerHTML = filtered.map(p => `
+      document.getElementById("prodGrid").innerHTML = filtered.map(p => {
+        const wished = wishlist.has(String(p.id));
+        return `
         <article class="prod-card">
-          <div class="prod-img-wrap"><img src="${p.image}" alt="${p.title}" loading="lazy" /></div>
+          <div class="prod-img-wrap" onclick="openProductModal('${p.id}')">
+            <img src="${p.image}" alt="${esc(p.title)}" loading="lazy" />
+            <button class="prod-wish-btn ${wished ? 'active' : ''}" title="${wished ? 'Remove from Wishlist' : 'Add to Wishlist'}" onclick="event.stopPropagation(); toggleWishlist('${p.id}')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="${wished ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
           <div class="prod-body">
-            <div class="prod-cat">${p.category}</div>
-            <div class="prod-title">${p.title}</div>
+            <div class="prod-cat">${esc(p.brand ? `${p.brand} · ${p.category}` : p.category)}</div>
+            <div class="prod-title" onclick="openProductModal('${p.id}')">${esc(p.title)}</div>
             <div><span class="prod-price">JOD ${p.price.toFixed(2)}</span>${p.oldPrice ? `<span class="prod-old">JOD ${p.oldPrice.toFixed(2)}</span>` : ""}</div>
-            <button class="prod-add" onclick="addToCart('${p.id}')">Add to Cart</button>
+            <div class="prod-actions">
+              <button class="prod-add" onclick="addToCart('${p.id}', 1)">Add to Cart</button>
+              <button class="prod-view-btn" onclick="openProductModal('${p.id}')">Details</button>
+            </div>
           </div>
         </article>
-      `).join("") || `<p style="color:var(--muted);padding:20px 0;">No products match your search.</p>`;
+      `;
+      }).join("") || `<p style="color:var(--muted);padding:20px 0;">No products match your search.</p>`;
+    }
+
+    function openProductModal(id) {
+      const p = catalog.products.find(x => String(x.id) === String(id));
+      if (!p) return;
+      activeProductId = String(p.id);
+      modalQty = 1;
+      const wished = wishlist.has(activeProductId);
+      const compared = compareList.includes(activeProductId);
+      const overviewItems = (p.overview || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const warrantyText = p.warranty && p.warranty !== "0" ? `${p.warranty} Months Warranty` : "";
+      const waMsg = encodeURIComponent(`Hello Al-Saadi Shop, I'd like details about: ${p.title} (JOD ${p.price.toFixed(2)})`);
+
+      document.getElementById("pmBreadcrumb").textContent = `${p.category}${p.brand ? " / " + p.brand : ""}`;
+      document.getElementById("pmBody").innerHTML = `
+        <div class="modal-img-box">
+          <img src="${p.image}" alt="${esc(p.title)}" />
+        </div>
+        <div>
+          <div class="modal-meta-row">
+            ${p.brand ? `<span class="meta-pill brand">${esc(p.brand)}</span>` : ""}
+            <span class="meta-pill">${esc(p.category)}</span>
+            ${warrantyText ? `<span class="meta-pill">${esc(warrantyText)}</span>` : ""}
+          </div>
+          <h2 class="modal-title" id="pmTitle">${esc(p.title)}</h2>
+          <div class="modal-price-row">
+            <span class="modal-price">JOD ${p.price.toFixed(2)}</span>
+            ${p.oldPrice ? `<span class="prod-old" style="font-size:15px;">JOD ${p.oldPrice.toFixed(2)}</span>` : ""}
+            <span class="modal-stock">In Stock</span>
+          </div>
+          <div class="modal-controls">
+            <div class="qty-box">
+              <button type="button" onclick="changeModalQty(-1)" aria-label="Decrease quantity">−</button>
+              <span id="modalQtyVal">1</span>
+              <button type="button" onclick="changeModalQty(1)" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="modal-btn-primary" onclick="addFromModal()">Add to Cart</button>
+          </div>
+          <div class="modal-controls">
+            <button class="modal-btn-outline ${wished ? 'active' : ''}" onclick="toggleWishlist('${p.id}', true)">${wished ? 'Saved in Wishlist' : 'Add to Wishlist'}</button>
+            <button class="modal-btn-outline ${compared ? 'active' : ''}" onclick="toggleCompare('${p.id}', true)">${compared ? 'In Compare List' : 'Compare'}</button>
+          </div>
+          <a class="modal-wa-link" href="https://wa.me/962778265676?text=${waMsg}" target="_blank" rel="noreferrer">
+            Inquire / Order via WhatsApp
+          </a>
+          ${overviewItems.length ? `
+            <div class="modal-section-title">Key Highlights &amp; Specifications</div>
+            <ul class="modal-list">${overviewItems.map(line => `<li>${esc(line)}</li>`).join("")}</ul>
+          ` : ""}
+          ${p.description ? `
+            <div class="modal-section-title">Description</div>
+            <div class="modal-desc">${esc(p.description)}</div>
+          ` : ""}
+        </div>
+      `;
+      document.getElementById("productModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProductModal() {
+      document.getElementById("productModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function changeModalQty(delta) {
+      modalQty = Math.max(1, modalQty + delta);
+      const el = document.getElementById("modalQtyVal");
+      if (el) el.textContent = modalQty;
+    }
+
+    function addFromModal() {
+      if (!activeProductId) return;
+      addToCart(activeProductId, modalQty);
+      closeProductModal();
+    }
+
+    function toggleWishlist(id, rerenderModal = false) {
+      const key = String(id);
+      if (wishlist.has(key)) wishlist.delete(key);
+      else wishlist.add(key);
+      document.getElementById("topWishCount").textContent = wishlist.size;
+      renderChips(); renderProducts();
+      if (rerenderModal) openProductModal(key);
+    }
+
+    function filterWishlist() {
+      showingWishlistOnly = !showingWishlistOnly;
+      renderChips(); renderProducts();
+      document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function toggleCompare(id, rerenderModal = false) {
+      const key = String(id);
+      if (compareList.includes(key)) compareList = compareList.filter(x => x !== key);
+      else {
+        if (compareList.length >= 4) compareList.shift();
+        compareList.push(key);
+      }
+      document.getElementById("topCompCount").textContent = compareList.length;
+      if (rerenderModal) openProductModal(key);
+    }
+
+    function openCompare() {
+      const items = compareList.map(id => catalog.products.find(p => String(p.id) === id)).filter(Boolean);
+      const body = document.getElementById("compareBody");
+      if (!items.length) {
+        body.innerHTML = `<p style="color:var(--muted);text-align:center;padding:24px 0;">No products in compare list yet. Click any product to open details and press <strong>Compare</strong>.</p>`;
+      } else {
+        body.innerHTML = `
+          <table style="width:100%; border-collapse:collapse; font-size:13px;">
+            <tr>
+              <th style="text-align:left;padding:10px;border-bottom:1px solid var(--border);width:120px;">Field</th>
+              ${items.map(p => `<th style="padding:10px;border-bottom:1px solid var(--border);min-width:170px;text-align:left;">
+                <img src="${p.image}" alt="${esc(p.title)}" style="width:72px;height:72px;object-fit:contain;display:block;margin-bottom:6px;" />
+                <a href="#" onclick="closeCompare();openProductModal('${p.id}');return false;" style="color:var(--brand);">${esc(p.title)}</a>
+              </th>`).join("")}
+            </tr>
+            <tr><td style="padding:10px;font-weight:700;border-bottom:1px solid var(--border);">Price</td>${items.map(p => `<td style="padding:10px;font-weight:800;color:var(--brand);border-bottom:1px solid var(--border);">JOD ${p.price.toFixed(2)}</td>`).join("")}</tr>
+            <tr><td style="padding:10px;font-weight:700;border-bottom:1px solid var(--border);">Brand</td>${items.map(p => `<td style="padding:10px;border-bottom:1px solid var(--border);">${esc(p.brand || "—")}</td>`).join("")}</tr>
+            <tr><td style="padding:10px;font-weight:700;border-bottom:1px solid var(--border);">Category</td>${items.map(p => `<td style="padding:10px;border-bottom:1px solid var(--border);">${esc(p.category)}</td>`).join("")}</tr>
+            <tr><td style="padding:10px;font-weight:700;border-bottom:1px solid var(--border);">Warranty</td>${items.map(p => `<td style="padding:10px;border-bottom:1px solid var(--border);">${p.warranty && p.warranty !== "0" ? esc(p.warranty + " Months") : "—"}</td>`).join("")}</tr>
+            <tr><td style="padding:10px;"></td>${items.map(p => `<td style="padding:10px;"><button class="prod-add" onclick="addToCart('${p.id}',1);closeCompare()">Add to Cart</button></td>`).join("")}</tr>
+          </table>
+        `;
+      }
+      document.getElementById("compareModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCompare() {
+      document.getElementById("compareModal").classList.remove("open");
+      document.body.style.overflow = "";
     }
 
     function toggleCategory(cat) {
+      showingWishlistOnly = false;
       activeCategory = activeCategory === cat ? null : cat;
       renderCategories(); renderChips(); renderProducts();
       document.getElementById("products").scrollIntoView({ behavior: "smooth" });
@@ -530,23 +794,24 @@
 
     function applySearch(e) {
       e.preventDefault();
+      showingWishlistOnly = false;
       searchTerm = document.getElementById("searchInput").value;
       renderProducts();
       document.getElementById("products").scrollIntoView({ behavior: "smooth" });
     }
 
     function resetFilters() {
-      activeCategory = null; searchTerm = "";
+      activeCategory = null; showingWishlistOnly = false; searchTerm = "";
       document.getElementById("searchInput").value = "";
       renderCategories(); renderChips(); renderProducts();
     }
 
-    function addToCart(id) {
+    function addToCart(id, qty = 1) {
       const prod = catalog.products.find(p => String(p.id) === String(id));
       if (!prod) return;
       const existing = cart.find(i => i.id === prod.id);
-      if (existing) existing.qty += 1;
-      else cart.push({ ...prod, qty: 1 });
+      if (existing) existing.qty += qty;
+      else cart.push({ ...prod, qty });
       updateCartUI(); openCart();
     }
 
@@ -563,9 +828,9 @@
       document.getElementById("cartItems").innerHTML = cart.length
         ? cart.map(i => `
           <div class="cart-item">
-            <img src="${i.image}" alt="${i.title}" />
+            <img src="${i.image}" alt="${esc(i.title)}" />
             <div class="cart-item-info">
-              <div class="cart-item-title">${i.title}</div>
+              <div class="cart-item-title">${esc(i.title)}</div>
               <div class="cart-item-price">${i.qty} × JOD ${i.price.toFixed(2)}</div>
             </div>
             <button class="drawer-close" onclick="removeFromCart('${i.id}')">×</button>
@@ -578,6 +843,10 @@
 
     function openCart() { document.getElementById("cartDrawer").classList.add("open"); }
     function closeCart() { document.getElementById("cartDrawer").classList.remove("open"); }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") { closeProductModal(); closeCompare(); closeCart(); }
+    });
 
     init();
   </script>

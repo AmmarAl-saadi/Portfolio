@@ -1,5 +1,7 @@
 {
   "hero": "images/slider_1778617933.png",
+  "heroRightTop": "images/slider_1778616389.jpg",
+  "heroRightBottom": "images/slider_1778617891.jpg",
   "categories": [
     {
       "id": "99585158",
@@ -62,64 +64,18 @@
       "image": "images/cat_accessories.png"
     }
   ],
-  "brands": [
-    {
-      "id": "9442200",
-      "title": "HIKVISION"
-    },
-    {
-      "id": "9442203",
-      "title": "GAMEMAX"
-    },
-    {
-      "id": "9442213",
-      "title": "AULA"
-    },
-    {
-      "id": "9442214",
-      "title": "DRAGON WAR"
-    },
-    {
-      "id": "9442215",
-      "title": "DATALOGIC"
-    },
-    {
-      "id": "9442216",
-      "title": "ezviz"
-    },
-    {
-      "id": "9442217",
-      "title": "GLINK"
-    },
-    {
-      "id": "9442218",
-      "title": "HIKSEMI"
-    },
-    {
-      "id": "9442219",
-      "title": "JEQANG"
-    },
-    {
-      "id": "9442220",
-      "title": "MARVO"
-    },
-    {
-      "id": "9442221",
-      "title": "tp-link"
-    },
-    {
-      "id": "9442222",
-      "title": "Transcend"
-    }
-  ],
   "products": [
     {
       "id": "98397640",
-      "title": "LMT-K1 Compact Mouse Pad 250  200mm",
+      "title": "LMT-K1 Compact Mouse Pad 250 × 200mm",
       "price": 2.0,
       "oldPrice": null,
       "image": "images/product-1797413073-8.png",
-      "category": "Mouse Pad"
+      "category": "Mouse Pad",
+      "brand": "Al-Saadi",
+      "warranty": "12",
+      "overview": "Compact mouse pad measuring 250 × 200mm.\nSmooth surface for comfortable and consistent mouse movement.\nSpace-saving design suitable for smaller desks.\nIdeal for everyday computer use, office work, and basic gaming.\nSuitable for home and office setups.",
+      "description": "Compact & Space-Saving Design\nFeatures a compact 250 × 200mm surface.\nDesigned to fit conveniently on smaller desks and workstations.\nProvides a practical mouse control area without occupying excessive desk space.Smooth Mouse Movement\nProvides a smooth surface for comfortable mouse movement.\nSupports convenient cursor control during everyday computer tasks.\nSuitable for general office work, browsing, and basic gaming.Everyday Use & Compatibility\nIdeal for home, office, and desktop computer setups.\nSuitable for everyday mouse operation.\nA practical accessory for users looking for a compact mouse pad."
     },
     {
       "id": "98397639",
@@ -127,15 +83,23 @@
       "price": 13.0,
       "oldPrice": null,
       "image": "images/product-1797412797-8.png",
-      "category": "Keyboard and Mouse Combo"
+      "category": "Keyboard and Mouse Combo",
+      "brand": "HP",
+      "warranty": "12",
+      "overview": "Complete wired keyboard and mouse combo with an elegant, minimalist design.\nFull-size ergonomic keyboard with comfortable and quiet membrane keys.\nWater-resistant keyboard design for added everyday protection.\nDurable keyboard keys rated for up to 8 million keystrokes.\nAdjustable keyboard feet for personalized typing comfort.\nMouse features adjustable DPI sensitivity settings and black lighting.",
+      "description": "Full-Size Ergonomic Keyboard\nFeatures a full-size keyboard layout for improved productivity and typing accuracy.\nErgonomic design provides comfortable everyday use.\nHigh-quality membrane switches deliver quiet and comfortable keystrokes.\nAdjustable feet allow users to customize the keyboard angle and height.\nIncludes 8 replaceable red keys for enhanced in-game comfort, as stated in the supplied specifications.Durable & Water-Resistant Design\nWater-resistant keyboard design helps protect against accidental liquid spills.\nKeyboard keys are rated for up to 8 million keystrokes.\nElegant and minimalist appearance suitable for home and office setups.\nOil-coated surface promotes comfortable extended use.Mouse Sensitivity & Design\nMouse offers two adjustable DPI sensitivity settings.\nAllows quick switching between sensitivity levels for more precise cursor control.\nFeatures a black illuminated logo for an attractive appearance.\nDesigned for comfortable everyday computing and gaming use.Comfortable Everyday Experience\nQuiet keyboard operation creates a more comfortable working and entertainment environment.\nErgonomic design supports extended typing sessions.\nPractical keyboard and mouse com"
     },
     {
       "id": "98397638",
-      "title": "MSI Thin A15 B7VE Gaming Laptop ? Ryzen 7 7735HS, RTX 4050 6GB, 144Hz",
+      "title": "MSI Thin A15 B7VE Gaming Laptop – Ryzen 7 7735HS, RTX 4050 6GB, 144Hz",
       "price": 855.0,
       "oldPrice": null,
       "image": "images/product-1795441613-6.png",
-      "category": "Gaming Laptop"
+      "category": "Gaming Laptop",
+      "brand": "Al-Saadi",
+      "warranty": "12",
+      "overview": "Powered by AMD Ryzen 7 7735HS processor with 8 cores and 16 threads for gaming and multitasking.\nNVIDIA GeForce RTX 4050 6GB GDDR6 graphics for gaming and graphics-intensive applications.\n15.6-inch Full HD IPS display with a smooth 144Hz refresh rate and anti-glare coating.\n16GB DDR5 RAM and 512GB PCIe Gen 4 NVMe SSD for responsive performance.\nBlue-backlit full-size keyboard with Wi-Fi 6E and Bluetooth 5.3 connectivity.\nLightweight 1.8kg design with Windows 11 Pro and 1-year warranty.",
+      "description": "Powerful AMD Ryzen 7 Performance\nEquipped with an AMD Ryzen 7 7735HS processor featuring 8 cores and 16 threads.\nBase clock speed of 3.2GHz with boost speeds up to 4.7GHz.\n16MB processor cache for responsive performance.\nDesigned for gaming, multitasking, productivity, and demanding workloads.NVIDIA GeForce RTX 4050 Graphics\nPowered by NVIDIA GeForce RTX 4050 dedicated graphics.\nFeatures 6GB GDDR6 graphics memory.\nHandles modern games, creative applications, and GPU-accelerated workloads.\nSuitable for gaming, content creation, and immersive visual experiences.144Hz Full HD IPS Display\n15.6-inch Full HD display with 1920 × 1080 resolution.\nIPS panel technology for comfortable viewing.\n144Hz refresh rate for smoother motion and gameplay.\nAnti-glare display surface for improved viewing comfort.Fast Memory & Storage\n16GB DDR5 RAM running at 4800MHz.\n512GB PCIe Gen 4 NVMe SSD for fast boot times and quick file access.\nResponsive performance for gaming, multitasking, and everyday applications.Connectivity, Design & Features\nWi-Fi 6E (802.11ax) and Bluetooth 5.3 connectivity.\n1 × USB Type-C, 3 × USB 3.2, 1 × HDMI 2.1, and 1 × RJ-45 Ethernet port.\nHD 720p webcam and dual 2W speakers.\nFull-"
     },
     {
       "id": "98397637",
@@ -143,7 +107,11 @@
       "price": 47.5,
       "oldPrice": null,
       "image": "images/product-1795266095-1.png",
-      "category": "Network"
+      "category": "Network",
+      "brand": "CUDY",
+      "warranty": "0",
+      "overview": "AC1200 dual-band Wi-Fi range extender for improved wireless coverage.\nDelivers speeds up to 1200 Mbps combined.\nSupports 300 Mbps on 2.4 GHz and 867 Mbps on 5 GHz.\nCompatible with TP-Link OneMesh technology for seamless network roaming.\nFeatures a smart signal indicator for optimal placement.\nEasy installation through WPS, TP-Link Tether App, or web interface.",
+      "description": "AC1200 Dual-Band Wireless Performance\nProvides combined wireless speeds of up to 1200 Mbps.\nSupports 300 Mbps on the 2.4 GHz frequency band.\nDelivers 867 Mbps on the 5 GHz frequency band.\nSuitable for HD streaming, online gaming, video calls, and everyday browsing.Seamless OneMesh Network Support\nCompatible with TP-Link OneMesh™ routers.\nCreates a unified Wi-Fi network throughout your home.\nSupports smooth roaming between rooms.\nHelps reduce Wi-Fi dead zones and signal interruptions.Easy Setup and Smart Management\nWPS button for quick and convenient installation.\nSupports configuration through the TP-Link Tether App.\nWeb interface available for network management.\nSmart signal indicator helps identify the ideal installation location.Wide Compatibility and Energy Efficiency\nCompatible with standard Wi-Fi routers and wireless access points.\nSupports IEEE 802.11ac/n/g/a/b wireless standards.\nOperates with a 100–240V power input.\nMaximum power consumption of 7.3W.\nCompact wall-plug design for convenient installation.Technical Specifications\nProduct Type: Dual-Band Wi-Fi Range Extender\nWireless Standard: IEEE 802.11ac\n2.4 GHz Speed: 300 Mbps\n5 GHz Speed: 867 Mbps\nCombined Speed: Up to 1"
     },
     {
       "id": "98397636",
@@ -151,39 +119,59 @@
       "price": 16.0,
       "oldPrice": null,
       "image": "images/product-1795261658-4.png",
-      "category": "Network"
+      "category": "Network",
+      "brand": "CUDY",
+      "warranty": "0",
+      "overview": "AC1300 dual-band wireless adapter with speeds up to 1300 Mbps.\nSupports 867 Mbps on 5 GHz and 400 Mbps on 2.4 GHz.\nUSB 3.0 interface for high-speed connectivity.\nCompatible with Windows, macOS, and Linux.\nWPA/WPA2 encryption for wireless network security.\nCompact and portable design for laptops and desktop PCs.",
+      "description": "High-Speed Dual-Band Wi-Fi\nDelivers combined wireless speeds of up to 1300 Mbps.\n5 GHz band provides speeds up to 867 Mbps.\n2.4 GHz band provides speeds up to 400 Mbps.\nSuitable for streaming, online gaming, video conferencing, and browsing.\nUSB 3.0 Connectivity\nEquipped with a USB 3.0 high-speed interface.\nProvides faster data transfer compared with USB 2.0.\nHelps improve wireless performance and reduce latency.\nCompatibility & Security\nSupports Windows 10, 8.1, 8, and 7.\nCompatible with macOS and Linux.\nSupports WPA and WPA2 encryption to help protect wireless connections.\nCompact Design & Applications\nPortable design suitable for travel and everyday use.\nEasy installation and wireless network configuration.\nIdeal for upgrading desktop PC Wi-Fi or adding wireless connectivity to laptops.\nSuitable for home networking, office use, gaming, and streaming."
     },
     {
       "id": "98397635",
-      "title": "Cudy RE1800 AX1800 Mesh Wi-Fi 6 Range Extender ? Dual Band 1.8Gbps with Gigabit ",
+      "title": "Cudy RE1800 AX1800 Mesh Wi-Fi 6 Range Extender – Dual Band 1.8Gbps with Gigabit Port",
       "price": 50.0,
       "oldPrice": null,
       "image": "images/product-1795266047-4.png",
-      "category": "Network"
+      "category": "Network",
+      "brand": "CUDY",
+      "warranty": "0",
+      "overview": "Wi-Fi 6 (802.11ax) AX1800 dual-band mesh range extender.\nCombined wireless speeds of up to 1800Mbps.\n5GHz speed up to 1201Mbps and 2.4GHz speed up to 574Mbps.\nExtends Wi-Fi coverage up to 2000 sq. ft.\nSupports up to 30 connected devices.\nSeamless mesh technology enables smooth roaming between rooms.\nGigabit Ethernet port for high-speed wired connections.\nWPA3 security and WPS easy setup.\nAccess Point (AP) mode support.",
+      "description": "Wi-Fi 6 AX1800 Dual-Band Performance\nPowered by Wi-Fi 6 (802.11ax) technology.\nDelivers combined wireless speeds of up to 1800Mbps.\n5GHz band provides speeds up to 1201Mbps.\n2.4GHz band provides speeds up to 574Mbps.\nProvides fast and stable wireless connectivity.\nSuitable for streaming, online gaming, video calls, and web browsing.Seamless Mesh Wi-Fi Coverage\nSupports seamless mesh networking technology.\nWorks with an existing compatible router to expand wireless coverage.\nEnables smooth roaming between rooms.\nHelps reduce wireless dead zones and connection interruptions.\nCoverage of up to 2000 sq. ft.\nSupports up to 30 connected devices.Gigabit Ethernet & Access Point Mode\nEquipped with a Gigabit Ethernet port.\nSupports high-speed wired connections.\nSuitable for gaming consoles, smart TVs, desktop PCs, and streaming devices.\nSupports Access Point (AP) mode for flexible network deployment.Security & Easy Installation\nSupports WPA3 wireless encryption.\nHelps protect the network against unauthorized access.\nFeatures a WPS button for quick setup.\nAllows easy pairing with compatible routers.\nSimple installation for home and office networks.Compact Design & Applications\nCompact and mod"
     },
     {
       "id": "98397634",
-      "title": "Cudy RE3000 Wi-Fi 6 AX3000 Dual Band Range Extender ? 3000Mbps",
+      "title": "Cudy RE3000 Wi-Fi 6 AX3000 Dual Band Range Extender – 3000Mbps",
       "price": 67.5,
       "oldPrice": null,
       "image": "images/product-1795260531-4.png",
-      "category": "Network"
+      "category": "Network",
+      "brand": "CUDY",
+      "warranty": "0",
+      "overview": "Wi-Fi 6 (802.11ax) AX3000 dual-band range extender.\nCombined wireless speeds of up to 3000Mbps.\n5GHz speed up to 2402Mbps and 2.4GHz speed up to 574Mbps.\nExtends wireless coverage up to 3000 sq. ft.\nSupports up to 70 connected devices simultaneously.\nOFDMA and MU-MIMO technologies improve network efficiency.\nWPA3 encryption provides enhanced wireless security.\nWPS button enables quick and easy setup.",
+      "description": "Wi-Fi 6 AX3000 Dual-Band Performance\nPowered by Wi-Fi 6 (802.11ax) technology.\nDelivers combined wireless speeds of up to 3000Mbps.\n5GHz band provides speeds up to 2402Mbps.\n2.4GHz band provides speeds up to 574Mbps.\nDesigned for fast and stable wireless connectivity.\nSuitable for 4K/8K streaming, online gaming, video conferencing, and high-speed downloads.Extended Wireless Coverage\nExpands Wi-Fi coverage up to 3000 sq. ft.\nHelps eliminate Wi-Fi dead zones and weak signal areas.\nSuitable for large homes and office environments.\nImproves wireless connectivity across different areas.Multi-Device Connectivity\nSupports up to 70 connected devices simultaneously.\nSuitable for smart home environments.\nDesigned for networks with multiple connected smartphones, computers, and smart devices.\nHelps maintain efficient wireless communication across connected devices.Advanced Network Technologies\nOFDMA technology improves network efficiency and helps reduce latency.\nMU-MIMO enables simultaneous communication with multiple devices.\nEnhances wireless network performance in multi-device environments.\nSuitable for gaming, streaming, and everyday connectivity.Security, Compatibility & Easy Setup\nSupp"
     },
     {
       "id": "98397633",
-      "title": "Adjustable Projector Ceiling Mount 50?100cm ? Heavy-Duty Metal Bracket",
+      "title": "Adjustable Projector Ceiling Mount 50–100cm – Heavy-Duty Metal Bracket",
       "price": 14.0,
       "oldPrice": null,
       "image": "images/product-1795258870-2.png",
-      "category": "Accessories"
+      "category": "Accessories",
+      "brand": "Al-Saadi",
+      "warranty": "0",
+      "overview": "Adjustable projector ceiling mount with a 50–100cm extension range.\nHeavy-duty aluminum and metal construction.\nSupports projector loads of up to 30kg, depending on the model.\nFlexible height adjustment for optimal projector positioning.\nAvailable in white, black, and silver.\nSuitable for home theaters, offices, classrooms, and conference rooms.\nSpace-saving ceiling installation with a stable mounting structure.",
+      "description": "Adjustable Height & Flexible Positioning\nAdjustable extension range from 50cm to 100cm.\nSupports flexible height adjustment.\nAllows optimal projector positioning.\nHelps achieve suitable projection angles for different room layouts.Heavy-Duty Metal Construction\nManufactured using aluminum and durable metal materials.\nStrong and stable ceiling-mounted structure.\nDesigned for reliable projector support.\nSuitable for professional and home installation environments.Load Capacity & Compatibility\nSupports projector loads of 10kg, 20kg, or 30kg depending on the selected model.\nDesigned for compatibility with multiple projector types.\nMaximum supported load reaches 30kg on applicable models.Installation & Applications\nDesigned for secure ceiling installation.\nSpace-saving mounting solution.\nSuitable for home theaters and entertainment rooms.\nIdeal for offices, classrooms, and conference rooms.\nHelps maintain a clean and organized installation.Design & Available Colors\nNew Classical design.\nSingle-side bracket structure.\nAvailable in white, black, and silver finishes."
     },
     {
       "id": "98397632",
-      "title": "VFAN F30 50000mAh Power Bank ? 22.5W Fast Charging with Built-in Cables & LED Ca",
+      "title": "VFAN F30 50000mAh Power Bank – 22.5W Fast Charging with Built-in Cables & LED Camping Lamp",
       "price": 44.0,
       "oldPrice": null,
       "image": "images/product-1795255900-9.png",
-      "category": "Power Bank"
+      "category": "Power Bank",
+      "brand": "VFan",
+      "warranty": "0",
+      "overview": "Ultra-high-capacity 50,000mAh portable power bank.\nSupports up to 22.5W PD fast charging.\nFeatures four built-in charging cables: Lightning, Micro USB, Type-C, and USB.\nIncludes USB-A and USB-C output ports.\nLED digital display shows real-time battery status.\nIntegrated LED camping lamp for outdoor and emergency use.\nMultiple charging options for convenient everyday and travel use",
+      "description": "Ultra-High Battery Capacity & Fast Charging\nEquipped with a powerful 50,000mAh battery.\nSupports up to 22.5W maximum fast charging.\nUses Power Delivery (PD) fast charging technology.\nDesigned for extended portable power during travel and outdoor activities.\nSuitable for emergency backup charging.Four Built-in Charging Cables\nIncludes four integrated charging cables for added convenience.\nBuilt-in Lightning cable for compatible Apple devices.\nBuilt-in Micro USB cable for compatible devices.\nBuilt-in Type-C cable for USB-C devices.\nBuilt-in USB cable for additional charging compatibility.\nReduces the need to carry separate charging cables.Multiple Charging Ports & Connectivity\nUSB-A output port.\nUSB-C output port.\nUSB Type-C input.\nBuilt-in USB cable input.\nMultiple connection options for convenient charging.LED Digital Display & Camping Lamp\nFeatures an LED digital battery display.\nProvides real-time battery status information.\nIntegrated LED camping lamp for outdoor activities.\nUseful for camping, travel, and emergency situations.Portable Power & Everyday Convenience\nDesigned for travel and outdoor use.\nProvides high-capacity backup power for compatible devices.\nCombines multiple c"
     },
     {
       "id": "98397631",
@@ -191,79 +179,119 @@
       "price": 14.0,
       "oldPrice": null,
       "image": "images/product-1795255686-1.png",
-      "category": "Power Bank"
+      "category": "Power Bank",
+      "brand": "VFan",
+      "warranty": "0",
+      "overview": "10,000mAh battery capacity for portable everyday charging.\nDual USB-A output ports for charging two devices simultaneously.\nSupports up to 2A fast charging.\nLED power indicator for monitoring battery status.\nCompact, slim, and lightweight design.\nCompatible with smartphones, tablets, earbuds, smartwatches, and other USB-powered devices.\nBuilt-in protection against overcharging, overheating, overcurrent, and short circuits.",
+      "description": "Battery Capacity & Charging Performance\nEquipped with a 10,000mAh rechargeable battery.\nSupports up to 2A maximum output.\nDesigned to provide convenient portable charging.\nSuitable for everyday use, travel, and business.Dual USB Output & Device Compatibility\nFeatures two USB-A output ports.\nAllows simultaneous charging of up to two devices.\nCompatible with smartphones and tablets.\nSupports wireless earbuds, smartwatches, and Bluetooth speakers.\nSuitable for other USB-powered devices.Compact Design & Battery Indicator\nSlim, lightweight, and compact construction.\nBlack finish with a portable design.\nLED power indicator displays battery status.\nEasy to carry for everyday use and travel.Safety Protection & Reliable Operation\nOvercharge protection.\nOverheat protection.\nShort-circuit protection.\nOvercurrent protection.\nDesigned to support safer charging operation.Connectivity & Package Contents\nMicro-USB input port for recharging.\nTwo USB-A output ports.\nAirline carry-on approved.\nPackage includes:\n1 × VFAN K105 Power Bank.\nCharging cable.\nUser manual."
     },
     {
       "id": "98397630",
-      "title": "VFAN F25 20000mAh 22.5W Fast Charging Power Bank with Built-in USB-C Cable & LED",
+      "title": "VFAN F25 20000mAh 22.5W Fast Charging Power Bank with Built-in USB-C Cable & LED Display",
       "price": 22.0,
       "oldPrice": null,
       "image": "images/product-1795255517-6.png",
-      "category": "Power Bank"
+      "category": "Power Bank",
+      "brand": "VFan",
+      "warranty": "0",
+      "overview": "High-capacity 20,000mAh portable power bank.\nSupports 22.5W maximum PD fast charging.\nBuilt-in USB-C charging cable for added convenience.\nLED digital display shows battery percentage.\nCompatible with smartphones, tablets, earbuds, and other USB-C devices.\nMultiple safety protections against overcharging, overheating, overcurrent, and short circuits.\nSlim, compact, and travel-friendly design.",
+      "description": "High-Capacity Battery & Fast Charging\nEquipped with a 20,000mAh battery capacity.\nSupports up to 22.5W maximum output.\nUses Power Delivery (PD) fast charging technology.\nDesigned to keep compatible devices powered throughout the day.Built-in USB-C Cable & LED Display\nFeatures an integrated USB-C charging cable.\nEliminates the need to carry an additional charging cable.\nIncludes an LED digital display.\nDisplays the remaining battery percentage for convenient power monitoring.Wide Device Compatibility\nCompatible with smartphones and tablets.\nSuitable for wireless earbuds and smartwatches.\nSupports compatible USB-C devices.\nUSB-C input for recharging the power bank.Safety Protection & Reliable Performance\nOvercharge protection.\nOverheat protection.\nShort-circuit protection.\nOvercurrent protection.\nDesigned for safer everyday charging.Compact & Travel-Friendly Design\nSlim and portable black design.\nSuitable for everyday use, business trips, and travel.\nAirline carry-on approved.\nPackage includes one VFAN F25 Power Bank and user manual."
     },
     {
       "id": "98397629",
-      "title": "NB North Bayou L60 RGB Heavy-Duty Monitor Arm Stand ? 32??60?",
+      "title": "NB North Bayou L60 RGB Heavy-Duty Monitor Arm Stand – 32″–60″",
       "price": 88.0,
       "oldPrice": null,
       "image": "images/product-1795254799-3.png",
-      "category": "TV Bracket"
+      "category": "TV Bracket",
+      "brand": "NB North Bayou",
+      "warranty": "0",
+      "overview": "Heavy-duty monitor arm supporting screens from 32″ to 60″.\nSupports monitor weights from 2 kg to 20 kg.\nCompatible with flat, curved, and ultrawide monitors.\nReinforced mechanical spring system for stable positioning.\nFull-motion adjustment with tilt, swivel, and 360° rotation.\nDurable aluminum alloy construction with up to 620 mm arm extension.\nIntegrated RGB lighting with multiple lighting modes.\nBuilt-in cable management for an organized workspace.",
+      "description": "Heavy-Duty Monitor Compatibility\nSupports monitors ranging from 32″ to 60″.\nHandles monitor weights between 2 kg and 20 kg.\nCompatible with flat and curved screens.\nSupports ultrawide monitors.\nVESA mounting compatibility: 75 × 75 mm and 100 × 100 mm.Reinforced Mechanical Spring System\nEquipped with a reinforced mechanical spring arm.\nDesigned for stable monitor positioning.\nSupports smooth height adjustment.\nProvides flexible positioning for different workstation requirements.Full Motion & Adjustment\nFull tilt and swivel adjustment.\nSupports 360° monitor rotation.\nArm extension reaches up to 620 mm.\nAllows flexible screen positioning for gaming and professional use.Premium Construction & RGB Lighting\nStrong aluminum alloy construction.\nIntegrated RGB gaming lights.\nMultiple RGB lighting modes.\nDesigned for modern gaming and streaming setups.Cable Management & Mounting Options\nIntegrated cable management system.\nSupports desk clamp mounting.\nSupports grommet mounting.\nHelps maintain a clean and organized desktop."
     },
     {
       "id": "98397628",
-      "title": "NB H100-FP Universal Swivel Arm Laptop Stand ? 10??17?",
+      "title": "NB H100-FP Universal Swivel Arm Laptop Stand – 10″–17″",
       "price": 46.0,
       "oldPrice": null,
       "image": "images/product-1795254651-5.png",
-      "category": "TV Bracket"
+      "category": "TV Bracket",
+      "brand": "NB North Bayou",
+      "warranty": "0",
+      "overview": "Universal laptop and tablet stand supporting devices from 10″ to 17″.\nRotary swivel arm design for flexible positioning.\nAdjustable height for comfortable viewing.\nSmooth angle adjustment for ergonomic working.\nHeavy-duty construction with a stable 6.4 kg base.\nPremium gun black finish.\nSpace-saving desktop mounting solution.",
+      "description": "Universal Laptop & Tablet Compatibility\nCompatible with laptops and tablets measuring 10″–17″.\nSuitable for various desktop work environments.\nProvides a versatile mounting solution for different devices.Adjustable Swivel Arm Design\nFeatures a rotary swivel arm for flexible positioning.\nSupports swivel rotation for convenient viewing angles.\nAdjustable height to accommodate different working positions.\nSmooth angle adjustment for improved usability.Heavy-Duty Construction & Stability\nStrong and durable construction.\nProduct weight of 6.4 kg for a substantial desktop stand.\nStable base designed to support everyday workstation use.Ergonomic & Space-Saving Design\nHelps improve screen positioning and viewing comfort.\nCreates a more organized desktop workspace.\nSuitable for office, home, and professional work setups.\nFinished in premium gun black."
     },
     {
       "id": "98397627",
-      "title": "TV160 Dual Monitor Stand ? Dual Screen Mount for 14?32 Inch Monitors",
+      "title": "TV160 Dual Monitor Stand – Dual Screen Mount for 14–32 Inch Monitors",
       "price": 38.0,
       "oldPrice": null,
       "image": "images/product-1795254386-7.png",
-      "category": "TV Bracket"
+      "category": "TV Bracket",
+      "brand": "NB North Bayou",
+      "warranty": "0",
+      "overview": "Supports two monitors simultaneously.\nCompatible with screen sizes from 14 to 32 inches.\nDesigned for dual-screen workstation setups.\nHelps save valuable desk space.\nImproves workspace organization and viewing comfort.\nSuitable for home offices and professional workstations.",
+      "description": "Dual Monitor Support & Compatibility\nDesigned to accommodate two monitors simultaneously.\nSupports screen sizes ranging from 14 to 32 inches.\nProvides a practical solution for dual-screen workstation setups.\nSuitable for compatible monitors within the supported size range.Ergonomic Workspace & Space Saving\nHelps organize your desktop workspace.\nFrees up valuable desk space.\nSupports a more comfortable dual-screen viewing arrangement.\nIdeal for multitasking and productivity environments.Home & Office Applications\nSuitable for home office setups.\nDesigned for professional office workstations.\nUseful for multitasking and dual-screen workflows.\nHelps create a cleaner and more organized workspace."
     },
     {
       "id": "98397626",
-      "title": "NB North Bayou H180 Dual Monitor Arm Stand ? Full Motion Gas Spring Desk Mount, ",
+      "title": "NB North Bayou H180 Dual Monitor Arm Stand – Full Motion Gas Spring Desk Mount, Black",
       "price": 67.0,
       "oldPrice": null,
       "image": "images/product-1795254215-8.png",
-      "category": "TV Bracket"
+      "category": "TV Bracket",
+      "brand": "NB North Bayou",
+      "warranty": "0",
+      "overview": "Supports two monitors ranging from 17 to 27 inches.\nHolds up to 9KG per monitor.\nGas-strut arm system for smooth and effortless adjustments.\nFull-motion adjustment with 360° screen rotation.\nTilt adjustment from +85° to -30° and swivel from +90° to -90°.\nArm extension up to 560mm and height adjustment up to 260mm.\nCompatible with VESA 75 × 75mm and 100 × 100mm.\nIntegrated cable management with clamp and grommet mounting options.",
+      "description": "Dual Monitor Support & Compatibility\nDesigned to hold two monitors simultaneously.\nSupports monitor sizes from 17 to 27 inches.\nLoad capacity of 2KG–9KG per monitor.\nCompatible with VESA 75 × 75mm and 100 × 100mm mounting patterns.\nSuitable for office workstations, home offices, and gaming setups.Full Motion & Ergonomic Adjustment\nFeatures a smooth gas-strut arm system.\nSupports 360° screen rotation for landscape and portrait viewing.\nTilt adjustment from +85° to -30°.\nSwivel adjustment from +90° to -90°.\nHeight adjustment up to 260mm.\nArm extension up to 560mm.\nHelps improve viewing comfort and reduce neck and eye strain.Mounting Options & Desk Compatibility\nSupports both clamp and grommet installation.\nClamp mounting supports desk thickness from 1\" to 3.1\".\nGrommet mounting supports desk thickness from 0.8\" to 3.5\".\nProvides flexible installation options for compatible desks.\nHelps free up valuable desk space.Cable Management & Design\nIntegrated hidden cable management channels.\nKeeps monitor cables organized and concealed.\nUltra-wide dual monitor arm design.\nPremium black finish.\nCreates a clean and organized dual-screen workstation."
     },
     {
       "id": "98397625",
-      "title": "NB North Bayou H180 Dual Monitor Arm Stand ? Full Motion Gas Spring Desk Mount, ",
+      "title": "NB North Bayou H180 Dual Monitor Arm Stand – Full Motion Gas Spring Desk Mount, White",
       "price": 67.0,
       "oldPrice": null,
       "image": "images/product-1795253833-7.png",
-      "category": "TV Bracket"
+      "category": "TV Bracket",
+      "brand": "NB North Bayou",
+      "warranty": "0",
+      "overview": "Supports two monitors ranging from 17 to 27 inches.\nMaximum load capacity of 9KG per monitor.\nGas-strut arm system for smooth and easy adjustments.\nFull-motion adjustment with 360° screen rotation.\nTilt adjustment from +85° to -30° and swivel from +90° to -90°.\nArm extension up to 560mm with height adjustment up to 260mm.\nCompatible with VESA 75 × 75mm and 100 × 100mm.\nIntegrated cable management with clamp and grommet mounting options.",
+      "description": "Dual Monitor Support & Compatibility\nDesigned to support two monitors simultaneously.\nCompatible with screen sizes from 17 to 27 inches.\nSupports a weight capacity of 2KG–9KG per monitor.\nVESA mounting compatibility: 75 × 75mm and 100 × 100mm.\nIdeal for professional workstations, offices, and home desk setups.Full Motion & Ergonomic Adjustment\nEquipped with a smooth gas-strut arm system.\n360° rotation for landscape and portrait viewing.\nTilt adjustment from +85° to -30°.\nSwivel adjustment from +90° to -90°.\nHeight adjustment up to 260mm.\nArm extension up to 560mm.\nHelps achieve comfortable viewing positions and reduce neck and eye strain.Mounting Options & Desk Compatibility\nSupports clamp and grommet installation.\nClamp mounting supports desk thickness from 1\" to 3.1\".\nGrommet mounting supports desk thickness from 0.8\" to 3.5\".\nProvides flexible installation options for compatible desks.\nHelps maximize available desk space.Cable Management & Design\nIntegrated hidden cable management channels.\nKeeps monitor cables organized and out of sight.\nUltra-wide dual monitor arm design.\nPremium white finish for a clean and modern workspace.\nHelps create an organized dual-screen workstation."
     },
     {
       "id": "98397624",
-      "title": "VFan X19 4-in-1 60W Fast Charging & Data Transfer Cable ? USB-A/USB-C to USB-C/L",
+      "title": "VFan X19 4-in-1 60W Fast Charging & Data Transfer Cable – USB-A/USB-C to USB-C/Lightning, 1m",
       "price": 6.0,
       "oldPrice": null,
       "image": "images/product-1795253069-2.png",
-      "category": "Accessories"
+      "category": "Accessories",
+      "brand": "VFan",
+      "warranty": "0",
+      "overview": "4-in-1 charging and data transfer cable.\nSupports up to 60W fast charging.\nUSB-A and USB-C input connectors.\nUSB-C and Lightning output connectors.\nSupports data transfer speeds up to 480Mbps.\n1-meter cable with durable braided nylon construction.\nAluminum alloy connector shells with reinforced strain relief.\nCompatible with smartphones, tablets, power banks, and other supported devices.",
+      "description": "4-in-1 Universal Connectivity\nFeatures a versatile 4-in-1 connector configuration.\nUSB-A and USB-C input options.\nUSB-C and Lightning output connectors.\nSupports charging multiple types of compatible devices with one cable.\nReduces the need to carry multiple charging cables.60W Fast Charging & Data Transfer\nSupports maximum power output of up to 60W.\nDesigned for fast charging of compatible devices.\nSupports data transfer speeds up to 480Mbps.\nSupports both charging and data synchronization.\nCharging speed depends on the connected charger and device compatibility.Durable Premium Construction\nPremium braided nylon cable material.\nAluminum alloy connector shells.\nReinforced strain relief for improved durability.\nTangle-resistant design for convenient everyday use.\nDesigned for reliable daily charging and connectivity.Compatibility & Cable Design\nCompatible with supported smartphones and tablets.\nWorks with compatible USB-C and Lightning devices.\nSuitable for power banks and other compatible devices.\n1-meter cable length (3.3 feet).\nPractical solution for home, office, and travel u"
     },
     {
       "id": "98397622",
-      "title": "PC Nova-1 Desktop Computer ? Intel Core i5 6th Gen, 8GB DDR4 RAM, 256GB SSD",
+      "title": "PC Nova-1 Desktop Computer – Intel Core i5 6th Gen, 8GB DDR4 RAM, 256GB SSD",
       "price": 245.0,
       "oldPrice": null,
       "image": "images/product-1795250867-8.png",
-      "category": "Gaming Case"
+      "category": "Gaming Case",
+      "brand": "UDORE",
+      "warranty": "12",
+      "overview": "Intel Core i5 6th Generation processor for everyday computing.\n8GB DDR4 RAM for daily multitasking.\n256GB SSD for fast storage and responsive operation.\nIntegrated graphics for standard display tasks.\nH310 UDORE motherboard with ATX 200W power supply.\nNova 5 desktop case with Intel CPU cooling fan.\nSuitable for office applications, browsing, and everyday productivity.",
+      "description": "Processor & Performance\nPowered by an Intel Core i5 6th Generation processor.\nDesigned for everyday computing and office applications.\nSuitable for browsing, productivity, and daily workloads.Memory & Storage\n8GB DDR4 RAM for everyday multitasking.\n256GB SSD storage for faster data access.\nProvides responsive system operation and convenient file storage.Graphics & Motherboard\nIntegrated graphics solution.\nH310 UDORE motherboard.\nSuitable for standard display and everyday computing requirements.Cooling, Power & Design\nATX 200W power supply.\nIntel CPU cooling fan.\nNova 5 desktop case.\nPractical desktop design for home and office environments."
     },
     {
       "id": "98397621",
-      "title": "PC Nova-2 Desktop Computer ? Intel Core i5 6th Gen, 16GB DDR4 RAM, 256GB SSD",
+      "title": "PC Nova-2 Desktop Computer – Intel Core i5 6th Gen, 16GB DDR4 RAM, 256GB SSD",
       "price": 295.0,
       "oldPrice": null,
       "image": "images/product-1795250621-9.png",
-      "category": "Gaming Case"
+      "category": "Gaming Case",
+      "brand": "UDORE",
+      "warranty": "12",
+      "overview": "Intel Core i5 6th Generation processor for everyday computing.\n16GB DDR4 RAM for smooth multitasking.\n256GB SSD for fast storage and system responsiveness.\nIntegrated graphics for standard display and computing tasks.\nH310 UDORE motherboard with ATX 200W power supply.\nNova 5 desktop case with Intel CPU cooling fan.\nSuitable for office applications, browsing, and daily productivity.",
+      "description": "Processor & Performance\nPowered by an Intel Core i5 6th Generation processor.\nDesigned for everyday computing and office applications.\nProvides practical performance for daily workloads and multitasking.Memory & Storage\n16GB DDR4 RAM for handling multiple applications.\n256GB SSD storage for faster data access and responsive operation.\nSuitable for everyday software and file storage.Graphics & Motherboard\nIntegrated graphics solution.\nH310 UDORE motherboard.\nSuitable for standard display and everyday computing needs.Cooling, Power & Design\nATX 200W power supply.\nIntel CPU cooling fan.\nNova 5 desktop case.\nDesigned as a practical desktop computer for office and home use."
     },
     {
       "id": "98397620",
@@ -271,39 +299,59 @@
       "price": 55.0,
       "oldPrice": null,
       "image": "images/product-1794737713-4.png",
-      "category": "Printers"
+      "category": "Printers",
+      "brand": "Xprinter",
+      "warranty": "0",
+      "overview": "Portable Bluetooth mobile printer supporting both receipt and label printing.\nCompatible with 50mm diameter paper rolls.\nBuilt-in adjustable paper compartment for different paper widths.\n2000mAh rechargeable battery for extended mobile operation.\nSupports direct USB charging for convenient power management.\nCompact design suitable for mobile businesses and on-the-go printing.",
+      "description": "Dual Receipt & Label Printing\nSupports both thermal receipt printing and label printing.\nProvides a versatile printing solution for different business requirements.\nSuitable for retail, sales, delivery, and labeling applications.Wireless Bluetooth Connectivity\nFeatures Bluetooth connectivity for convenient wireless printing.\nEnables mobile printing without requiring a direct cable connection.\nDesigned for flexible use in different working environments.Paper Compatibility & Design\nSupports paper rolls up to 50mm in diameter.\nFeatures a built-in paper storage compartment.\nAdjustable paper width to accommodate different printing requirements.Rechargeable Battery & USB Charging\nEquipped with a built-in 2000mAh rechargeable battery.\nDesigned to provide longer battery life compared to similar products, according to the supplied product description.\nSupports direct USB charging for convenient power replenishment.Portable Business Printing Solution\nCompact and portable design for mobile printing applications.\nSuitable for shops, retail businesses, delivery services, and mobile sales operations.\nCombines receipt and label printing in one practical device."
     },
     {
       "id": "98397618",
-      "title": "Marvo G48 Blaze XL Extended Gaming Mouse Pad - 900  400  3 mm",
+      "title": "Marvo G48 Blaze XL Extended Gaming Mouse Pad - 900 × 400 × 3 mm",
       "price": 12.0,
       "oldPrice": null,
       "image": "images/product-1794229543-3.png",
-      "category": "gaming Pad"
+      "category": "gaming Pad",
+      "brand": "MARVO",
+      "warranty": "0",
+      "overview": "Extra-large extended gaming mouse pad measuring 900 × 400 mm.\n3 mm thickness for comfortable everyday use.\nSpacious surface accommodates both keyboard and mouse.\nHigh-density cloth surface provides smooth and precise tracking.\nOptimized for balanced speed and control.\nCompatible with optical and laser mouse sensors.\nAnti-slip natural rubber base for stable positioning.\nReinforced stitched edges help prevent fraying and improve durability.",
+      "description": "Extra-Large Extended Gaming Surface\nProvides a spacious 900 × 400 mm desktop surface.\nExtended design accommodates both keyboard and mouse.\nOffers additional room for comfortable mouse movements.\nSuitable for gaming setups, office desks, and everyday computer use.Smooth Surface & Precision Tracking\nHigh-density textile cloth surface.\nSmooth and stable glide for consistent mouse movement.\nOptimized balance between speed and precision.\nCompatible with optical and laser mouse sensors.\nSupports different gaming and productivity applications.Comfort & Anti-Slip Stability\n3 mm thickness provides comfortable support for hands and wrists.\nAnti-slip natural rubber base helps keep the mouse pad securely positioned.\nDesigned for stable use during extended gaming sessions.Durable Stitched Construction\nReinforced anti-fray stitched edges.\nHelps prevent edge fraying and peeling.\nDurable materials designed for long-term everyday use.\nBlack design complements gaming keyboards and accessories.Technical Specifications\nBrand: Marvo.\nModel: G48 Blaze XL.\nProduct Type: Extended Gaming Mouse Pad.\nSize: XL.\nDimensions: 900 × 400 mm.\nThickness: 3 mm.\nSurface Material: High-density textile cloth.\nBase Mate"
     },
     {
       "id": "98397617",
-      "title": "Marvo G49 Blaze L Gaming Mouse Pad - 450  400  3 mm",
+      "title": "Marvo G49 Blaze L Gaming Mouse Pad - 450 × 400 × 3 mm",
       "price": 8.0,
       "oldPrice": null,
       "image": "images/product-1794226613-9.png",
-      "category": "gaming Pad"
+      "category": "gaming Pad",
+      "brand": "MARVO",
+      "warranty": "0",
+      "overview": "Large gaming mouse pad measuring 450 × 400 mm.\n3 mm thickness for comfortable everyday use.\nHigh-density cloth surface for smooth and precise mouse movement.\nOptimized for balanced speed and control.\nCompatible with optical and laser mice.\nAnti-slip natural rubber base for stable positioning.\nWaterproof and spill-resistant surface coating.\nReinforced stitched edges for improved durability.",
+      "description": "Large Gaming Surface & Comfort\nProvides a spacious 450 × 400 mm working area.\n3 mm thickness offers comfortable support during extended gaming sessions.\nSuitable for gaming, office work, and everyday computer use.\nLarge surface accommodates different mouse movement styles.Smooth Tracking & Precision Control\nHigh-density textile cloth surface.\nSmooth glide surface for consistent mouse movement.\nOptimized balance between speed and precision.\nCompatible with optical and laser mouse sensors.\nSuitable for different gaming and productivity applications.Anti-Slip Base & Stability\nNatural rubber base helps prevent unwanted movement.\nProvides stable positioning during intense gaming sessions.\nDesigned to maintain consistent placement on the desk.Waterproof Protection & Durable Construction\nWaterproof and spill-resistant surface coating.\nReinforced stitched edges help prevent fraying and peeling.\nHigh-quality anti-fray edge finishing.\nWear-resistant construction designed for long-lasting use.Technical Specifications\nBrand: Marvo.\nModel: G49 Blaze L.\nProduct Type: Gaming Mouse Pad.\nSize: Large.\nDimensions: 450 × 400 mm.\nThickness: 3 mm.\nSurface Material: High-density textile cloth.\nBase Mater"
     },
     {
       "id": "98397616",
-      "title": "Marvo DE-11 RGB Gaming Table - 120  60  74 cm",
+      "title": "Marvo DE-11 RGB Gaming Table - 120 × 60 × 74 cm",
       "price": 110.0,
       "oldPrice": null,
       "image": "images/product-1794225858-5.png",
-      "category": "Gaming Chair"
+      "category": "Gaming Chair",
+      "brand": "MARVO",
+      "warranty": "0",
+      "overview": "Modern gaming desk with integrated RGB lighting.\nSpacious 120 × 60 cm desktop with a 74 cm height.\nCarbon fiber-textured surface for a stylish gaming appearance.\nDurable steel frame for stability and support.\nHeat-resistant and dirt-resistant tabletop finish.\nBuilt-in cup holder and dedicated headset holder.\nSuitable for gaming setups, studying, and everyday office work.",
+      "description": "Gaming Design & RGB Lighting\nDesigned for modern gaming setups and workstations.\nIntegrated RGB lighting with glow RGB mode.\nAdds customizable gaming aesthetics to your desktop setup.\nSuitable for gaming rooms and computer workspaces.Carbon Fiber Desktop Surface\nDesktop dimensions: 120 × 60 cm.\nDesk height: 74 cm.\nE1-grade eco-friendly particle board construction.\nCarbon fiber-textured surface for a modern gaming appearance.\nHeat-resistant surface.\nDirt-resistant finish for easier everyday maintenance.Durable Steel Frame\nStrong steel frame construction.\nDesigned to provide stability during everyday use.\nSuitable for supporting gaming equipment and workstation accessories.Accessories & Organization\nBuilt-in cup holder for convenient drink placement.\nDedicated headset holder for headphone storage.\nHelps keep gaming accessories organized.\nProvides a cleaner and more organized workspace.Technical Specifications\nBrand: Marvo.\nModel: DE-11.\nProduct Type: RGB Gaming Desk.\nLength: 120 cm.\nWidth: 60 cm.\nHeight: 74 cm.\nTabletop Material: E1-grade eco-friendly particle board.\nSurface Finish: Carbon fiber texture.\nFrame Material: Steel.\nLighting: RGB LED with glow mode.\nHeat Resistance: Yes.\nD"
     },
     {
       "id": "98397615",
-      "title": "Marvo DE-10 ARENA E60 Electric Height Adjustable Gaming Desk - 120  60 cm",
+      "title": "Marvo DE-10 ARENA E60 Electric Height Adjustable Gaming Desk - 120 × 60 cm",
       "price": 220.0,
       "oldPrice": null,
       "image": "images/product-1794225618-8.png",
-      "category": "Gaming Chair"
+      "category": "Gaming Chair",
+      "brand": "MARVO",
+      "warranty": "0",
+      "overview": "Premium Marvo gaming desk with electric height adjustment.\nAdjustable height range from 73 to 118 cm.\nSpacious 120 × 60 cm carbon fiber desktop.\nRGB LED lighting effects for an enhanced gaming setup.\nDurable steel frame with a maximum load capacity of 60 kg.\nIncludes a dedicated headset hook and cup holder.\nSuitable for gaming, office work, and everyday workstation use.",
+      "description": "Electric Height Adjustment\nFeatures an electric height adjustment mechanism.\nAdjustable height range from 73 to 118 cm.\nAllows users to customize desk height for different working and gaming positions.\nDesigned to provide a more flexible workstation experience.Carbon Fiber Desktop Design\nDesktop dimensions: 120 × 60 cm.\nDesktop thickness: 1.5 cm.\nMade from E1 carbon fiber board.\nModern carbon fiber surface finish.\nProvides a spacious workspace for gaming equipment and accessories.RGB Lighting & Gaming Experience\nIntegrated RGB LED lighting effects.\nEnhances the appearance of gaming setups.\nComplements gaming peripherals and workstation accessories.Durable Steel Frame & Stability\nConstructed with a steel stand and frame.\nMaximum load capacity: 60 kg.\nDesigned to support gaming monitors, computers, and desktop accessories.Accessories & Technical Specifications\nIncludes a dedicated headset hook.\nIncludes a convenient cup holder.\nBrand: MARVO.\nModel: DE-10 ARENA E60.\nProduct Type: Electric Gaming Desk.\nDesktop Length: 120 cm.\nDesktop Width: 60 cm.\nHeight Adjustment: 73–118 cm.\nDesktop Thickness: 1.5 cm.\nDesktop Material: E1 Carbon Fiber Board.\nFrame Material: Steel.\nMaximum Load Capaci"
     }
   ]
 }
