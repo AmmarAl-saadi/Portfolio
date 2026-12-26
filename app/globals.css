@@ -7,14 +7,17 @@
     scroll-behavior: smooth;
     color-scheme: light;
     background-color: #fefcef;
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   }
 
   body {
     background-color: #fefcef;
     color: #2b1b21;
-    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   ::selection {
@@ -24,50 +27,27 @@
 }
 
 @layer components {
-  .container-editorial {
-    @apply mx-auto max-w-5xl px-5 sm:px-8;
+  .container-main {
+    @apply mx-auto max-w-6xl px-5 sm:px-8;
   }
 
-  .section-label {
-    @apply font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-ink-muted;
+  .section-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-brand-700;
   }
 
-  .btn-ink {
-    @apply inline-flex items-center justify-center gap-2 rounded-md bg-brand-700 px-4 py-2.5 text-sm font-medium text-paper transition-colors duration-150 hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand-700 px-5 py-2.5 text-sm font-semibold text-paper transition-all duration-150 hover:bg-brand-800 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
   }
 
-  .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-md border border-rule-strong bg-paper px-4 py-2.5 text-sm font-medium text-brand-700 transition-colors duration-150 hover:border-brand-700 hover:bg-paper-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-rule-strong bg-white px-5 py-2.5 text-sm font-semibold text-ink transition-all duration-150 hover:border-brand-700 hover:text-brand-700 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
   }
 
-  .link-editorial {
-    @apply underline decoration-brand-100 underline-offset-4 transition-colors hover:text-brand-700 hover:decoration-brand-700;
+  .surface-card {
+    @apply rounded-2xl border border-rule bg-white shadow-card transition-all duration-200;
   }
 
-  .panel-flat {
-    @apply rounded-lg border border-rule bg-white;
-  }
-
-  .panel-muted {
-    @apply rounded-lg border border-rule bg-paper-subtle;
-  }
-
-  .input-editorial {
-    @apply w-full rounded-md border border-rule-strong bg-white px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-brand-700 focus:outline-none;
-  }
-}
-
-@media print {
-  body {
-    background: #ffffff !important;
-    color: #2b1b21 !important;
-  }
-  .no-print {
-    display: none !important;
-  }
-  .print-sheet {
-    border: none !important;
-    background: #ffffff !important;
-    padding: 0 !important;
+  .pill-tag {
+    @apply inline-flex items-center rounded-md border border-rule bg-paper px-2.5 py-1 text-xs font-medium text-ink-secondary;
   }
 }

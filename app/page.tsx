@@ -1,5 +1,5 @@
 ﻿import Link from "next/link";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight, Download, Mail, Phone } from "lucide-react";
 import CopyButton from "@/components/CopyButton";
 import ProjectsShowcase from "@/components/ProjectsShowcase";
 import {
@@ -8,7 +8,7 @@ import {
   experience,
   projects,
   siteConfig,
-  skillPillars,
+  skillGroups,
   withBasePath,
 } from "@/lib/projects";
 
@@ -16,111 +16,106 @@ export default function HomePage() {
   return (
     <div>
       {/* ==================== HERO ==================== */}
-      <section className="border-b border-rule">
-        <div className="container-editorial py-16 sm:py-24">
-          <p className="section-label">
-            Full-Stack Software Engineer · DCTech · Amman, Jordan
-          </p>
+      <section className="border-b border-rule/80">
+        <div className="container-main py-20 sm:py-28">
+          <div className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-3.5 py-1.5 text-xs font-semibold text-ink-secondary shadow-sm">
+            <span className="h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true" />
+            <span>{siteConfig.availability}</span>
+          </div>
 
-          <h1 className="mt-5 max-w-3xl font-serif text-4xl font-normal leading-[1.12] tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]">
-            Building production web platforms, Arabic financial systems, and{" "}
-            <span className="italic">on-premise AI software.</span>
+          <h1 className="mt-6 max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-[-0.035em] text-ink sm:text-5xl lg:text-[3.6rem]">
+            Full-Stack Software Engineer building{" "}
+            <span className="text-brand-700">
+              reliable web platforms, APIs &amp; applied AI.
+            </span>
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-[17px]">
-            Software Engineer at DCTech working across Laravel, Nuxt 3, Next.js, TypeScript, and
-            Python. I also handle enterprise IT infrastructure — networking, ZKTeco biometric
-            devices, NVR/DVR remote surveillance, corporate servers, and Tier 1–2 client support.
+          <p className="mt-6 max-w-2xl text-base font-normal leading-relaxed text-ink-secondary sm:text-[17px]">
+            Software Engineer at DCTech in Amman specializing in MVC web applications, RESTful Web
+            APIs, relational SQL databases, OWASP security hardening, and bilingual EN/AR user
+            interfaces across Laravel, Nuxt 3, Next.js, TypeScript, and Python.
           </p>
 
-          {/* Actions */}
+          {/* Primary Actions */}
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href={withBasePath(siteConfig.cvPdfPath)} download className="btn-ink">
+            <a href={withBasePath(siteConfig.cvPdfPath)} download className="btn-primary">
               <Download className="h-4 w-4" />
               Download CV (PDF)
             </a>
-            <Link href="/demos" className="btn-outline">
-              Try Live Demos
+            <Link href="/demos" className="btn-secondary">
+              Explore Live Demos
               <ArrowUpRight className="h-4 w-4" />
             </Link>
-            <a
-              href="https://github.com/AmmarAl-saadi/Al-saadi-Shop"
-              target="_blank"
-              rel="noreferrer"
-              className="btn-outline"
-            >
-              Al-Saadi Shop
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
           </div>
 
-          {/* Direct Links Row */}
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-rule pt-6 text-xs text-ink-secondary">
+          {/* Minimal Quick Contact Bar */}
+          <div className="mt-8 flex flex-wrap items-center gap-2.5">
             <CopyButton value={siteConfig.email} label={siteConfig.email} />
             <CopyButton value={siteConfig.phoneDisplay} label={siteConfig.phoneDisplay} />
-            <a
-              href={siteConfig.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="link-editorial font-mono"
-            >
-              LinkedIn ↗
-            </a>
             <a
               href={siteConfig.github}
               target="_blank"
               rel="noreferrer"
-              className="link-editorial font-mono"
+              className="inline-flex items-center gap-1 rounded-lg border border-rule bg-white px-3 py-1.5 text-xs font-semibold text-ink-secondary transition-colors hover:border-brand-700 hover:text-brand-700"
             >
-              GitHub ↗
+              GitHub
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href={siteConfig.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 rounded-lg border border-rule bg-white px-3 py-1.5 text-xs font-semibold text-ink-secondary transition-colors hover:border-brand-700 hover:text-brand-700"
+            >
+              LinkedIn
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
 
-          {/* 4-Column Flat Architectural Summary Strip */}
-          <dl className="mt-12 grid grid-cols-2 gap-6 border-t border-rule pt-8 sm:grid-cols-4">
+          {/* Crisp Metrics Strip */}
+          <dl className="mt-14 grid grid-cols-2 gap-4 rounded-2xl border border-rule bg-white p-6 shadow-card sm:grid-cols-4 sm:gap-6">
             <div>
-              <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-                Current Role
-              </dt>
-              <dd className="mt-1.5 text-sm font-medium text-ink">DCTech (Apr 2026 – Now)</dd>
+              <dt className="text-xs font-medium text-ink-muted">Shipped Systems</dt>
+              <dd className="mt-1 text-lg font-bold tracking-tight text-ink tabular-nums">
+                6 Live Projects
+              </dd>
             </div>
             <div>
-              <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-                Online Previews
-              </dt>
-              <dd className="mt-1.5 text-sm font-medium text-ink">6 Full-Stack Projects</dd>
+              <dt className="text-xs font-medium text-ink-muted">Demo Access</dt>
+              <dd className="mt-1 text-lg font-bold tracking-tight text-ink">Zero Login</dd>
             </div>
             <div>
-              <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-                Edge Vision
-              </dt>
-              <dd className="mt-1.5 text-sm font-medium text-ink">&lt;50ms ArcFace RTSP</dd>
+              <dt className="text-xs font-medium text-ink-muted">On-Premise AI</dt>
+              <dd className="mt-1 text-lg font-bold tracking-tight text-ink tabular-nums">
+                &lt;50ms ArcFace
+              </dd>
             </div>
             <div>
-              <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-                Education
-              </dt>
-              <dd className="mt-1.5 text-sm font-medium text-ink">B.Sc. SWE · BAU (3.16)</dd>
+              <dt className="text-xs font-medium text-ink-muted">Education</dt>
+              <dd className="mt-1 text-lg font-bold tracking-tight text-ink tabular-nums">
+                B.Sc. SWE · 3.16
+              </dd>
             </div>
           </dl>
         </div>
       </section>
 
-      {/* ==================== SELECTED WORKS INDEX ==================== */}
-      <section id="work" className="scroll-mt-20 border-b border-rule py-16 sm:py-24">
-        <div className="container-editorial">
+      {/* ==================== SELECTED WORK ==================== */}
+      <section id="work" className="scroll-mt-20 border-b border-rule/80 py-20 sm:py-24">
+        <div className="container-main">
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="section-label">Selected Works · 01 — 06</p>
-              <h2 className="mt-2 font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-                Production Systems &amp; Interactive Demos
+              <p className="section-eyebrow">Selected Work</p>
+              <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">
+                Production Systems &amp; Live Demos
               </h2>
             </div>
             <Link
               href="/demos"
-              className="link-editorial font-mono text-xs text-ink-secondary hover:text-ink"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 transition-colors hover:text-brand-800"
             >
-              Open all zero-login demos →
+              View all interactive demos
+              <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
 
@@ -128,104 +123,72 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ==================== TECHNICAL SPECIFICATION SHEET ==================== */}
-      <section
-        id="capabilities"
-        className="scroll-mt-20 border-b border-rule bg-paper-subtle py-16 sm:py-24"
-      >
-        <div className="container-editorial">
-          <div className="mb-10 max-w-xl">
-            <p className="section-label">Technical Specification</p>
-            <h2 className="mt-2 font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-              Core Stack &amp; Enterprise IT
-            </h2>
-          </div>
-
-          <div className="divide-y divide-rule border-y border-rule">
-            {skillPillars.map((pillar, idx) => (
-              <div
-                key={pillar.id}
-                className="grid grid-cols-1 gap-3 py-6 md:grid-cols-12 md:gap-6"
-              >
-                <div className="md:col-span-4">
-                  <span className="font-mono text-[11px] text-ink-muted">
-                    0{idx + 1}
-                  </span>
-                  <h3 className="mt-0.5 text-sm font-semibold text-ink">{pillar.title}</h3>
-                  <p className="mt-0.5 text-xs text-ink-muted">{pillar.subtitle}</p>
-                </div>
-                <div className="md:col-span-8">
-                  <ul className="grid grid-cols-1 gap-x-6 gap-y-1.5 text-sm text-ink-secondary sm:grid-cols-2">
-                    {pillar.items.map((item) => (
-                      <li key={item} className="leading-relaxed">
-                        — {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ==================== EXPERIENCE & EDUCATION ==================== */}
-      <section id="experience" className="scroll-mt-20 border-b border-rule py-16 sm:py-24">
-        <div className="container-editorial">
-          <p className="section-label">Career &amp; Background</p>
-          <h2 className="mt-2 font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-            Experience
+      <section
+        id="experience"
+        className="scroll-mt-20 border-b border-rule/80 bg-paper-subtle/60 py-20 sm:py-24"
+      >
+        <div className="container-main">
+          <p className="section-eyebrow">Background</p>
+          <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">
+            Experience &amp; Education
           </h2>
 
-          <div className="mt-10 divide-y divide-rule border-t border-rule">
+          <div className="mt-10 space-y-5">
             {experience.map((job) => (
               <article
                 key={`${job.company}-${job.role}`}
-                className="grid grid-cols-1 gap-4 py-8 md:grid-cols-12 md:gap-8"
+                className="surface-card p-6 sm:p-8"
               >
-                <div className="md:col-span-4">
-                  <p className="font-mono text-xs font-medium text-ink">{job.period}</p>
-                  <p className="mt-1 text-sm font-medium text-ink-secondary">{job.company}</p>
-                  <p className="mt-0.5 font-mono text-[11px] text-ink-muted">
-                    {job.location} · {job.type}
-                  </p>
+                <div className="flex flex-col justify-between gap-2 border-b border-rule pb-4 sm:flex-row sm:items-baseline">
+                  <div>
+                    <h3 className="text-lg font-bold tracking-tight text-ink">{job.role}</h3>
+                    <p className="mt-0.5 text-sm font-semibold text-brand-700">
+                      {job.company}
+                    </p>
+                  </div>
+                  <div className="text-xs font-medium text-ink-muted sm:text-right">
+                    <p className="font-semibold text-ink tabular-nums">{job.period}</p>
+                    <p className="mt-0.5">
+                      {job.location} · {job.type}
+                    </p>
+                  </div>
                 </div>
-                <div className="md:col-span-8">
-                  <h3 className="font-serif text-2xl font-normal text-ink">{job.role}</h3>
-                  <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-ink-secondary">
-                    {job.bullets.map((b) => (
-                      <li key={b} className="flex items-start gap-2.5">
-                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink" />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+
+                <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-ink-secondary">
+                  {job.bullets.map((b) => (
+                    <li key={b} className="flex items-start gap-3">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-700" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
               </article>
             ))}
           </div>
 
-          {/* Education & Certifications */}
-          <div className="mt-12 grid grid-cols-1 gap-8 border-t border-rule pt-10 md:grid-cols-12">
-            <div className="md:col-span-7">
-              <p className="section-label">Education</p>
-              <h3 className="mt-3 font-serif text-2xl font-normal text-ink">
+          {/* Education & Certifications Cards */}
+          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-12">
+            <div className="surface-card p-6 md:col-span-7">
+              <p className="section-eyebrow">Education</p>
+              <h3 className="mt-2 text-lg font-bold tracking-tight text-ink">
                 {education.degree}
               </h3>
-              <p className="mt-1 text-sm text-ink-secondary">
-                {education.institution} · {education.period} · GPA {education.gpa}
+              <p className="mt-1 text-sm font-medium text-ink-secondary">
+                {education.institution}, {education.location}
               </p>
-              <p className="mt-3 font-mono text-xs leading-relaxed text-ink-muted">
-                {education.coursework.join(" · ")}
+              <p className="mt-2 text-xs font-semibold text-brand-700 tabular-nums">
+                {education.period} · GPA {education.gpa}
               </p>
             </div>
-            <div className="md:col-span-5">
-              <p className="section-label">Certifications</p>
+
+            <div className="surface-card p-6 md:col-span-5">
+              <p className="section-eyebrow">Certifications</p>
               <ul className="mt-3 space-y-3">
                 {certifications.map((c) => (
-                  <li key={c.title} className="border-b border-rule pb-2.5 last:border-b-0">
-                    <p className="text-sm font-medium text-ink">{c.title}</p>
-                    <p className="font-mono text-[11px] text-ink-muted">
+                  <li key={c.title} className="border-b border-rule pb-2.5 last:border-b-0 last:pb-0">
+                    <p className="text-sm font-bold text-ink">{c.title}</p>
+                    <p className="mt-0.5 text-xs font-medium text-ink-muted">
                       {c.issuer} · {c.year}
                     </p>
                   </li>
@@ -236,44 +199,86 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ==================== DIRECT CONTACT ==================== */}
-      <section className="py-16 sm:py-24">
-        <div className="container-editorial">
-          <div className="grid grid-cols-1 items-end gap-8 md:grid-cols-12">
-            <div className="md:col-span-7">
-              <p className="section-label">Availability</p>
-              <h2 className="mt-2 font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-                Open to full-stack and backend engineering roles in Jordan.
-              </h2>
-              <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink-secondary">
-                Available for on-site Amman teams, hybrid schedules, or remote engineering. Reach
-                out directly via email, phone, or LinkedIn.
-              </p>
-            </div>
-            <div className="flex flex-col gap-2.5 md:col-span-5 md:items-end">
-              <a href={`mailto:${siteConfig.email}`} className="btn-ink w-full sm:w-auto">
-                {siteConfig.email}
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-              <div className="flex flex-wrap gap-4 pt-1 font-mono text-xs text-ink-secondary">
-                <a href={siteConfig.phoneHref} className="link-editorial">
-                  {siteConfig.phoneDisplay}
-                </a>
+      {/* ==================== TECHNICAL STACK ==================== */}
+      <section className="border-b border-rule/80 py-20 sm:py-24">
+        <div className="container-main">
+          <p className="section-eyebrow">Capabilities</p>
+          <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">
+            Technical Stack
+          </h2>
+
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {skillGroups.map((group) => (
+              <div key={group.id} className="surface-card p-6">
+                <h3 className="text-sm font-bold tracking-tight text-brand-700">
+                  {group.title}
+                </h3>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {group.items.map((item) => (
+                    <span key={item} className="pill-tag">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ==================== EXECUTIVE CONTACT CTA ==================== */}
+      <section id="contact" className="scroll-mt-20 py-20 sm:py-24">
+        <div className="container-main">
+          <div className="rounded-3xl bg-brand-700 px-7 py-12 text-paper shadow-card-hover sm:px-12 sm:py-16">
+            <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
+              <div className="md:col-span-7">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-100">
+                  Get In Touch
+                </p>
+                <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.03em] text-paper sm:text-4xl">
+                  Let&apos;s build reliable software together.
+                </h2>
+                <p className="mt-3 max-w-lg text-sm leading-relaxed text-brand-100/90 sm:text-base">
+                  Open to full-stack and backend engineering roles in Amman, hybrid, or remote.
+                  Reach out directly via email or phone.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-3 md:col-span-5 md:items-end">
                 <a
-                  href={withBasePath(siteConfig.cvPdfPath)}
-                  download
-                  className="link-editorial text-ink"
+                  href={`mailto:${siteConfig.email}`}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-paper px-5 py-3 text-sm font-bold text-brand-700 transition-colors hover:bg-paper-subtle sm:w-auto"
                 >
-                  Download CV (PDF)
+                  <Mail className="h-4 w-4" />
+                  {siteConfig.email}
                 </a>
-                <a
-                  href={siteConfig.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="link-editorial"
-                >
-                  LinkedIn ↗
-                </a>
+                <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-semibold text-brand-100">
+                  <a
+                    href={siteConfig.phoneHref}
+                    className="inline-flex items-center gap-1.5 transition-colors hover:text-paper"
+                  >
+                    <Phone className="h-3.5 w-3.5" />
+                    {siteConfig.phoneDisplay}
+                  </a>
+                  <a
+                    href={siteConfig.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 transition-colors hover:text-paper"
+                  >
+                    LinkedIn
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href={siteConfig.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 transition-colors hover:text-paper"
+                  >
+                    GitHub
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
               </div>
             </div>
           </div>

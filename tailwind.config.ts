@@ -20,23 +20,27 @@ const config: Config = {
         },
         paper: {
           DEFAULT: "#FEFCEF",
-          subtle: "#F8F3E2",
+          subtle: "#F7F2E3",
           hover: "#EFE8D4",
         },
         ink: {
           DEFAULT: "#2B1B21",
-          secondary: "#6E5A60",
+          secondary: "#5B484F",
           muted: "#7D6B71",
         },
         rule: {
-          DEFAULT: "#E9E0CE",
+          DEFAULT: "#EAE1D0",
           strong: "#D8CBB4",
         },
       },
       fontFamily: {
-        serif: ["var(--font-serif)", "Georgia", "Times New Roman", "serif"],
-        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+        sans: ["var(--font-sans)", "system-ui", "-apple-system", "sans-serif"],
+        serif: ["var(--font-sans)", "system-ui", "-apple-system", "sans-serif"],
+        mono: ["var(--font-sans)", "system-ui", "-apple-system", "sans-serif"],
+      },
+      boxShadow: {
+        card: "0 1px 2px rgba(43, 27, 33, 0.04), 0 6px 20px rgba(43, 27, 33, 0.03)",
+        "card-hover": "0 4px 12px rgba(102, 0, 31, 0.07), 0 14px 32px rgba(43, 27, 33, 0.07)",
       },
     },
   },

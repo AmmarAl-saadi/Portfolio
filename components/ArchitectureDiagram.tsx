@@ -7,13 +7,17 @@ interface ArchitectureDiagramProps {
 
 export default function ArchitectureDiagram({ architecture }: ArchitectureDiagramProps) {
   return (
-    <div className="panel-flat p-5 sm:p-6">
-      <div className="flex flex-col justify-between gap-2 border-b border-rule pb-4 sm:flex-row sm:items-baseline">
+    <div className="surface-card p-6">
+      <div className="flex flex-col justify-between gap-2 border-b border-rule pb-4 sm:flex-row sm:items-center">
         <div>
-          <p className="section-label">System Architecture</p>
-          <p className="mt-1 font-mono text-xs text-ink-secondary">{architecture.protocolNote}</p>
+          <p className="section-eyebrow">System Architecture</p>
+          <p className="mt-1 text-xs font-medium text-ink-secondary">
+            {architecture.protocolNote}
+          </p>
         </div>
-        <p className="font-mono text-[11px] text-ink-muted">{architecture.deploymentModel}</p>
+        <span className="pill-tag self-start sm:self-auto">
+          {architecture.deploymentModel}
+        </span>
       </div>
 
       <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-4">
@@ -21,23 +25,23 @@ export default function ArchitectureDiagram({ architecture }: ArchitectureDiagra
           const isLast = idx === architecture.nodes.length - 1;
           return (
             <div key={`${node.label}-${idx}`} className="flex items-stretch">
-              <div className="flex w-full flex-col justify-between rounded-md border border-rule bg-paper p-4">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+              <div className="flex w-full flex-col justify-between rounded-xl border border-rule bg-paper p-4">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-700 tabular-nums">
                   0{idx + 1} · {node.tier}
                 </span>
                 <div className="mt-3">
-                  <p className="text-sm font-semibold text-ink">{node.label}</p>
-                  <p className="mt-1 font-mono text-[11px] leading-relaxed text-ink-muted">
+                  <p className="text-sm font-bold text-ink">{node.label}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
                     {node.sublabel}
                   </p>
                 </div>
               </div>
               {!isLast && (
                 <div
-                  className="hidden items-center justify-center px-1 text-ink-muted md:flex"
+                  className="hidden items-center justify-center px-1.5 text-brand-700/60 md:flex"
                   aria-hidden="true"
                 >
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-4 w-4" />
                 </div>
               )}
             </div>

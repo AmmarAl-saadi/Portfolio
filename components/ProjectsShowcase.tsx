@@ -36,7 +36,7 @@ export default function ProjectsShowcase({
   return (
     <div>
       <div
-        className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-rule pb-3"
+        className="mb-8 flex flex-wrap items-center gap-2"
         role="tablist"
         aria-label="Filter projects by domain"
       >
@@ -49,22 +49,28 @@ export default function ProjectsShowcase({
               role="tab"
               aria-selected={isSelected}
               onClick={() => setActive(f)}
-              className={`pb-1 text-xs transition-colors ${
+              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
                 isSelected
-                  ? "border-b-2 border-ink font-semibold text-ink"
-                  : "text-ink-muted hover:text-ink"
+                  ? "bg-brand-700 text-paper shadow-sm"
+                  : "border border-rule bg-white text-ink-secondary hover:border-brand-700/40 hover:text-ink"
               }`}
             >
               {f}{" "}
-              <span className="font-mono text-[10px] text-ink-muted">({countFor(f)})</span>
+              <span
+                className={`ml-1 tabular-nums ${
+                  isSelected ? "text-brand-100" : "text-ink-muted"
+                }`}
+              >
+                {countFor(f)}
+              </span>
             </button>
           );
         })}
       </div>
 
-      <div className="divide-y divide-rule border-b border-rule">
-        {visible.map((project, idx) => (
-          <ProjectCard key={project.slug} project={project} index={idx} />
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {visible.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
         ))}
       </div>
     </div>

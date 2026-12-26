@@ -26,21 +26,19 @@ export default function CopyButton({ value, label, className = "" }: CopyButtonP
     <button
       type="button"
       onClick={handleCopy}
-      className={`inline-flex items-center gap-1.5 font-mono text-xs text-ink-secondary transition-colors hover:text-ink ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-lg border border-rule bg-white px-3 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:border-brand-700 hover:text-brand-700 ${className}`}
       aria-label={`Copy ${label || value}`}
       title={`Copy ${value}`}
     >
       {copied ? (
         <>
-          <Check className="h-3.5 w-3.5 text-ink" />
-          <span className="font-medium text-ink">Copied</span>
+          <Check className="h-3.5 w-3.5 text-brand-700" />
+          <span className="font-semibold text-brand-700">Copied</span>
         </>
       ) : (
         <>
           <Copy className="h-3.5 w-3.5 text-ink-muted" />
-          <span className="underline decoration-rule-strong underline-offset-4 hover:decoration-ink">
-            {label || value}
-          </span>
+          <span>{label || value}</span>
         </>
       )}
     </button>

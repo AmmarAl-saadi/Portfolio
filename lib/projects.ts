@@ -4,11 +4,6 @@
   | "AI & Vision"
   | "Systems & CCTV";
 
-export type ProjectStatus =
-  | "Live Production"
-  | "Live Interactive Demo"
-  | "Open Source";
-
 export interface ArchNode {
   label: string;
   sublabel: string;
@@ -31,8 +26,6 @@ export interface Project {
   title: string;
   subtitle: string;
   category: ProjectCategory;
-  status: ProjectStatus;
-  featured: boolean;
   year: string;
   role: string;
   headlineMetric: string;
@@ -43,14 +36,11 @@ export interface Project {
   tradeoffs: EngineeringTradeoff[];
   stack: string[];
   architecture: ProjectArchitecture;
-  liveUrl?: string;
-  demoPath?: string;
-  liveDemoUrl?: string;
-  demoBadge?: string;
+  demoPath: string;
+  liveDemoUrl: string;
+  demoBadge: string;
   screenshot: string;
-  secondaryScreenshot?: { src: string; caption: string };
-  githubUrl?: string;
-  accessNote?: string;
+  githubUrl: string;
 }
 
 export interface ExperienceItem {
@@ -59,17 +49,13 @@ export interface ExperienceItem {
   location: string;
   period: string;
   type: string;
-  summary: string;
   bullets: string[];
-  tags: string[];
 }
 
-export interface SkillPillar {
+export interface SkillGroup {
   id: string;
   title: string;
-  subtitle: string;
   items: string[];
-  accent: "emerald" | "sky" | "indigo" | "amber" | "slate";
 }
 
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -81,84 +67,49 @@ export function withBasePath(path: string): string {
 
 export const siteConfig = {
   name: "Ammar Al-Saadi",
-  initials: "AA",
   roleTitle: "Full-Stack Software Engineer",
-  positioning: "Enterprise Web Platforms, Applied AI & IT Infrastructure",
   location: "Amman, Jordan",
   availability: "Open to Software Engineering Roles · Amman / Hybrid / Remote",
   email: "ammar.bzns@outlook.com",
   phoneDisplay: "+962 77 826 5676",
   phoneHref: "tel:+962778265676",
-  whatsappHref: "https://wa.me/962778265676",
   github: "https://github.com/AmmarAl-saadi",
-  githubHandle: "github.com/AmmarAl-saadi",
   linkedin: "https://www.linkedin.com/in/ammar-al-saadi",
-  linkedinHandle: "linkedin.com/in/ammar-al-saadi",
   portfolioUrl: "https://ammaral-saadi.github.io/Portfolio",
   cvPdfPath: "/cv/Ammar_Al-Saadi_CV.pdf",
-  cvDocxPath: "/cv/Ammar_Al-Saadi_CV.docx",
-  heroLead:
-    "Full-Stack Software Engineer at DCTech designing and shipping live commercial e-commerce platforms, Arabic ERP & financial applications, on-premise biometric AI appliances, and hardware-accelerated CCTV/RTSP systems across Laravel, Nuxt 3, Next.js, TypeScript, and Python — reinforced by hands-on corporate IT infrastructure, networking, ZKTeco, and NVR operations.",
 };
-
-export const impactMetrics = [
-  {
-    value: "8 Live UIs",
-    label: "6 Full-Stack Projects & Real Frontend Previews",
-    detail: "Real multi-page app demos & GitHub source (no login required)",
-  },
-  {
-    value: "<50ms",
-    label: "Edge Biometric Inference",
-    detail: "On-premise InsightFace ArcFace 512-d over dual RTSP",
-  },
-  {
-    value: "8 Systems",
-    label: "Verified Real Builds",
-    detail: "Every project backed by live preview & clean GitHub code",
-  },
-  {
-    value: "Full-Cycle",
-    label: "Software + Enterprise IT",
-    detail: "Laravel/Nuxt/Python + networking, ZKTeco, NVR/DVR & corporate servers",
-  },
-];
 
 export const projects: Project[] = [
   {
     slug: "al-saadi-shop-ecommerce-platform",
     title: "Al-Saadi Shop",
-    subtitle: "Multi-Vendor IT E-Commerce, B2B Quotations & AI Storefront",
+    subtitle: "Decoupled E-Commerce Platform & B2B Storefront",
     category: "E-Commerce",
-    status: "Live Production",
-    featured: true,
     year: "2026",
-    role: "Creator & Full-Stack Software Engineer",
-    headlineMetric: "Full-Stack E-Commerce · 1,678 Products",
+    role: "Full-Stack Software Engineer",
+    headlineMetric: "1,678 Products · Laravel 11 + Nuxt 3",
     summary:
-      "Full-stack bilingual IT hardware, laptop, CCTV, and networking e-commerce platform. Decoupled Nuxt 3 SSR/PWA storefront paired with a Laravel 11 API, hybrid POS, B2B WQ- quotation engine, Gemini AI assistant, and real-time WebSocket chat.",
+      "Bilingual IT hardware & security storefront with a decoupled Laravel 11 REST API, Nuxt 3/Vue 3 frontend, Blade admin portal, B2B quotations, real-time WebSocket chat, and Gemini AI assistant.",
     problem:
-      "Designed a unified commerce platform serving online retail customers, B2B institutional buyers requesting formal quotations, walk-in physical store POS transactions, and Arabic/English product datasheets without fragmented tools.",
+      "Needed a fast, bilingual e-commerce platform serving online retail buyers, B2B quotation workflows, and back-office catalog management across 1,678 hardware products and 238 categories.",
     solution:
-      "Engineered a decoupled Nuxt 3 + Vue 3 + Pinia storefront backed by a Laravel 11 REST API and MySQL. Delivered sequential WQ-prefixed quotations with multi-admin assignment, real-time Laravel Echo/Reverb chat, on-the-fly Arabic PDF datasheets with QR codes, and a Gemini-powered catalog assistant.",
+      "Built a decoupled Laravel 11 REST API paired with a Nuxt 3 + Vue 3 + Pinia storefront and a session-authenticated Blade admin portal. Optimized payload latency via HTTP Cache-Control, Apache GZip compression, and 1-year immutable asset caching.",
     highlights: [
-      "Decoupled Nuxt 3 SSR/PWA storefront with seamless English (LTR) & Arabic (RTL) switching, JSON-LD SEO, and automated sitemaps",
-      "B2B Quotation Engine (WQ- serialization) with multi-admin assignment, bulk pricing tables, and branded PDF export",
-      "Context-aware customer support assistant powered by Google Gemini with dynamic catalog injection and bilingual Q&A",
-      "Real-time WebSocket layer (Laravel Echo / Reverb / Pusher) powering live customer support chat and order updates",
-      "Hybrid POS, multi-vendor portal, on-the-fly Arabic PDF datasheets (DomPDF / mPDF / Ar-PHP + QR codes), and Instagram post designer",
-      "Dual deployment pipeline: Docker Compose for local parity and automated packaging for cPanel production releases",
+      "Decoupled Laravel 11 JSON REST API serving 1,678 products, 238 categories, and 61 brands with RBAC admin portal",
+      "Bilingual English (LTR) & Arabic (RTL) storefront with interactive product detail specs, wishlist, side-by-side compare, and cart",
+      "B2B formal quotation generator, real-time WebSocket customer chat (Laravel Echo), and Google Gemini catalog assistant",
+      "Benchmarked & resolved cold API latency via Cache-Control, Apache mod_deflate GZip, and clean UTF-8 database isolation",
     ],
     tradeoffs: [
       {
-        decision: "Decoupled Nuxt 3 SSR Frontend + Laravel 11 API",
+        decision: "Decoupled Nuxt 3 Storefront + Blade Admin Portal",
         rationale:
-          "Separated catalog SEO/SSR performance and PWA caching from transactional order, quotation, and admin business logic while sharing one API across storefront, POS, and admin portals.",
+          "Kept customer browsing ultra-responsive and mobile-API ready while maintaining rapid, low-overhead back-office CRUD in Laravel Blade.",
       },
       {
-        decision: "Dual Docker + cPanel Release Workflow",
+        decision: "Strict CORS & Secret Hygiene",
         rationale:
-          "Guaranteed reproducible local environments via Docker Compose while supporting cost-efficient production hosting on DCTech's existing infrastructure.",
+          "Locked CORS strictly to trusted frontend origins and separated all live credentials, SQL dumps, and uploads outside version control.",
       },
     ],
     stack: [
@@ -166,321 +117,295 @@ export const projects: Project[] = [
       "Nuxt 3",
       "Vue 3",
       "Pinia",
+      "Tailwind CSS",
       "MySQL",
-      "Laravel Echo / Reverb",
-      "Google Gemini API",
+      "WebSockets",
+      "Gemini AI",
       "Docker",
-      "PWA",
-      "Arabic RTL / PDF",
     ],
     architecture: {
       nodes: [
-        { label: "Nuxt 3 SSR / PWA", sublabel: "Storefront · RTL/EN · POS", tier: "client" },
-        { label: "Laravel 11 REST API", sublabel: "Orders · WQ-Quotes · RBAC", tier: "core" },
-        { label: "Reverb + Gemini + PDF", sublabel: "WebSockets · AI Chat · Ar-PHP", tier: "engine" },
-        { label: "MySQL + Media Store", sublabel: "Catalog · Invoices · Logs", tier: "data" },
+        { label: "Nuxt 3 Storefront", sublabel: "Vue 3 · Pinia · EN/AR RTL", tier: "client" },
+        { label: "Laravel 11 REST API", sublabel: "Catalog · Orders · RBAC", tier: "core" },
+        { label: "Echo + Gemini + Cache", sublabel: "WebSockets · AI · GZip", tier: "engine" },
+        { label: "MySQL Database", sublabel: "1,678 Products · 238 Cats", tier: "data" },
       ],
-      protocolNote: "REST JSON · WebSockets (Echo/Reverb) · SSR Hydration",
-      deploymentModel: "Docker Compose (Dev) -> Laravel API + Nuxt 3 · © Ammar Al-Saadi",
+      protocolNote: "REST JSON · WebSockets · HTTP Caching & GZip",
+      deploymentModel: "Decoupled Laravel API + Nuxt 3 · Docker Ready",
     },
     demoPath: "/demos/al-saadi-shop",
     liveDemoUrl: "/live-demos/al-saadi-shop/index.html",
+    demoBadge: "Interactive Storefront Demo",
     screenshot: "/screenshots/al-saadi-shop.png",
-    demoBadge: "Laravel 11 + Nuxt 3 · Interactive Demo",
     githubUrl: "https://github.com/AmmarAl-saadi/Al-saadi-Shop",
   },
   {
     slug: "ai-face-recognition-appliance",
     title: "AI Face Recognition",
-    subtitle: "Standalone On-Premise Biometric Attendance & VIP Reception Appliance",
+    subtitle: "On-Premise Biometric VIP Reception Appliance (Hospitality Edition)",
     category: "AI & Vision",
-    status: "Live Interactive Demo",
-    featured: true,
     year: "2026",
-    role: "Creator & Systems Architect",
+    role: "Creator & Systems Engineer",
     headlineMetric: "<50ms Local Match · Dual RTSP",
     summary:
-      "100% standalone on-premise biometric appliance processing dual RTSP CCTV streams locally via Python/InsightFace (SCRFD + ArcFace 512-d) paired with a Laravel 11 HR payroll & VIP hospitality console sharing an embedded SQLite datastore.",
+      "100% offline biometric VIP recognition system built with Python 3.11, FastAPI, InsightFace ArcFace 512-d, OpenCV, and SQLite — hardened with HMAC-SHA256 signed sessions and brute-force rate limiting.",
     problem:
-      "Enterprises and hospitality venues need contactless biometric attendance and VIP guest recognition over existing IP CCTV cameras — without cloud privacy leaks, internet downtime, or recurring per-seat SaaS fees.",
+      "Hospitality venues need instant contactless VIP guest recognition over existing RTSP IP cameras without cloud privacy leaks, monthly API fees, or internet dependency.",
     solution:
-      "Architected a dual-service offline appliance: a multi-threaded Python 3.11 vision daemon (port 8765) extracting 512-d ArcFace embeddings from RTSP streams in under 50ms, paired with a Laravel 11 console (port 8000) for shift rules, leave approvals, payroll PDFs, and VIP reception alerts.",
+      "Engineered a self-contained Python 3.11 + FastAPI appliance extracting 512-dimensional ArcFace embeddings locally in under 50ms over dual RTSP streams, backed by SQLAlchemy/SQLite and hardened against OWASP Top 10 threats.",
     highlights: [
-      "Multi-threaded dual-RTSP stream ingestion (Entrance & Exit) with SCRFD detection and ArcFace Buffalo_L 512-d cosine matching (<50ms)",
-      "Corporate HR Mode: work shifts, grace periods, late/overtime calculation, leave workflows, and audit-ready PDF payroll generation",
-      "VIP Hospitality Mode: instant arrival banner & chime, dietary/seating preferences, visit chronology with HD face crops, and unknown-face clustering",
-      "1-Click Windows Appliance Installer (install_system.bat) bundling portable PHP/Python runtimes, SHA-256 licensing, Windows Firewall rules, and zero-terminal VBScript autostart",
-      "Camera tuning presets calibrated for both 1–2m reception desks and 3–6m ceiling-mounted IP cameras",
+      "Dual-RTSP IP camera pipeline using OpenCV + SCRFD detection + ArcFace 512-d cosine matching (<50ms on-premise)",
+      "Real-time VIP reception dashboard with arrival alerts, guest profiles, reservations, and unknown-face triage",
+      "OWASP security hardening: replaced unsigned cookies with HMAC-SHA256 signed HttpOnly sessions & constant-time verification",
+      "Per-IP brute-force login rate limiting (HTTP 429), bcrypt ($2b$12$) hashing, RBAC admin guards, and security headers",
     ],
     tradeoffs: [
       {
-        decision: "Migrated UI from Next.js/React to Laravel 11 + Blade + SQLite",
+        decision: "100% On-Premise Vector Matching vs. Cloud Vision APIs",
         rationale:
-          "Eliminated Node.js memory overhead and build-step fragility on client reception PCs, shrinking the appliance to two self-healing local services sharing one embedded SQLite database.",
+          "Eliminated recurring per-frame cloud costs, preserved strict biometric guest privacy, and ensured uninterrupted LAN operation during ISP outages.",
       },
       {
-        decision: "100% On-Premise Facial Vector Storage vs. Cloud Vision APIs",
+        decision: "HMAC-SHA256 Signed Sessions + Local CSPRNG Secret",
         rationale:
-          "Ensured total biometric data sovereignty, $0 recurring cloud operating cost, and uninterrupted 24/7 operation during ISP outages.",
+          "Prevented client-side cookie forgery while keeping authentication lightweight with zero external identity broker dependencies.",
       },
     ],
     stack: [
-      "Laravel 11",
       "Python 3.11",
-      "InsightFace (ArcFace)",
-      "SCRFD",
+      "FastAPI",
+      "InsightFace",
       "OpenCV",
+      "SQLAlchemy",
       "SQLite",
-      "RTSP / CCTV",
-      "Windows Services",
-      "DomPDF",
+      "Dual RTSP",
+      "HMAC-SHA256",
     ],
     architecture: {
       nodes: [
-        { label: "Dual RTSP IP Cameras", sublabel: "Entrance / Exit CCTV Feeds", tier: "client" },
-        { label: "Python Vision Daemon", sublabel: "Port 8765 · SCRFD + ArcFace", tier: "engine" },
-        { label: "Laravel 11 Console", sublabel: "Port 8000 · HR Payroll & VIP", tier: "core" },
-        { label: "Local SQLite + Vault", sublabel: "512-d Vectors · Shift Logs", tier: "data" },
+        { label: "Dual RTSP Cameras", sublabel: "Live IP LAN Feeds", tier: "client" },
+        { label: "InsightFace Pipeline", sublabel: "SCRFD + ArcFace 512-d", tier: "engine" },
+        { label: "FastAPI Web Server", sublabel: "HMAC Auth · RBAC · 429", tier: "core" },
+        { label: "Local SQLite Vault", sublabel: "Embeddings · VIP Logs", tier: "data" },
       ],
-      protocolNote: "RTSP H.264 -> Local HTTP Heartbeat -> Shared SQLite",
-      deploymentModel: "1-Click Offline Windows Appliance (Zero Terminal)",
+      protocolNote: "RTSP Video -> Cosine Similarity (<50ms) -> Real-Time UI",
+      deploymentModel: "1-Click Offline Windows Appliance",
     },
     demoPath: "/demos/faceattend",
     liveDemoUrl: "/live-demos/faceattend/index.html",
-    demoBadge: "33 Real Pages · VIP & Corporate HR",
+    demoBadge: "Live Multi-Page UI Demo",
     screenshot: "/screenshots/faceattend.png",
-    secondaryScreenshot: {
-      src: "/screenshots/faceattend-hr.png",
-      caption: "Corporate HR Mode — Biometric Attendance Log & Shift Verification",
-    },
     githubUrl: "https://github.com/AmmarAl-saadi/AI-Face-Recognition",
   },
   {
     slug: "safi-merchant-profit-treasury",
     title: "Safi (صافي)",
-    subtitle: "Executive Merchant Per-Piece Profit, Treasury & Financial Suite",
+    subtitle: "Merchant Profit, Inventory & Treasury Accounting Suite",
     category: "Enterprise & ERP",
-    status: "Live Interactive Demo",
-    featured: true,
     year: "2026",
     role: "Creator & Full-Stack Software Engineer",
-    headlineMetric: "JOD 3-Decimal · Zero-Login Demo",
+    headlineMetric: "JOD 3-Decimal ACID Ledger",
     summary:
-      "Arabic-first merchant financial platform tracking piece-by-piece purchase/sale lifecycles, supplier & customer ledgers, treasury cashflow, employee accounts, and automated daily/monthly/yearly P&L reports.",
+      "Bilingual Laravel 13 merchant financial suite tracking per-piece purchase/sale margins with 3-decimal JOD precision, settled-only P&L rules, relational treasury ledgers, and Arabic RTL PDF reports.",
     problem:
-      "Merchants trading serialized or individual high-value units lose visibility into true net profit per piece, unsettled pending deals, operating expenses, and exact JOD fils balances when relying on spreadsheets.",
+      "Merchants trading serialized or individual high-value units lose visibility into true net profit per piece, pending receivables, and exact JOD fils balances when relying on spreadsheets.",
     solution:
-      "Built a Laravel 13 + PHP 8.3 financial platform enforcing strict relational integrity (unique sales.purchase_id, chronological date guards, settled-only P&L accounting, and loss safeguards) with offline-bundled Chart.js analytics, Ar-PHP Arabic PDF reporting, and a 10-criteria PHPUnit test suite.",
+      "Built a Laravel 13 + PHP 8.3 MVC platform enforcing fixed-point DECIMAL(12,3) precision, DB::transaction() ACID atomicity across sales/purchases/treasury, settled-only profit rules, and offline Chart.js analytics.",
     highlights: [
-      "Per-piece inventory & margin lifecycle: unique 1:1 purchase-to-sale constraint returning stock automatically on sale reversal",
-      "Exact financial accounting rules: only settled ('done') transactions hit Gross/Net Profit while pending items track in an executive pending ledger",
-      "Centralized Jordanian Dinar (JOD, 3 decimal fils) monetary formatter, loss-below-cost UI safeguards, and chronological date integrity checks",
-      "Complete back-office modules: Counterparties (suppliers/customers), Purchase Invoices, Treasury Transactions, Employee Ledgers, Expenses, and Other Income",
-      "Zero-CDN bundled Chart.js financial visualizations, CSV/PDF reports (DomPDF + Ar-PHP), Laravel Pint PSR-12, and automated PHPUnit acceptance tests",
+      "Per-piece inventory & margin lifecycle with unique 1:1 purchase-to-sale constraints and loss-below-cost safeguards",
+      "Settled-only P&L accounting separating completed cash profit from pending customer receivables",
+      "Exact Jordanian Dinar (JOD, 3 decimal fils) fixed-point math inside ACID DB::transaction() blocks",
+      "Offline Chart.js analytics, employee/counterparty ledgers, and shaped Arabic RTL PDF financial reports",
     ],
     tradeoffs: [
       {
-        decision: "Database-Enforced Referential & State Invariants + PHPUnit Suite",
+        decision: "Fixed DECIMAL(12,3) + ACID Transactions Over Floating-Point Math",
         rationale:
-          "Enforcing unique purchase_id keys and deletion guards at both schema and domain levels prevents orphaned inventory or corrupted profit totals — verified by automated acceptance tests across 10 accounting criteria.",
-      },
-    ],
-    stack: [
-      "Laravel 13",
-      "PHP 8.3",
-      "Tailwind CSS 4",
-      "Alpine.js",
-      "Chart.js",
-      "MySQL / SQLite",
-      "DomPDF + Ar-PHP",
-      "PHPUnit",
-      "Laravel Pint",
-    ],
-    architecture: {
-      nodes: [
-        { label: "Arabic-First RTL UI", sublabel: "Blade · Alpine · Chart.js", tier: "client" },
-        { label: "Laravel 13 Core", sublabel: "Purchases · Sales · Treasury", tier: "core" },
-        { label: "Accounting Engine", sublabel: "JOD 3-Dec · Loss & Date Guards", tier: "engine" },
-        { label: "MySQL / SQLite", sublabel: "Strict FK & Unique Invariants", tier: "data" },
-      ],
-      protocolNote: "Server-Rendered RTL + Automated PHPUnit Accounting Tests",
-      deploymentModel: "Self-Hosted Laravel 13 Web Application · © Ammar Al-Saadi",
-    },
-    demoPath: "/demos/safi",
-    liveDemoUrl: "/live-demos/safi/index.html",
-    demoBadge: "14 Real Laravel Pages · Chart.js & RTL",
-    screenshot: "/screenshots/safi.png",
-    githubUrl: "https://github.com/AmmarAl-saadi/Safi",
-  },
-  {
-    slug: "sanadat-arabic-voucher-task-platform",
-    title: "Sanadat (سندات)",
-    subtitle: "Arabic Operational Vouchers & Field-Team Task Management",
-    category: "Enterprise & ERP",
-    status: "Live Interactive Demo",
-    featured: true,
-    year: "2026",
-    role: "Creator & Full-Stack Software Engineer",
-    headlineMetric: "RTL PDFs & Tasks · Zero-Login Demo",
-    summary:
-      "Operational paperwork and technician task platform built on Laravel 13 powering maintenance, delivery, receipt, and site-inspection vouchers (سند صيانة / تسليم / استلام / كشف موقع) with photo attachments and RTL PDF generation.",
-    problem:
-      "Field IT and service teams relied on paper vouchers that were difficult to search, audit, reprint, or connect to assigned daily technician tasks.",
-    solution:
-      "Engineered a Laravel 13 + PHP 8.3 web application with sequentially numbered multi-type vouchers, line items, site photo uploads, admin approval gates, employee task checklists, and print-ready Arabic RTL PDF exports.",
-    highlights: [
-      "End-to-end voucher lifecycle (Maintenance, Delivery, Receipt, Site Report) with sequential numbering, line items, and multi-photo attachments",
-      "Integrated Task Management module where admins assign daily jobs and field engineers track and toggle completion status",
-      "Arabic-shaped print-ready PDF vouchers powered by DomPDF + Ar-PHP with full reprint and archive history",
-      "User approval workflow and centralized admin panel for voucher status control and per-employee audit trails",
-    ],
-    tradeoffs: [
-      {
-        decision: "Unified Voucher + Technician Task Workflow",
-        rationale:
-          "Keeping field tasks and formal client vouchers in one lightweight mobile-friendly Laravel 13 app eliminated context switching for on-site technicians.",
+          "Eliminated binary float rounding drift and ensured linked inventory and treasury records never fall out of sync on partial failures.",
       },
     ],
     stack: [
       "Laravel 13",
       "PHP 8.3",
       "Blade",
-      "Tailwind CSS 4",
-      "Vite",
-      "MySQL",
+      "Tailwind CSS",
+      "Alpine.js",
+      "Chart.js",
+      "SQLite / MySQL",
+      "DomPDF",
+    ],
+    architecture: {
+      nodes: [
+        { label: "Bilingual RTL UI", sublabel: "Blade · Alpine · Chart.js", tier: "client" },
+        { label: "Laravel 13 MVC", sublabel: "Sales · Purchases · Treasury", tier: "core" },
+        { label: "Accounting Engine", sublabel: "JOD 3-Dec · ACID Guards", tier: "engine" },
+        { label: "Relational SQL DB", sublabel: "FK & Unique Invariants", tier: "data" },
+      ],
+      protocolNote: "Server-Rendered RTL · Transactional Ledger · PDF Reports",
+      deploymentModel: "Self-Hosted Laravel 13 Web Application",
+    },
+    demoPath: "/demos/safi",
+    liveDemoUrl: "/live-demos/safi/index.html",
+    demoBadge: "14 Real Laravel Pages",
+    screenshot: "/screenshots/safi.png",
+    githubUrl: "https://github.com/AmmarAl-saadi/Safi",
+  },
+  {
+    slug: "cheques-management-printing-system",
+    title: "Cheques Generator (شيكاتي)",
+    subtitle: "Corporate Bank Cheque Precision Printing & Audit Suite",
+    category: "Enterprise & ERP",
+    year: "2026",
+    role: "Full-Stack Software Engineer",
+    headlineMetric: "4 Jordanian Banks · Arabic Tafqeet",
+    summary:
+      "Corporate bank cheque printing and audit ledger supporting 4 Jordanian bank templates, pixel-aligned live preview canvas, automated Arabic/English Tafqeet words (JOD/USD/EUR), and admin approvals.",
+    problem:
+      "Finance teams printing physical bank cheques across different Jordanian bank templates face alignment waste, manual Arabic spelling errors, and no centralized issuance audit log.",
+    solution:
+      "Engineered a Laravel web application featuring a synchronized live preview canvas, automated multi-currency Arabic Tafqeet engine, dedicated @media print coordinate templates, and role-based user approvals.",
+    highlights: [
+      "Pixel-aligned live cheque preview supporting 4 Jordanian bank templates (Arab Bank, Housing Bank, Jordan Kuwait Bank, Unified Model)",
+      "Automated Arabic & English Tafqeet engine accurately converting Dinars/Fils and Dollars/Cents across JOD, USD, and EUR",
+      "Dedicated @media print coordinate sheets stripping browser chrome plus mPDF audit ledger exports",
+      "Hardened CORS configuration, portable SQLite/MySQL storage, and server-side admin approval workflow",
+    ],
+    tradeoffs: [
+      {
+        decision: "DOM-Synchronized Canvas + Dedicated Per-Bank Print CSS",
+        rationale:
+          "Allowed finance staff to verify millimeter-level print alignment before feeding physical cheque leaves into office printers.",
+      },
+    ],
+    stack: [
+      "Laravel",
+      "PHP",
+      "Blade",
+      "Tailwind CSS",
+      "JavaScript",
+      "mPDF",
+      "SQLite / MySQL",
+    ],
+    architecture: {
+      nodes: [
+        { label: "Live Preview Canvas", sublabel: "Real-Time Cheque Alignment", tier: "client" },
+        { label: "Laravel MVC Core", sublabel: "RBAC Approvals · Ledger", tier: "core" },
+        { label: "Tafqeet & mPDF", sublabel: "Arabic Words · 4 Banks", tier: "engine" },
+        { label: "SQLite / MySQL", sublabel: "Searchable Audit History", tier: "data" },
+      ],
+      protocolNote: "Live DOM Preview -> Precision Physical Print / PDF",
+      deploymentModel: "Self-Hosted Laravel Web Application",
+    },
+    demoPath: "/demos/cheques",
+    liveDemoUrl: "/live-demos/cheques/index.html",
+    demoBadge: "Live Cheque Canvas & Tafqeet",
+    screenshot: "/screenshots/cheques.png",
+    githubUrl: "https://github.com/AmmarAl-saadi/Cheques-Generator",
+  },
+  {
+    slug: "sanadat-arabic-voucher-task-platform",
+    title: "Sanadat (سندات)",
+    subtitle: "Arabic Operational Vouchers & Field-Team Task System",
+    category: "Enterprise & ERP",
+    year: "2026",
+    role: "Creator & Full-Stack Software Engineer",
+    headlineMetric: "4 Voucher Workflows · RTL PDFs",
+    summary:
+      "Arabic RTL voucher and field-team task system replacing paper maintenance, delivery, receipt, and site-inspection vouchers with sequential digital records, site photos, and admin approval workflows.",
+    problem:
+      "Field service teams relied on paper vouchers that were slow to archive, hard to audit, and disconnected from daily technician task assignments.",
+    solution:
+      "Built a mobile-friendly Laravel 13 application managing 4 operational voucher types, photo evidence uploads, technician task checklists, server-side admin approvals, and isolated RTL PDF print layouts.",
+    highlights: [
+      "Sequential digital vouchers across 4 operational types (Maintenance, Delivery, Receipt, Site Inspection) with site photos",
+      "Integrated technician task checklist and server-side admin approval gates",
+      "Isolated Arabic RTL PDF print templates via DomPDF + Ar-PHP for reliable reprinting",
+      "Established the unified Burgundy & Cream design token system applied across the entire portfolio",
+    ],
+    tradeoffs: [
+      {
+        decision: "Isolated Print Stylesheets From Interactive Web UI CSS",
+        rationale:
+          "Ensured consistent A4 voucher geometry inside DomPDF regardless of modern browser layout updates.",
+      },
+    ],
+    stack: [
+      "Laravel 13",
+      "PHP 8.3",
+      "Blade",
+      "Tailwind CSS",
+      "SQLite / MySQL",
       "DomPDF + Ar-PHP",
     ],
     architecture: {
       nodes: [
-        { label: "Field & Admin Web UI", sublabel: "Mobile-Ready Arabic RTL", tier: "client" },
-        { label: "Laravel 13 Services", sublabel: "Vouchers · Tasks · Approvals", tier: "core" },
-        { label: "Ar-PHP PDF Engine", sublabel: "Shaped RTL Print Documents", tier: "engine" },
-        { label: "MySQL + Media Store", sublabel: "Voucher Items · Site Photos", tier: "data" },
+        { label: "Mobile Arabic RTL UI", sublabel: "Field & Admin Portals", tier: "client" },
+        { label: "Laravel 13 Core", sublabel: "Vouchers · Tasks · RBAC", tier: "core" },
+        { label: "Ar-PHP PDF Engine", sublabel: "Print-Ready RTL Docs", tier: "engine" },
+        { label: "SQL DB + Photos", sublabel: "Sequential Audit Store", tier: "data" },
       ],
-      protocolNote: "Sequential Numbering -> Admin Approval -> PDF Archive",
-      deploymentModel: "Self-Hosted Laravel 13 Web Application · © Ammar Al-Saadi",
+      protocolNote: "Sequential Numbering -> Admin Gate -> RTL PDF Export",
+      deploymentModel: "Self-Hosted Laravel 13 Web Application",
     },
     demoPath: "/demos/sanadat",
     liveDemoUrl: "/live-demos/sanadat/index.html",
-    demoBadge: "7 Real Laravel Pages · Vouchers & Tasks",
+    demoBadge: "7 Real Laravel Pages",
     screenshot: "/screenshots/sanadat.png",
     githubUrl: "https://github.com/AmmarAl-saadi/Sanadat",
   },
   {
     slug: "pc-screen-to-nvr-streaming-agent",
-    title: "PC Screen-to-NVR Streaming Agent",
-    subtitle: "Hardware-Accelerated DXGI-to-RTSP/ONVIF IP Camera Bridge",
+    title: "PC Screen-to-NVR Agent",
+    subtitle: "Hardware-Accelerated Windows Screen-to-RTSP/ONVIF Bridge",
     category: "Systems & CCTV",
-    status: "Live Interactive Demo",
-    featured: true,
     year: "2026",
     role: "Systems & Infrastructure Engineer",
-    headlineMetric: "24/7 Watchdog · Hikvision/Dahua",
+    headlineMetric: "24/7 Watchdog · Hikvision / Dahua",
     summary:
-      "Windows systems agent that converts any workstation display into a standards-compliant H.264 RTSP IP camera (:8554) using DXGI Desktop Duplication, GPU encoding (NVENC/QSV), and MediaMTX for 24/7 NVR recording.",
+      "Lightweight Python background daemon converting any Windows workstation display into a 24/7 H.264 RTSP IP camera (:8554) with GPU encoding (NVENC/QSV), auto-healing watchdog, and local Flask console.",
     problem:
-      "Businesses with existing Hikvision/Dahua NVR surveillance infrastructure needed reliable 24/7 screen recording of POS/cashier PCs stored centrally on their NVR without heavy CPU load or fragile screen-capture apps.",
+      "POS and security rooms needed 24/7 workstation screen recording archived on existing Hikvision/Dahua NVRs without costly HDMI capture hardware or CPU-heavy recorders.",
     solution:
-      "Built a self-healing Python ServiceWatchdog orchestrating DirectX Desktop Duplication + GPU hardware encoding (NVENC/QSV priority with libx264 fallback) into a MediaMTX RTSP/ONVIF server, paired with a Flask/Waitress local health dashboard (:8080) and 1-click Windows startup scripts.",
+      "Engineered a Python watchdog orchestrating Windows DXGI Desktop Duplication, automatic GPU encoder fallback (NVENC -> QSV -> x264), MediaMTX RTSP/ONVIF streaming, and a local health dashboard (:8080).",
     highlights: [
-      "Zero-impact screen capture via Windows DXGI Desktop Duplication + GPU encoder priority chain (h264_nvenc -> h264_qsv -> libx264)",
-      "Auto-recovering Python ServiceWatchdog automatically restarts FFmpeg/MediaMTX on crash, signal interruption, or display resolution change",
-      "Validated with Hikvision/Dahua NVRs (including ONVIF path routing and 0.0.0.0 IPv4 bind stability) and VLC",
-      "Built-in Waitress/Flask status dashboard (:8080) exposing live pipeline health, auth credentials, and exact RTSP URL templates",
-      "Silent VBScript background startup, credential rotation utility, and automated Windows Firewall configuration scripts",
+      "Low-overhead Windows DXGI Desktop Duplication with GPU encoder fallback (h264_nvenc -> h264_qsv -> libx264)",
+      "Self-healing Python watchdog automatically recovering crashed FFmpeg/MediaMTX processes 24/7",
+      "Validated against Hikvision & Dahua NVRs over RTSP/ONVIF (:8554) with credential rotation utility",
+      "Local Flask health console (:8080) monitoring live stream uptime, bitrate, and encoder telemetry",
     ],
     tradeoffs: [
       {
-        decision: "Standards-Based RTSP/ONVIF Stream over Custom Recorder Server",
+        decision: "Standards-Based RTSP/ONVIF Stream Over Custom Recording Server",
         rationale:
-          "Leveraging existing client NVR storage, retention policies, and mobile viewing apps eliminated the need to build or maintain separate video storage servers.",
+          "Reused existing client NVR storage, retention policies, and mobile apps instead of introducing a separate storage server.",
       },
     ],
     stack: [
       "Python",
-      "DXGI Desktop Duplication",
+      "DXGI",
       "FFmpeg (NVENC/QSV)",
       "MediaMTX",
       "RTSP / ONVIF",
-      "Flask + Waitress",
-      "YAML",
-      "Windows Automation",
+      "Flask",
+      "Windows Services",
     ],
     architecture: {
       nodes: [
-        { label: "Windows Display (DXGI)", sublabel: "Hardware Frame Capture", tier: "client" },
-        { label: "FFmpeg GPU Encoder", sublabel: "NVENC / QSV / libx264", tier: "engine" },
+        { label: "DXGI Screen Capture", sublabel: "Zero-Copy GPU Frames", tier: "client" },
+        { label: "FFmpeg GPU Encoder", sublabel: "NVENC / QSV / x264", tier: "engine" },
         { label: "MediaMTX + Watchdog", sublabel: "RTSP :8554 · Auto-Heal", tier: "core" },
-        { label: "Hikvision / Dahua NVR", sublabel: "24/7 Recording + :8080 UI", tier: "data" },
+        { label: "Hikvision / Dahua NVR", sublabel: "24/7 Storage + :8080 UI", tier: "data" },
       ],
       protocolNote: "DXGI -> H.264 Hardware Pipe -> RTSP/ONVIF :8554",
-      deploymentModel: "Silent Windows Background Service + Local Health Dashboard",
+      deploymentModel: "Silent Windows Background Service",
     },
     demoPath: "/demos/screen-to-nvr",
     liveDemoUrl: "/live-demos/screen-to-nvr/index.html",
-    demoBadge: "Live Status Console UI (:8080)",
+    demoBadge: "Live Health Console (:8080)",
     screenshot: "/screenshots/screen-to-nvr.png",
     githubUrl: "https://github.com/AmmarAl-saadi/PC-Screen-to-NVR-Agent",
   },
-  {
-    slug: "cheques-management-printing-system",
-    title: "Cheques Generator (MENA)",
-    subtitle: "Corporate Bank Cheque Precision Printing & Approval Suite",
-    category: "Enterprise & ERP",
-    status: "Live Interactive Demo",
-    featured: false,
-    year: "2026",
-    role: "Full-Stack Developer",
-    headlineMetric: "4 Jordan Banks · Web + Electron",
-    summary:
-      "Bilingual corporate cheque issuance and printing platform supporting Arab Bank, Housing Bank, Jordan Kuwait Bank, and Unified Jordan Model templates with real-time pixel preview, Arabic Tafqeet amount-in-words, and an Electron desktop client.",
-    problem:
-      "Accounting teams manually writing or typing corporate cheques across multiple Jordanian bank layouts face misalignment waste, misspelled Arabic words, and zero centralized issuance audit trail.",
-    solution:
-      "Developed a real-time synchronized canvas preview paired with a custom Arabic/English amount-in-words & Dinar/Fils formatting engine, mPDF print-ready export, admin approval middleware with SMTP notifications, and an optional Electron desktop client.",
-    highlights: [
-      "Pixel-accurate real-time cheque preview supporting 4 Jordanian bank templates (Arab Bank, Housing Bank, Jordan Kuwait Bank, Unified Jordan Model)",
-      "Custom currency & Arabic Tafqeet engine separating Dinars and Fils across JOD, USD, and EUR with RTL/LTR suffix positioning",
-      "High-fidelity print-ready landscape layouts and portrait audit summary PDF reports via mPDF",
-      "Admin user-approval middleware with automated SMTP notifications and searchable date-range historical ledger",
-      "Packaged alongside an Electron desktop wrapper for finance workstations",
-    ],
-    tradeoffs: [
-      {
-        decision: "DOM-Synchronized Real-Time Canvas + Dedicated Print Stylesheets",
-        rationale:
-          "Allowed finance clerks to verify exact mm-level field alignment on screen before feeding physical bank cheque leaves into office printers.",
-      },
-    ],
-    stack: [
-      "Laravel",
-      "Blade",
-      "Tailwind CSS",
-      "Alpine.js",
-      "mPDF / DomPDF",
-      "Electron",
-      "MySQL",
-      "SMTP",
-    ],
-    architecture: {
-      nodes: [
-        { label: "Web & Electron UI", sublabel: "Live Cheque Canvas Preview", tier: "client" },
-        { label: "Laravel MVC Core", sublabel: "Approval Gate · Audit Log", tier: "core" },
-        { label: "Tafqeet & mPDF", sublabel: "Arabic Words · 4 Bank Grids", tier: "engine" },
-        { label: "MySQL + SMTP", sublabel: "Cheque History · Alerts", tier: "data" },
-      ],
-      protocolNote: "Real-Time Canvas Sync -> Precision Landscape Print / PDF",
-      deploymentModel: "Web App + Electron Office Desktop Client",
-    },
-    demoPath: "/demos/cheques",
-    liveDemoUrl: "/live-demos/cheques/index.html",
-    demoBadge: "4 Real Pages · Live Cheque Canvas & Tafqeet",
-    screenshot: "/screenshots/cheques.png",
-    githubUrl: "https://github.com/AmmarAl-saadi/Cheques-Generator",
-  },
 ];
-
-export const featuredProjects = projects.filter((p) => p.featured);
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
@@ -493,147 +418,101 @@ export const experience: ExperienceItem[] = [
     location: "Amman, Jordan",
     period: "April 2026 – Present",
     type: "Full-Time",
-    summary:
-      "Full-stack software engineering for DCTech's commercial and internal web platforms combined with client onboarding, enterprise IT systems deployment, networking, and Tier 1–2 remote technical support.",
     bullets: [
-      "Architected, launched, and maintain DCTech's flagship commercial e-commerce platform (dctechshop.com — Laravel 11 + Nuxt 3 + MySQL) featuring bilingual EN/AR RTL storefronts, B2B WQ- quotations, hybrid POS, Google Gemini chatbot, real-time WebSocket chat, and Arabic PDF datasheets.",
-      "Engineered production Laravel 13 Arabic business platforms: Safi (per-piece merchant profit, treasury & employee ledgers, JOD 3-decimal precision, automated PHPUnit suite) and Sanadat (sequential operational vouchers with photo attachments, RTL PDF export, and technician task management).",
-      "Manage client web-platform onboarding, role-based account provisioning, and service activation so commercial clients can immediately operate on DCTech's web platforms.",
-      "Deliver Tier 1–2 remote technical support and troubleshooting via AnyDesk, resolving software, Windows OS, printer, and network issues for business clients.",
-      "Configure and commission enterprise IT & physical security infrastructure: routers, switches, and gateways; Synology NAS (LAN shared storage & local backups); ZKTeco biometric fingerprint attendance terminals; Hikvision/Dahua NVR/DVR surveillance with remote cross-city mobile monitoring; network printers; and multi-unit building intercom systems.",
-      "Execute corporate workstation deployments including fresh Windows OS & software installations, joining corporate laptops/PCs to centralized company servers/domains, and workstation hardware upgrades (HDD/SSD, RAM).",
-    ],
-    tags: [
-      "Laravel 11–13",
-      "Nuxt 3 / Vue 3",
-      "MySQL",
-      "Docker / cPanel",
-      "AnyDesk Tier 1–2",
-      "Networking",
-      "ZKTeco",
-      "NVR / DVR",
+      "Architect, develop, and maintain commercial MVC web applications and RESTful Web APIs using Laravel, Nuxt 3 (Vue 3/Pinia), Tailwind CSS, and MySQL — delivering bilingual EN/AR RTL UIs and automated Arabic PDF reports.",
+      "Design normalized relational database schemas, enforce role-based access control (RBAC), and harden production apps with signed session authentication, rate limiting, CORS policies, and caching/GZip optimizations.",
+      "Lead client platform onboarding, third-party integrations, technical documentation, and enterprise IT infrastructure rollouts (networking, Synology NAS, ZKTeco biometrics, Hikvision/Dahua NVR/DVR, domain joins, AnyDesk Tier 1–2).",
     ],
   },
   {
     role: "Technical Support Engineer Trainee",
     company: "Telecom Cube — Operations Department",
     location: "Amman, Jordan",
-    period: "2023 – 2024",
-    type: "Operations Training",
-    summary:
-      "Fleet telematics hardware provisioning, B2B technical support, and internal troubleshooting knowledge base authoring.",
+    period: "May 2025 – August 2025",
+    type: "Traineeship",
     bullets: [
-      "Programmed and configured GPS vehicle tracking devices for commercial fleet clients; diagnosed connectivity, SIM/APN, firmware, and telemetry configuration issues across diverse hardware models.",
-      "Provided Tier 1/2 technical support to B2B clients, resolving live system errors and documenting recurring failure patterns in an internal knowledge base to reduce average ticket resolution time.",
-      "Collaborated with operations engineers to streamline device provisioning workflows and improve onboarding efficiency for new enterprise fleet deployments.",
+      "Provisioned, tested, and troubleshot GPS fleet tracking hardware and telemetry services (SIM/APN, firmware, connectivity) across enterprise client rollouts.",
+      "Delivered Tier 1–2 B2B technical support and authored clear internal troubleshooting runbooks, streamlining onboarding and reducing recurring support tickets.",
     ],
-    tags: ["GPS Telematics", "B2B Tier 1/2 Support", "Firmware Diagnostics", "Ops Documentation"],
   },
 ];
 
-export const skillPillars: SkillPillar[] = [
+export const skillGroups: SkillGroup[] = [
   {
     id: "backend",
-    title: "Backend & Enterprise APIs",
-    subtitle: "Clean architecture, ACID ledgers & real-time services",
-    accent: "emerald",
+    title: "Backend & APIs",
     items: [
-      "Laravel 11 / 12 / 13 (PHP 8.2–8.3, Eloquent, Services)",
-      "Python 3.11 (Flask, Waitress, Service Watchdog Daemons)",
-      "RESTful API Design, RBAC & Multi-Admin Workflows",
-      "Real-Time WebSockets (Laravel Echo / Reverb / Pusher)",
-      "Arabic PDF Engines (DomPDF, mPDF, Ar-PHP Shaping)",
-      "Modular Monolith & Clean MVC Architecture",
+      "PHP 8.2–8.3",
+      "Laravel 11–13",
+      "Python 3.11",
+      "FastAPI & Flask",
+      "MVC Architecture",
+      "RESTful Web APIs",
+      "WebSockets (Echo)",
+      "Arabic PDFs (DomPDF/mPDF)",
     ],
   },
   {
     id: "frontend",
-    title: "Frontend & Arabic RTL UX",
-    subtitle: "SSR storefronts, executive dashboards & desktop wrappers",
-    accent: "sky",
+    title: "Frontend & UI",
     items: [
-      "Nuxt.js 3 (Vue 3, Pinia, SSR, PWA)",
-      "Next.js 14 (App Router) & React",
-      "TypeScript & Modern ES6+ JavaScript",
-      "Tailwind CSS 3/4, Alpine.js & Blade Templates",
-      "Bilingual English (LTR) / Arabic (RTL) Design Systems",
-      "Chart.js Analytics & Electron Desktop Wrappers",
+      "HTML5 & CSS3",
+      "JavaScript (ES6+)",
+      "TypeScript",
+      "Vue 3 / Nuxt 3 (Pinia)",
+      "React / Next.js 14",
+      "Tailwind CSS",
+      "Alpine.js & Blade",
+      "Bilingual EN/AR RTL",
     ],
   },
   {
-    id: "ai",
-    title: "Applied AI, Vision & Streaming",
-    subtitle: "On-premise computer vision & hardware-accelerated media",
-    accent: "indigo",
+    id: "data-security",
+    title: "Databases & Security",
     items: [
-      "InsightFace (SCRFD Detection + ArcFace 512-d Embeddings)",
-      "OpenCV & Dual-RTSP Real-Time Frame Pipelines (<50ms)",
-      "Google Gemini API Integration (Context-Aware Catalog Chat)",
-      "FFmpeg GPU Encoding (NVENC / QSV / libx264)",
-      "DXGI Desktop Duplication & MediaMTX (RTSP / ONVIF)",
+      "MySQL & SQLite WAL",
+      "Schema Normalization",
+      "ACID Transactions",
+      "Query & Cache Tuning",
+      "RBAC & Auth Guards",
+      "HMAC-SHA256 Sessions",
+      "OWASP / CORS / CSRF",
+      "Rate Limiting",
     ],
   },
   {
-    id: "devops",
-    title: "Databases, Testing & DevOps",
-    subtitle: "Automated quality checks, containers & reliable rollouts",
-    accent: "amber",
+    id: "ai-devops",
+    title: "AI, DevOps & Enterprise IT",
     items: [
-      "MySQL & SQLite (WAL Mode, Relational Invariants)",
-      "Docker & Docker Compose (Reproducible Environments)",
-      "Git, GitHub & GitHub Actions CI/CD (GitHub Pages)",
-      "PHPUnit Acceptance Suites & Laravel Pint (PSR-12)",
-      "Nginx, cPanel Deployments & Windows Firewall Automation",
-    ],
-  },
-  {
-    id: "infra",
-    title: "Enterprise IT, Networking & Field Ops",
-    subtitle: "Field-proven corporate IT infrastructure & client support",
-    accent: "slate",
-    items: [
-      "Network Configuration: Enterprise Routers, Switches, Gateways & Synology NAS (LAN/SMB Storage)",
-      "ZKTeco Biometric Fingerprint Time & Attendance Devices",
-      "CCTV / NVR / DVR Systems & Cross-City Mobile Remote Viewing",
-      "Tier 1–2 Remote Technical Support (AnyDesk) & Client Platform Onboarding",
-      "Corporate Server & Domain Integration for Laptops & PCs",
-      "Windows OS & Enterprise Software Provisioning, Network Printers, Building Intercoms & Hardware Upgrades (SSD/HDD, RAM)",
+      "InsightFace & OpenCV",
+      "Google Gemini API",
+      "FFmpeg & RTSP/ONVIF",
+      "Git & GitHub Actions",
+      "Docker & Apache GZip",
+      "Corporate Networking",
+      "Synology NAS & ZKTeco",
+      "Hikvision / Dahua NVR",
     ],
   },
 ];
 
 export const education = {
-  degree: "Bachelor of Science in Software Engineering",
+  degree: "B.Sc. in Software Engineering",
   institution: "Al-Balqa Applied University",
   location: "Jordan",
   period: "2021 – 2025",
   gpa: "3.16 / 4.0",
-  capstone: "AI Face Recognition — Standalone On-Premise VIP Hospitality & Biometric System",
-  coursework: [
-    "Object-Oriented Programming",
-    "Data Structures & Algorithms",
-    "Database Systems",
-    "Software Architecture",
-    "Web Development",
-    "Computer Networks",
-    "Operating Systems",
-  ],
 };
 
 export const certifications = [
   {
     title: "Introduction to Back-End Development",
-    issuer: "Meta (Coursera Verified · P97AKBXUZQXM)",
+    issuer: "Meta · Coursera",
     year: "Jul 2024",
   },
   {
     title: "Introduction to Front-End Development",
-    issuer: "Meta (Coursera Verified · F8BKXYMC7T56)",
+    issuer: "Meta · Coursera",
     year: "Jul 2024",
-  },
-  {
-    title: "Production Laravel, Docker & GitHub Actions CI/CD",
-    issuer: "DCTech Commercial Engineering",
-    year: "2026",
   },
 ];
