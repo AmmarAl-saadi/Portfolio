@@ -18,8 +18,7 @@ export default function HomePage() {
       {/* ==================== HERO ==================== */}
       <section className="border-b border-rule/80">
         <div className="container-main py-20 sm:py-28">
-          <div className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-3.5 py-1.5 text-xs font-semibold text-ink-secondary shadow-sm">
-            <span className="h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true" />
+          <div className="inline-flex items-center rounded-full border border-rule bg-white px-3.5 py-1.5 text-xs font-semibold text-ink-secondary shadow-sm">
             <span>{siteConfig.availability}</span>
           </div>
 
@@ -73,7 +72,7 @@ export default function HomePage() {
           </div>
 
           {/* Crisp Metrics Strip */}
-          <dl className="mt-14 grid grid-cols-2 gap-4 rounded-2xl border border-rule bg-white p-6 shadow-card sm:grid-cols-4 sm:gap-6">
+          <dl className="mt-14 grid grid-cols-1 gap-4 rounded-2xl border border-rule bg-white p-6 shadow-card sm:grid-cols-3 sm:gap-6">
             <div>
               <dt className="text-xs font-medium text-ink-muted">Shipped Systems</dt>
               <dd className="mt-1 text-lg font-bold tracking-tight text-ink tabular-nums">
@@ -83,12 +82,6 @@ export default function HomePage() {
             <div>
               <dt className="text-xs font-medium text-ink-muted">Demo Access</dt>
               <dd className="mt-1 text-lg font-bold tracking-tight text-ink">Zero Login</dd>
-            </div>
-            <div>
-              <dt className="text-xs font-medium text-ink-muted">On-Premise AI</dt>
-              <dd className="mt-1 text-lg font-bold tracking-tight text-ink tabular-nums">
-                &lt;50ms ArcFace
-              </dd>
             </div>
             <div>
               <dt className="text-xs font-medium text-ink-muted">Education</dt>

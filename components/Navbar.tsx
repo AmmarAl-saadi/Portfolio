@@ -20,13 +20,11 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-rule/80 bg-paper/90 backdrop-blur-md">
       <div className="container-main flex h-16 items-center justify-between">
-        <Link href="/" className="group flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-700 text-xs font-extrabold tracking-tight text-paper transition-colors group-hover:bg-brand-800">
-            AA
-          </span>
-          <span className="text-[15px] font-bold tracking-tight text-ink">
-            {siteConfig.name}
-          </span>
+        <Link
+          href="/"
+          className="text-base font-extrabold tracking-tight text-ink transition-colors hover:text-brand-700"
+        >
+          {siteConfig.name}
         </Link>
 
         {/* Desktop navigation */}
