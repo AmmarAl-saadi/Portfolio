@@ -20,6 +20,10 @@ export const metadata: Metadata = {
   title: "Ammar Al-Saadi — Full-Stack Software Engineer",
   description:
     "Full-Stack Software Engineer in Amman, Jordan building production MVC web applications, RESTful Web APIs, Arabic financial systems, and on-premise AI software.",
+  icons: {
+    icon: [{ url: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/favicon.png`, type: "image/png" }],
+    apple: [{ url: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/favicon.png`, type: "image/png" }],
+  },
   openGraph: {
     title: "Ammar Al-Saadi — Full-Stack Software Engineer",
     description:
