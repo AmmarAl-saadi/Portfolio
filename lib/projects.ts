@@ -36,6 +36,7 @@ export interface Project {
   role: string;
   headlineMetric: string;
   summary: string;
+  realLifeImpact: string;
   problem: string;
   solution: string;
   highlights: string[];
@@ -97,6 +98,8 @@ export const projects: Project[] = [
     headlineMetric: "1,678 Products · Laravel 11 + Nuxt 3",
     summary:
       "Bilingual IT hardware & security storefront with a decoupled Laravel 11 REST API, Nuxt 3/Vue 3 frontend, Blade admin portal, B2B quotations, real-time WebSocket chat, and Gemini AI assistant.",
+    realLifeImpact:
+      "Helps tech retailers and B2B IT buyers in Jordan browse 1,675+ verified hardware items, compare specs side-by-side, build instant carts, and request formal quotations or WhatsApp orders in Arabic or English — replacing slow phone-and-spreadsheet ordering.",
     problem:
       "Needed a fast, bilingual e-commerce platform serving online retail buyers, B2B quotation workflows, and back-office catalog management across 1,678 hardware products and 238 categories.",
     solution:
@@ -150,6 +153,21 @@ export const projects: Project[] = [
         alt: "Al-Saadi Shop filterable product catalog",
         caption: "Filterable catalog spanning 1,675+ products across categories, price ranges, and brands.",
       },
+      {
+        src: "/screenshots/al-saadi-shop-categories.png",
+        alt: "Al-Saadi Shop categories and featured products grid",
+        caption: "12 visual hardware categories with instant featured-product filtering and quick cart actions.",
+      },
+      {
+        src: "/screenshots/al-saadi-shop-detail.png",
+        alt: "Al-Saadi Shop product detail modal",
+        caption: "Rich product detail modal with specs, warranty badge, wishlist, compare, and WhatsApp inquiry.",
+      },
+      {
+        src: "/screenshots/al-saadi-shop-cart.png",
+        alt: "Al-Saadi Shop shopping cart drawer",
+        caption: "Slide-out shopping cart with live totals and one-click order submission via WhatsApp.",
+      },
     ],
     githubUrl: "https://github.com/AmmarAl-saadi/Al-saadi-Shop",
   },
@@ -163,6 +181,8 @@ export const projects: Project[] = [
     headlineMetric: "<50ms Local Match · Dual RTSP",
     summary:
       "100% offline biometric VIP recognition system built with Python 3.11, FastAPI, InsightFace ArcFace 512-d, OpenCV, and SQLite — hardened with HMAC-SHA256 signed sessions and brute-force rate limiting.",
+    realLifeImpact:
+      "Helps luxury hotels, lounges, and executive receptions recognize returning VIP guests instantly from existing IP cameras — alerting staff with the guest's preferred seat, drink, and allergy notes in real time while keeping all biometric data 100% private on-premise.",
     problem:
       "Hospitality venues need instant contactless VIP guest recognition over existing RTSP IP cameras without cloud privacy leaks, monthly API fees, or internet dependency.",
     solution:
@@ -209,6 +229,28 @@ export const projects: Project[] = [
     liveDemoUrl: "/live-demos/faceattend/index.html",
     demoBadge: "Live Multi-Page UI Demo",
     screenshot: "/screenshots/faceattend.png",
+    gallery: [
+      {
+        src: "/screenshots/faceattend-guests.png",
+        alt: "AI Face Recognition VIP guest directory",
+        caption: "Enrolled VIP guest directory with membership tiers, visit frequency, and quick profile access.",
+      },
+      {
+        src: "/screenshots/faceattend-guest-dossier.png",
+        alt: "AI Face Recognition VIP guest 360 dossier",
+        caption: "360° guest dossier with audio welcome script, allergy alerts, preferred table, and past orders.",
+      },
+      {
+        src: "/screenshots/faceattend-gallery.png",
+        alt: "AI Face Recognition reception arrival gallery",
+        caption: "Timestamped arrival history gallery linking live RTSP detections to guest profiles.",
+      },
+      {
+        src: "/screenshots/faceattend-unknown.png",
+        alt: "AI Face Recognition unknown faces triage",
+        caption: "Unknown-face triage queue allowing reception staff to review or enroll new guests safely.",
+      },
+    ],
     githubUrl: "https://github.com/AmmarAl-saadi/AI-Face-Recognition",
   },
   {
@@ -221,6 +263,8 @@ export const projects: Project[] = [
     headlineMetric: "JOD 3-Decimal ACID Ledger",
     summary:
       "Bilingual Laravel 13 merchant financial suite tracking per-piece purchase and sale margins with 3-decimal Jordanian Dinar precision, settled-only profit reporting, treasury ledgers, and Arabic RTL PDF reports.",
+    realLifeImpact:
+      "Helps shop owners and hardware traders know their exact net profit down to the Jordanian fils — preventing accidental below-cost sales, separating collected cash from unpaid customer debts, and keeping daily cashflow transparent without messy Excel sheets.",
     problem:
       "Merchants trading serialized or individual high-value units lose visibility into true net profit per piece, pending receivables, and exact JOD fils balances when relying on spreadsheets.",
     solution:
@@ -266,12 +310,22 @@ export const projects: Project[] = [
       {
         src: "/screenshots/safi-sales.png",
         alt: "Safi sales invoicing and margin tracking",
-        caption: "Per-piece sales invoicing with instant unit cost, profit margin, and status tracking.",
+        caption: "Per-piece sales invoicing with instant unit cost, profit margin, and settlement status.",
       },
       {
         src: "/screenshots/safi-treasury.png",
         alt: "Safi treasury and cashflow ledger",
         caption: "Treasury & cashflow ledger separating completed inflows, outflows, and pending balances.",
+      },
+      {
+        src: "/screenshots/safi-purchases.png",
+        alt: "Safi purchases and inventory ledger",
+        caption: "Inventory purchases view linking each stocked item directly to its supplier and unit cost.",
+      },
+      {
+        src: "/screenshots/safi-parties.png",
+        alt: "Safi customers and suppliers directory",
+        caption: "Unified customers & suppliers directory with live purchase and sale transaction counts.",
       },
     ],
     githubUrl: "https://github.com/AmmarAl-saadi/Safi",
@@ -286,6 +340,8 @@ export const projects: Project[] = [
     headlineMetric: "4 Jordanian Banks · Arabic Tafqeet",
     summary:
       "Corporate bank cheque printing and audit ledger supporting 4 Jordanian bank templates, pixel-aligned live preview canvas, automated Arabic/English Tafqeet words (JOD/USD/EUR), and admin approvals.",
+    realLifeImpact:
+      "Helps finance departments stop wasting ruined cheque leaves and eliminate manual Arabic spelling mistakes — letting staff preview exact millimeter alignment, auto-convert numbers to Arabic/English words, print cleanly on 4 Jordanian bank templates, and keep an auditable log of every cheque issued.",
     problem:
       "Finance teams printing physical bank cheques across different Jordanian bank templates face alignment waste, manual Arabic spelling errors, and no centralized issuance audit log.",
     solution:
@@ -330,7 +386,22 @@ export const projects: Project[] = [
       {
         src: "/screenshots/cheques-history.png",
         alt: "Cheques Generator issued cheque audit ledger",
-        caption: "Searchable issuance ledger with multi-currency totals, date filters, and PDF report exports.",
+        caption: "Searchable issuance ledger with multi-currency totals, date filters, and PDF exports.",
+      },
+      {
+        src: "/screenshots/cheques-usd.png",
+        alt: "Cheques Generator multi-currency preview",
+        caption: "Multi-currency cheque preview supporting JOD, USD, and EUR with live Tafqeet conversion.",
+      },
+      {
+        src: "/screenshots/cheques-report.png",
+        alt: "Cheques Generator printable PDF audit report",
+        caption: "Printable PDF cheque report summarizing totals, beneficiaries, and crossing status.",
+      },
+      {
+        src: "/screenshots/cheques-admin.png",
+        alt: "Cheques Generator admin user approval panel",
+        caption: "Role-based admin panel managing staff account approvals before printing access is granted.",
       },
     ],
     githubUrl: "https://github.com/AmmarAl-saadi/Cheques-Generator",
@@ -345,6 +416,8 @@ export const projects: Project[] = [
     headlineMetric: "4 Voucher Workflows · RTL PDFs",
     summary:
       "Arabic RTL voucher and field-team task system replacing paper maintenance, delivery, receipt, and site-inspection vouchers with sequential digital records, site photos, and admin approval workflows.",
+    realLifeImpact:
+      "Helps maintenance and field-service companies go completely paperless — technicians issue numbered delivery, maintenance, receipt, or inspection vouchers from the field while managers track tasks, approve completed work, and reprint clean Arabic PDFs anytime.",
     problem:
       "Field service teams relied on paper vouchers that were slow to archive, hard to audit, and disconnected from daily technician task assignments.",
     solution:
@@ -386,9 +459,19 @@ export const projects: Project[] = [
     screenshot: "/screenshots/sanadat.png",
     gallery: [
       {
+        src: "/screenshots/sanadat-new.png",
+        alt: "Sanadat issue new operational voucher form",
+        caption: "Mobile-friendly voucher creation form across 4 operational types with itemized lines.",
+      },
+      {
         src: "/screenshots/sanadat-voucher.png",
         alt: "Sanadat printable Arabic voucher detail view",
         caption: "Printable Arabic RTL voucher detail view with itemized equipment table and PDF export.",
+      },
+      {
+        src: "/screenshots/sanadat-status.png",
+        alt: "Sanadat pending and completed approval queue",
+        caption: "Admin approval queue filtering pending vs. completed vouchers with instant status toggles.",
       },
       {
         src: "/screenshots/sanadat-tasks.png",
@@ -408,6 +491,8 @@ export const projects: Project[] = [
     headlineMetric: "24/7 Watchdog · Hikvision / Dahua",
     summary:
       "Lightweight Python background daemon converting any Windows workstation display into a 24/7 H.264 RTSP IP camera (:8554) with GPU encoding (NVENC/QSV), auto-healing watchdog, and local Flask console.",
+    realLifeImpact:
+      "Helps retail stores, pharmacies, and security rooms record cashier POS or operator PC screens 24/7 directly onto their existing Hikvision/Dahua NVR — saving the cost of HDMI capture cards and letting managers replay screen activity from the same CCTV app they already use.",
     problem:
       "POS and security rooms needed 24/7 workstation screen recording archived on existing Hikvision/Dahua NVRs without costly HDMI capture hardware or CPU-heavy recorders.",
     solution:
@@ -448,6 +533,28 @@ export const projects: Project[] = [
     liveDemoUrl: "/live-demos/screen-to-nvr/index.html",
     demoBadge: "Live Health Console (:8080)",
     screenshot: "/screenshots/screen-to-nvr.png",
+    gallery: [
+      {
+        src: "/screenshots/screen-to-nvr-watchdog.png",
+        alt: "PC Screen-to-NVR self-healing watchdog architecture",
+        caption: "24/7 Python watchdog polling FFmpeg & MediaMTX and auto-recovering crashed streams in seconds.",
+      },
+      {
+        src: "/screenshots/screen-to-nvr-encoder.png",
+        alt: "PC Screen-to-NVR hardware encoder fallback pipeline",
+        caption: "DXGI GPU capture with automatic fallback from NVIDIA NVENC to Intel QuickSync and CPU x264.",
+      },
+      {
+        src: "/screenshots/screen-to-nvr-rtsp.png",
+        alt: "PC Screen-to-NVR RTSP and ONVIF integration",
+        caption: "Standard RTSP/ONVIF (:8554) stream endpoint with one-click credential rotation for NVRs.",
+      },
+      {
+        src: "/screenshots/screen-to-nvr-topology.png",
+        alt: "PC Screen-to-NVR multi-workstation LAN topology",
+        caption: "On-premise deployment topology reusing existing Gigabit LAN and RAID NVR storage at $0 extra hardware.",
+      },
+    ],
     githubUrl: "https://github.com/AmmarAl-saadi/PC-Screen-to-NVR-Agent",
   },
 ];

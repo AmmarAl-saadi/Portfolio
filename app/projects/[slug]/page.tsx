@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import ArchitectureDiagram from "@/components/ArchitectureDiagram";
+import ProjectGallery from "@/components/ProjectGallery";
 import { getProjectBySlug, projects, withBasePath } from "@/lib/projects";
 
 export function generateStaticParams() {
@@ -74,40 +75,22 @@ export default function ProjectDetailPage({ params }: { params: { slug: string }
           </div>
         </header>
 
-        {/* Interface Preview */}
-        <section className="mt-10 space-y-6">
-          <a
-            href={demoHref}
-            className="surface-card block overflow-hidden hover:border-brand-700/40 hover:shadow-card-hover"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={withBasePath(project.screenshot)}
-              alt={`${project.title} live interface`}
-              className="w-full object-cover object-top"
-            />
-          </a>
+        {/* Interactive Screenshot Gallery (1 Main + 4 Sub, Click to Enlarge) */}
+        <section className="mt-10">
+          <ProjectGallery
+            title={project.title}
+            mainScreenshot={project.screenshot}
+            mainCaption={`${project.title} — Primary interface (${project.headlineMetric}). Click any image to enlarge.`}
+            gallery={project.gallery}
+          />
+        </section>
 
-          {project.gallery && project.gallery.length > 0 && (
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {project.gallery.map((shot) => (
-                <figure key={shot.src} className="surface-card overflow-hidden">
-                  <div className="aspect-[16/10] w-full overflow-hidden border-b border-rule bg-paper-subtle">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={withBasePath(shot.src)}
-                      alt={shot.alt}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-top"
-                    />
-                  </div>
-                  <figcaption className="px-4 py-3 text-xs leading-relaxed text-ink-secondary">
-                    {shot.caption}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          )}
+        {/* How It Helps in Real Life */}
+        <section className="surface-card mt-8 border-l-4 border-l-brand-700 bg-brand-50/40 p-6 sm:p-7">
+          <p className="section-eyebrow">How It Helps in Real Life</p>
+          <p className="mt-2.5 text-sm leading-relaxed text-ink sm:text-[15px]">
+            {project.realLifeImpact}
+          </p>
         </section>
 
         {/* System Architecture */}
