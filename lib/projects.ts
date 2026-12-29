@@ -500,7 +500,7 @@ export const education = {
   degree: "B.Sc. in Software Engineering",
   institution: "Al-Balqa Applied University",
   location: "Jordan",
-  period: "2021 – 2025",
+  period: "2020 – 2025",
   gpa: "3.16 / 4.0",
 };
 
