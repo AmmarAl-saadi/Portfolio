@@ -75,7 +75,7 @@ export default function ProjectDetailPage({ params }: { params: { slug: string }
         </header>
 
         {/* Interface Preview */}
-        <section className="mt-10">
+        <section className="mt-10 space-y-6">
           <a
             href={demoHref}
             className="surface-card block overflow-hidden hover:border-brand-700/40 hover:shadow-card-hover"
@@ -87,6 +87,27 @@ export default function ProjectDetailPage({ params }: { params: { slug: string }
               className="w-full object-cover object-top"
             />
           </a>
+
+          {project.gallery && project.gallery.length > 0 && (
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {project.gallery.map((shot) => (
+                <figure key={shot.src} className="surface-card overflow-hidden">
+                  <div className="aspect-[16/10] w-full overflow-hidden border-b border-rule bg-paper-subtle">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={withBasePath(shot.src)}
+                      alt={shot.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                  <figcaption className="px-4 py-3 text-xs leading-relaxed text-ink-secondary">
+                    {shot.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
         </section>
 
         {/* System Architecture */}

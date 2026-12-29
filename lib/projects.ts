@@ -21,6 +21,12 @@ export interface EngineeringTradeoff {
   rationale: string;
 }
 
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -40,6 +46,7 @@ export interface Project {
   liveDemoUrl: string;
   demoBadge: string;
   screenshot: string;
+  gallery?: ProjectScreenshot[];
   githubUrl: string;
 }
 
@@ -137,6 +144,13 @@ export const projects: Project[] = [
     liveDemoUrl: "/live-demos/al-saadi-shop/index.html",
     demoBadge: "Interactive Storefront Demo",
     screenshot: "/screenshots/al-saadi-shop.png",
+    gallery: [
+      {
+        src: "/screenshots/al-saadi-shop-catalog.png",
+        alt: "Al-Saadi Shop filterable product catalog",
+        caption: "Filterable catalog spanning 1,675+ products across categories, price ranges, and brands.",
+      },
+    ],
     githubUrl: "https://github.com/AmmarAl-saadi/Al-saadi-Shop",
   },
   {
@@ -248,6 +262,18 @@ export const projects: Project[] = [
     liveDemoUrl: "/live-demos/safi/index.html",
     demoBadge: "14 Real Laravel Pages",
     screenshot: "/screenshots/safi.png",
+    gallery: [
+      {
+        src: "/screenshots/safi-sales.png",
+        alt: "Safi sales invoicing and margin tracking",
+        caption: "Per-piece sales invoicing with instant unit cost, profit margin, and status tracking.",
+      },
+      {
+        src: "/screenshots/safi-treasury.png",
+        alt: "Safi treasury and cashflow ledger",
+        caption: "Treasury & cashflow ledger separating completed inflows, outflows, and pending balances.",
+      },
+    ],
     githubUrl: "https://github.com/AmmarAl-saadi/Safi",
   },
   {
@@ -300,6 +326,13 @@ export const projects: Project[] = [
     liveDemoUrl: "/live-demos/cheques/index.html",
     demoBadge: "Live Cheque Canvas & Tafqeet",
     screenshot: "/screenshots/cheques.png",
+    gallery: [
+      {
+        src: "/screenshots/cheques-history.png",
+        alt: "Cheques Generator issued cheque audit ledger",
+        caption: "Searchable issuance ledger with multi-currency totals, date filters, and PDF report exports.",
+      },
+    ],
     githubUrl: "https://github.com/AmmarAl-saadi/Cheques-Generator",
   },
   {
@@ -351,6 +384,18 @@ export const projects: Project[] = [
     liveDemoUrl: "/live-demos/sanadat/index.html",
     demoBadge: "7 Real Laravel Pages",
     screenshot: "/screenshots/sanadat.png",
+    gallery: [
+      {
+        src: "/screenshots/sanadat-voucher.png",
+        alt: "Sanadat printable Arabic voucher detail view",
+        caption: "Printable Arabic RTL voucher detail view with itemized equipment table and PDF export.",
+      },
+      {
+        src: "/screenshots/sanadat-tasks.png",
+        alt: "Sanadat field technician task checklist",
+        caption: "Field technician task assignment and completion tracking linked to site operations.",
+      },
+    ],
     githubUrl: "https://github.com/AmmarAl-saadi/Sanadat",
   },
   {
