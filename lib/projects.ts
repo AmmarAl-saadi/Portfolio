@@ -93,23 +93,23 @@ export const projects: Project[] = [
     problem:
       "Needed a fast, bilingual e-commerce platform serving online retail buyers, B2B quotation workflows, and back-office catalog management across 1,678 hardware products and 238 categories.",
     solution:
-      "Built a decoupled Laravel 11 REST API paired with a Nuxt 3 + Vue 3 + Pinia storefront and a session-authenticated Blade admin portal. Optimized payload latency via HTTP Cache-Control, Apache GZip compression, and 1-year immutable asset caching.",
+      "Built a decoupled Laravel 11 REST API paired with a Nuxt 3 + Vue 3 + Pinia storefront and a session-authenticated Blade admin portal. Optimized loading speed with HTTP response caching, Apache GZip compression, and long-term static asset caching.",
     highlights: [
-      "Decoupled Laravel 11 JSON REST API serving 1,678 products, 238 categories, and 61 brands with RBAC admin portal",
-      "Bilingual English (LTR) & Arabic (RTL) storefront with interactive product detail specs, wishlist, side-by-side compare, and cart",
+      "Decoupled Laravel 11 REST API serving 1,678 products, 238 categories, and 61 brands with a role-based admin portal",
+      "Bilingual English (LTR) & Arabic (RTL) storefront with product detail modals, wishlist, side-by-side compare, and cart",
       "B2B formal quotation generator, real-time WebSocket customer chat (Laravel Echo), and Google Gemini catalog assistant",
-      "Benchmarked & resolved cold API latency via Cache-Control, Apache mod_deflate GZip, and clean UTF-8 database isolation",
+      "Profiled and resolved slow API responses via HTTP caching, GZip compression, and a clean UTF-8 database setup",
     ],
     tradeoffs: [
       {
         decision: "Decoupled Nuxt 3 Storefront + Blade Admin Portal",
         rationale:
-          "Kept customer browsing ultra-responsive and mobile-API ready while maintaining rapid, low-overhead back-office CRUD in Laravel Blade.",
+          "Kept customer browsing ultra-responsive and mobile-API ready while maintaining rapid, low-overhead back-office management in Laravel Blade.",
       },
       {
         decision: "Strict CORS & Secret Hygiene",
         rationale:
-          "Locked CORS strictly to trusted frontend origins and separated all live credentials, SQL dumps, and uploads outside version control.",
+          "Restricted cross-origin access to trusted frontend domains and excluded all environment secrets, SQL dumps, and private uploads from version control.",
       },
     ],
     stack: [
@@ -154,10 +154,10 @@ export const projects: Project[] = [
     solution:
       "Engineered a self-contained Python 3.11 + FastAPI appliance extracting 512-dimensional ArcFace embeddings locally in under 50ms over dual RTSP streams, backed by SQLAlchemy/SQLite and hardened against OWASP Top 10 threats.",
     highlights: [
-      "Dual-RTSP IP camera pipeline using OpenCV + SCRFD detection + ArcFace 512-d cosine matching (<50ms on-premise)",
+      "Dual-RTSP IP camera pipeline using OpenCV, SCRFD face detection, and ArcFace 512-d matching (<50ms on-premise)",
       "Real-time VIP reception dashboard with arrival alerts, guest profiles, reservations, and unknown-face triage",
-      "OWASP security hardening: replaced unsigned cookies with HMAC-SHA256 signed HttpOnly sessions & constant-time verification",
-      "Per-IP brute-force login rate limiting (HTTP 429), bcrypt ($2b$12$) hashing, RBAC admin guards, and security headers",
+      "Hardened authentication: HMAC-SHA256 signed HttpOnly cookies with constant-time signature verification",
+      "Per-IP brute-force login rate limiting (HTTP 429), salted bcrypt password hashing, admin role checks, and HTTP security headers",
     ],
     tradeoffs: [
       {
@@ -206,22 +206,22 @@ export const projects: Project[] = [
     role: "Creator & Full-Stack Software Engineer",
     headlineMetric: "JOD 3-Decimal ACID Ledger",
     summary:
-      "Bilingual Laravel 13 merchant financial suite tracking per-piece purchase/sale margins with 3-decimal JOD precision, settled-only P&L rules, relational treasury ledgers, and Arabic RTL PDF reports.",
+      "Bilingual Laravel 13 merchant financial suite tracking per-piece purchase and sale margins with 3-decimal Jordanian Dinar precision, settled-only profit reporting, treasury ledgers, and Arabic RTL PDF reports.",
     problem:
       "Merchants trading serialized or individual high-value units lose visibility into true net profit per piece, pending receivables, and exact JOD fils balances when relying on spreadsheets.",
     solution:
-      "Built a Laravel 13 + PHP 8.3 MVC platform enforcing fixed-point DECIMAL(12,3) precision, DB::transaction() ACID atomicity across sales/purchases/treasury, settled-only profit rules, and offline Chart.js analytics.",
+      "Built a Laravel 13 + PHP 8.3 accounting platform using fixed-point 3-decimal currency storage, atomic database transactions across sales, purchases, and treasury, settled-only profit rules, and offline Chart.js analytics.",
     highlights: [
-      "Per-piece inventory & margin lifecycle with unique 1:1 purchase-to-sale constraints and loss-below-cost safeguards",
-      "Settled-only P&L accounting separating completed cash profit from pending customer receivables",
-      "Exact Jordanian Dinar (JOD, 3 decimal fils) fixed-point math inside ACID DB::transaction() blocks",
-      "Offline Chart.js analytics, employee/counterparty ledgers, and shaped Arabic RTL PDF financial reports",
+      "Per-piece inventory and margin tracking with one-to-one purchase-to-sale linking and below-cost sale safeguards",
+      "Settled-only profit & loss accounting that separates realized cash profit from unpaid customer receivables",
+      "Exact Jordanian Dinar (3 decimal places / fils) storage and atomic multi-table updates so balances never drift",
+      "Offline Chart.js analytics, employee and supplier ledgers, and print-ready Arabic RTL PDF financial reports",
     ],
     tradeoffs: [
       {
-        decision: "Fixed DECIMAL(12,3) + ACID Transactions Over Floating-Point Math",
+        decision: "Fixed-Point Decimal Storage & Atomic Transactions",
         rationale:
-          "Eliminated binary float rounding drift and ensured linked inventory and treasury records never fall out of sync on partial failures.",
+          "Prevented floating-point rounding errors on Jordanian Dinar amounts and guaranteed that linked inventory and treasury records always succeed or roll back together.",
       },
     ],
     stack: [
@@ -267,8 +267,8 @@ export const projects: Project[] = [
     highlights: [
       "Pixel-aligned live cheque preview supporting 4 Jordanian bank templates (Arab Bank, Housing Bank, Jordan Kuwait Bank, Unified Model)",
       "Automated Arabic & English Tafqeet engine accurately converting Dinars/Fils and Dollars/Cents across JOD, USD, and EUR",
-      "Dedicated @media print coordinate sheets stripping browser chrome plus mPDF audit ledger exports",
-      "Hardened CORS configuration, portable SQLite/MySQL storage, and server-side admin approval workflow",
+      "Dedicated print stylesheets that hide browser UI chrome, plus mPDF audit ledger exports",
+      "Restricted CORS origins, portable SQLite/MySQL configuration, and server-side admin approval workflow",
     ],
     tradeoffs: [
       {
@@ -368,10 +368,10 @@ export const projects: Project[] = [
     solution:
       "Engineered a Python watchdog orchestrating Windows DXGI Desktop Duplication, automatic GPU encoder fallback (NVENC -> QSV -> x264), MediaMTX RTSP/ONVIF streaming, and a local health dashboard (:8080).",
     highlights: [
-      "Low-overhead Windows DXGI Desktop Duplication with GPU encoder fallback (h264_nvenc -> h264_qsv -> libx264)",
-      "Self-healing Python watchdog automatically recovering crashed FFmpeg/MediaMTX processes 24/7",
-      "Validated against Hikvision & Dahua NVRs over RTSP/ONVIF (:8554) with credential rotation utility",
-      "Local Flask health console (:8080) monitoring live stream uptime, bitrate, and encoder telemetry",
+      "Low-overhead Windows DXGI screen capture with automatic GPU encoder fallback (NVENC, Intel QuickSync, and CPU x264)",
+      "Self-healing Python watchdog automatically recovering crashed FFmpeg or MediaMTX processes 24/7",
+      "Validated with Hikvision & Dahua NVRs over RTSP/ONVIF (port 8554) with a credential rotation utility",
+      "Local Flask health dashboard (port 8080) monitoring live stream uptime, bitrate, and encoder status",
     ],
     tradeoffs: [
       {
